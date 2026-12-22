@@ -1,0 +1,118 @@
+import { build } from "vite";
+import vue from "@vitejs/plugin-vue";
+import * as sass from "sass";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  copyFileSync,
+  readdirSync,
+} from "node:fs";
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+
+const source = resolve("packages/components");
+const read = (path) => readFileSync(path, "utf8");
+const { version } = JSON.parse(read("package.json"));
+const files = readdirSync(source).filter((file) => /\.(vue|ts|scss)$/.test(file));
+const hashes = Object.fromEntries(
+  files.map((file) => [
+    file,
+    createHash("sha256")
+      .update(readFileSync(resolve(source, file)))
+      .digest("hex"),
+  ]),
+);
+// 独立仓库只携带已授权的主题快照。混合工作区由上层构建产生主题。
+const theme = read(
+  existsSync("theme/theme.css") ? "theme/theme.css" : "../uni/src/styles/theme.css",
+)
+  .replaceAll(".hn-root", ".hx-root")
+  .replaceAll(".hn-dark", ".hx-dark");
+const css = theme + sass.compile(source + "/style.scss").css;
+const stages = resolve("artifacts");
+mkdirSync(stages, { recursive: true });
+const tags = { view: "div", text: "span" };
+await build({
+  configFile: false,
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          nodeTransforms: [
+            (node) => {
+              if (node.type !== 1) return;
+              if (Object.hasOwn(tags, node.tag)) {
+                node.tag = tags[node.tag];
+                node.tagType = 0;
+              }
+              if (node.tag === "button")
+                node.props.push({
+                  type: 6,
+                  name: "type",
+                  value: { type: 2, content: "button", loc: node.loc },
+                  loc: node.loc,
+                });
+            },
+          ],
+        },
+      },
+    }),
+  ],
+  build: {
+    lib: { entry: source + "/index.ts", formats: ["es"], fileName: () => "index.js" },
+    rollupOptions: { external: ["vue"] },
+    outDir: "dist/vue",
+    emptyOutDir: true,
+    minify: false,
+  },
+});
+const modules = files.filter((f) => !f.endsWith(".scss"));
+const declarations = modules.map((name) => name.replace(/\.ts$/, "") + ".d.ts");
+for (const name of declarations) copyFileSync(".cache/types/" + name, "dist/vue/" + name);
+mkdirSync("dist/uni", { recursive: true });
+for (const file of modules) copyFileSync(source + "/" + file, "dist/uni/" + file);
+for (const kind of ["vue", "uni"]) {
+  const dir = "dist/" + kind;
+  copyFileSync("LICENSE", dir + "/LICENSE");
+  const meta = {
+    name: "@vunojs/" + kind,
+    files: [
+      "LICENSE",
+      "sources.json",
+      "style.css",
+      ...(kind === "vue" ? ["index.js", ...declarations] : modules),
+    ],
+    version,
+    description: "Vuno JS UI components for " + (kind === "vue" ? "Vue 3" : "uni-app"),
+    license: "MIT",
+    private: true,
+    sideEffects: ["*.css"],
+    peerDependencies: { vue: "^3.4.21" },
+    type: "module",
+    main: kind === "vue" ? "./index.js" : "./index.ts",
+  };
+  if (kind === "vue") meta.types = "./index.d.ts";
+  writeFileSync(dir + "/package.json", JSON.stringify(meta, null, 2));
+  writeFileSync(dir + "/style.css", css);
+  writeFileSync(dir + "/sources.json", JSON.stringify(hashes, null, 2));
+  const args = ["pack", "--json", "--pack-destination", "../../artifacts"];
+  const windows = process.platform === "win32";
+  const result = execFileSync(
+    windows ? "cmd.exe" : "npm",
+    windows ? ["/d", "/c", "npm.cmd", ...args] : args,
+    {
+      cwd: dir,
+      encoding: "utf8",
+    },
+  );
+  const [packed] = JSON.parse(result);
+  assert.deepEqual(
+    packed.files.map((file) => file.path).sort(),
+    ["package.json", ...meta.files].sort(),
+  );
+  console.log(packed.filename, packed.files.length, "files checked");
+}

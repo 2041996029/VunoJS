@@ -1,0 +1,19 @@
+{
+  "HnButton": "hn-button",
+  "HnInput": "hn-input",
+  "HnSelect": "hn-select",
+  "HnDatePicker": "hn-date-picker",
+  "HnDialog": "hn-dialog",
+  "HnTable": "hn-table",
+  "HnPagination": "hn-pagination",
+  "HnEmpty": "hn-empty",
+  "HnSkeleton": "hn-skeleton",
+  "HnTag": "hn-tag",
+  "HnForm": "hn-form",
+  "HnCheckbox": "hn-checkbox",
+  "HnRadio": "hn-radio",
+  "HnSwitch": "hn-switch",
+  "HnPopup": "hn-popup",
+  "HnLoading": "hn-loading",
+  "HnToast": "hn-toast"
+}
