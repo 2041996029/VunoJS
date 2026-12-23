@@ -1,6 +1,13 @@
 # Vuno JS 版本记录
 
-## 未发布
+## 1.0.0（2026-12-23）
+
+从早期实验包升级时，将 @huanian-ui/vue 和 @huanian-ui/uni 的导入改为 @vunojs/vue 和 @vunojs/uni，包括样式和子路径。没有过渡别名。已使用 RC2 的项目可直接安装对应正式包，组件名及事件保持不变。
+
+- 首个正式版包含 82 个组件家族和 6 个页面模板，支持 Vue 3、PC Web、H5 与微信小程序。本轮扩容已获真机验收确认。
+- [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.0.0) 提供两个 tgz 和 SHA256SUMS，未发布至 npm。升级前保留原包及锁文件，回退时同步恢复依赖和导入路径。
+
+## 候选版历史
 
 ### 0.1.0-rc.2
 
