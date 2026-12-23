@@ -1,0 +1,1 @@
+import{d as a,o,c as s,a as c,u as r,X as t,n,e as d}from"./index-BRMZ1y7-.js";const l=a({__name:"DemoNoticeBar",props:{dark:{type:Boolean}},setup(e){return(m,_)=>(o(),s("div",{class:n(["hx-root demo-stack",{"hx-dark":e.dark}])},[c(r(t),{message:"周五下午进行版本演示，请提前准备。",scroll:"",closable:""})],2))}}),i=d(l,[["__scopeId","data-v-6a63cdd0"]]);export{i as default};
