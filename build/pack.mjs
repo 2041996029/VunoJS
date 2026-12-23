@@ -35,10 +35,18 @@ const theme = read(
 const css = theme + sass.compile(source + "/style.scss").css;
 const stages = resolve("artifacts");
 mkdirSync(stages, { recursive: true });
-const tags = { view: "div", text: "span" };
+const tags = { view: "div", text: "span", image: "img", "scroll-view": "div" };
 await build({
   configFile: false,
   plugins: [
+    {
+      name: "vuno-web-template",
+      enforce: "pre",
+      transform(code, id) {
+        if (id.endsWith(".vue") && code.includes("VUNO_WEB"))
+          return code.replace(/<!-- #ifndef VUNO_WEB -->[\s\S]*?<!-- #endif -->/g, "");
+      },
+    },
     vue({
       template: {
         compilerOptions: {

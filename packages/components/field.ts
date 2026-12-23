@@ -2,7 +2,7 @@ import { computed, ref, watch } from "vue";
 
 type Field = {
   label: string;
-  modelValue: string | string[];
+  modelValue: string | number | boolean | null | object;
   required?: boolean;
   resetKey?: string | number;
   error?: string;
@@ -24,7 +24,11 @@ export function useField(props: Field, problem?: () => string) {
     const issue = problem?.() || props.error;
     if (issue) return issue;
     const value = props.modelValue;
-    const empty = Array.isArray(value) ? !value.length : !value.trim();
+    const empty = Array.isArray(value)
+      ? !value.length
+      : typeof value === "string"
+        ? !value.trim()
+        : value == null;
     return props.required && touched.value && !props.disabled && empty
       ? props.label + "不能为空"
       : "";

@@ -1,3 +1,13 @@
+function visit(key: string) {
+  const paths: Record<string, string> = {
+    dashboard: "dashboard/Dashboard",
+    login: "account/Login",
+    detail: "templates/Detail",
+    settings: "account/Settings",
+    editor: "content/Editor",
+  };
+  if (Object.hasOwn(paths, key)) uni.navigateTo({ url: "/pages/" + paths[key] });
+}
 function back() {
   if (getCurrentPages().length > 1) uni.navigateBack();
   else uni.reLaunch({ url: "/pages/index/index" });

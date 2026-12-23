@@ -262,7 +262,7 @@ async function check() {
     assert.match(await (await component(".lab-meta")).text(), /低优先级.*开发.*提醒已关闭/s);
     await tap(dialog, ".hx-cancel");
     await checkList({ component, tap, option, summary, select, dialog, mini, host: page });
-    console.log("WeChat IDE: all seventeen components passed");
+    console.log("WeChat IDE: project interactions and catalog passed");
   } finally {
     mini.disconnect();
   }
@@ -335,8 +335,8 @@ async function checkCatalog(mini, project, tap) {
   await search.input("不存在");
   await page.waitFor(".cat-reset");
   await tap(page, ".cat-reset");
-  assert.equal((await page.$$(".cat-item")).length, 17);
-  await search.input("日期");
+  assert.equal((await page.$$(".cat-item")).length, Object.keys(require("./expected.json")).length);
+  await search.input("HnDatePicker");
   await sleep(350);
   assert.equal((await page.$$(".cat-item")).length, 1);
   await tap(page, ".cat-item");

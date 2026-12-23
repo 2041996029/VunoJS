@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { checkBehavior } from "./behaviors.mjs";
+import { checkExpanded } from "./expanded.mjs";
+import { checkFoundation } from "./foundation.mjs";
 const expected = JSON.parse(readFileSync("tests/expected.json", "utf8"));
 
 export async function checkCatalog(p, kind, width) {
@@ -77,7 +80,9 @@ export async function checkCatalog(p, kind, width) {
     const dir = kind === "vue" ? "apps/vue/src/catalog" : "apps/uni/src/pages/catalog";
     for (const name of Object.keys(expected)) {
       await openMenu();
-      await press($(".cat-item").filter({ hasText: name.slice(2) }));
+      await press(
+        $(".cat-item").filter({ hasText: new RegExp("(^|[^A-Za-z])" + name.slice(2) + "$") }),
+      );
       await $(".cat-name").filter({ hasText: name }).waitFor();
       await $(".cat-live .demo-stack").waitFor();
       const code = readFileSync(dir + "/Demo" + name.slice(2) + ".vue", "utf8").trim();
@@ -85,6 +90,9 @@ export async function checkCatalog(p, kind, width) {
       assert(code.includes("@vunojs/" + kind));
       assert(code.includes("<" + name + " "));
       assert((await $(".cat-tips").innerText()).includes("常见错误"));
+      await checkFoundation(p, name, width);
+      await checkExpanded(p, name, kind);
+      await checkBehavior(p, name);
       if (name === "HnButton") {
         await click(".cat-live .hx-primary");
         await $(".cat-live").filter({ hasText: "已点击 1 次" }).waitFor();
@@ -96,6 +104,7 @@ export async function checkCatalog(p, kind, width) {
       await click(".cat-api");
       await $(".cat-contract .cat-key").first().waitFor();
       assert.match(await $(".cat-contract").innerText(), /插槽/);
+      if (name === "HnCard") assert.match(await $(".cat-contract").innerText(), /actions/);
       await fits();
       await click(".cat-source");
     }

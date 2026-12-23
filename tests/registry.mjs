@@ -13,13 +13,15 @@ const omitted = entry.replace(/^export .*\bHnDatePicker\b.*$/m, "");
 assert.throws(() => readComponents(omitted), /缺少导出 HnDatePicker/);
 console.log("Component exports and missing-export check passed:", names.length);
 
+const project = JSON.parse(readFileSync(new URL("./project.json", import.meta.url), "utf8"));
+for (const [name, tag] of Object.entries(project)) assert.equal(expected[name], tag);
 function checkWeixin(refs, template) {
-  for (const [name, tag] of Object.entries(expected)) {
+  for (const [name, tag] of Object.entries(project)) {
     assert(refs[tag], "缺少微信注册 " + tag);
     assert.equal(refs[tag], "../../node-modules/@vunojs/uni/" + name, "注册路径不符 " + tag);
     assert(new RegExp("<" + tag + "(?=[\\s/>])").test(template), "缺少微信模板引用 " + tag);
   }
-  assert.deepEqual(Object.keys(refs).sort(), Object.values(expected).sort());
+  assert.deepEqual(Object.keys(refs).sort(), Object.values(project).sort());
 }
 
 if (process.argv.includes("--weixin")) {
@@ -44,7 +46,7 @@ if (process.argv.includes("--weixin")) {
     assert.equal(demos[demo], "./Demo" + name.slice(2));
     assert(markup.includes("<" + demo + " "), "缺少演示 " + demo);
     const config = JSON.parse(readFileSync(new URL(demos[demo] + ".json", catalog), "utf8"));
-    assert.equal(config.usingComponents[tag], refs[tag]);
+    assert.equal(config.usingComponents[tag], "../../node-modules/@vunojs/uni/" + name);
     assert(readFileSync(new URL(demos[demo] + ".wxml", catalog), "utf8").includes("<" + tag + " "));
   }
   const dates = readFileSync(new URL("DemoDatePicker.wxml", catalog), "utf8");

@@ -1,3 +1,6 @@
+function visit(key: string) {
+  location.hash = "/" + key;
+}
 function back() {
   location.hash = "/";
 }

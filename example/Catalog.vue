@@ -101,7 +101,7 @@
                 ><text class="cat-type">{{ event.type === "[]" ? "无参数" : event.type }}</text>
               </view>
               <view class="cat-subhead">插槽</view>
-              <text>{{ entry.slot ? "默认插槽，放置自定义内容" : "无插槽" }}</text>
+              <text>{{ entry.slots.length ? entry.slots.join("、") : "无插槽" }}</text>
             </view>
           </view>
           <view class="hx-card cat-tips">
@@ -135,7 +135,7 @@ const groups = computed(() => {
     .map((title) => ({
       title,
       items: directory.filter(
-        (item) => item.group === title && (item.name + item.title).toLowerCase().includes(search),
+        (item) => item.group === title && (item.name + item.title + item.group).toLowerCase().includes(search),
       ),
     }))
     .filter((group) => group.items.length);

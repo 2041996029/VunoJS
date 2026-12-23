@@ -7,6 +7,14 @@
       }
     },
     {
+      "path": "pages/templates/Admin",
+      "style": { "navigationBarTitleText": "Vuno JS · 管理后台" }
+    },
+    {
+      "path": "pages/templates/Detail",
+      "style": { "navigationBarTitleText": "Vuno JS · 项目详情" }
+    },
+    {
       "path": "pages/catalog/Catalog",
       "style": {
         "navigationBarTitleText": "Vuno JS · 组件中心"

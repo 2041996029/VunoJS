@@ -1,0 +1,87 @@
+.hx-num {
+  flex: 1;
+  min-width: 0;
+}
+.hx-area {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96px;
+  line-height: 1.6;
+  resize: vertical;
+  field-sizing: content;
+}
+.hx-range input {
+  width: 100%;
+  accent-color: var(--hn-accent);
+}
+.hx-rate {
+  font-size: 24px;
+  min-width: 32px;
+}
+.hx-segments {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px;
+  border-radius: var(--hn-radius-control);
+  background: var(--hn-field);
+}
+.hx-segments .hx-btn {
+  flex: 1 0 auto;
+}
+.hx-time {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--hn-surface);
+  padding: 16px;
+  width: min(352px, 92vw);
+  border-radius: var(--hn-radius-panel);
+  box-sizing: border-box;
+}
+.hx-time-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: stretch;
+  flex: 1;
+  height: 220px;
+  overflow: auto;
+  text-align: center;
+}
+.hx-time-col .hx-btn {
+  flex: none;
+}
+.hx-calendar-grid,
+.hx-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 3px;
+  margin: 12px 0;
+}
+.hx-calendar-grid .hx-inline {
+  min-width: 0;
+  width: 100%;
+  color: var(--hn-ink);
+  border-radius: var(--hn-radius-nav);
+  font-size: var(--hn-f-13);
+}
+.hx-calendar-grid .hx-current {
+  background: var(--hn-accent);
+  color: var(--hn-surface);
+  font-weight: bold;
+}
+.hx-marked {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hx-today {
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-month-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hx-month-grid .hx-btn {
+  padding: 0 4px;
+}

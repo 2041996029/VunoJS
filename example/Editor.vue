@@ -46,6 +46,12 @@
           /></view>
           <HnSelect class="article-kind" label="分类" v-model="article.kind" :options="kinds" />
           <HnDatePicker class="article-date" label="文章日期" v-model="article.date" />
+          <HnSegmented v-model="article.cover" label="文章封面" :options="covers" /><view
+            v-if="article.cover !== '无封面'"
+            class="article-cover"
+            :class="{ 'cover-dawn': article.cover === '晨曦' }"
+            >{{ article.title }}</view
+          >
           <HnSwitch class="article-comments" label="允许评论" v-model="article.comments" />
           <view class="hx-muted">草稿仅保存在本机，离开前请保存。模拟发布不会对外发送。</view>
           <view class="content-actions">
@@ -69,7 +75,13 @@
         </view>
       </view>
       <HnPopup class="article-popup" v-model="preview" title="文章预览" cancel-label="关闭预览">
-        <view class="content-stack article-copy">
+        <view class="content-stack article-copy"
+          ><view
+            v-if="article.cover !== '无封面'"
+            class="article-cover"
+            :class="{ 'cover-dawn': article.cover === '晨曦' }"
+            >{{ article.title }}</view
+          >
           <view class="hx-heading">{{ article.title || "无标题" }}</view>
           <text class="hx-muted"
             >{{ article.kind }} · {{ article.date || "未指定日期" }} ·
@@ -89,7 +101,9 @@ import { usePageKeyboard } from "./content-keyboard";
 import { readDraft, writeDraft } from "./platform";
 usePageKeyboard(".content-page");
 const kinds = ["随笔", "旅行"];
+const covers = ["无封面", "晨曦", "湖畔"];
 const article = ref({
+  cover: covers[0],
   title: "风从山谷来",
   body: "清晨绕过山脚，湖面刚刚亮起来。",
   kind: kinds[0],
@@ -110,8 +124,10 @@ function restore() {
     if (typeof raw !== "string") throw new Error();
     const data: unknown = JSON.parse(raw);
     if (!data || typeof data !== "object") throw new Error();
-    const { title, body, kind, date, comments } = data as Record<string, unknown>;
+    const { title, body, kind, date, comments, cover = "无封面" } = data as Record<string, unknown>;
     if (
+      typeof cover !== "string" ||
+      !covers.includes(cover) ||
       typeof title !== "string" ||
       title.length > 80 ||
       typeof body !== "string" ||
@@ -122,7 +138,7 @@ function restore() {
       typeof comments !== "boolean"
     )
       throw new Error();
-    article.value = { title, body, kind, date, comments };
+    article.value = { title, body, kind, date, comments, cover };
     notice.value = "已恢复本机草稿";
   } catch {
     failed.value = true;
@@ -166,6 +182,17 @@ function publish() {
   padding: 14px;
   line-height: 1.8;
   resize: vertical;
+}
+.article-cover {
+  border-radius: var(--hn-radius-panel);
+  background: linear-gradient(145deg, var(--hn-mint), var(--hn-selected));
+  padding: 32px 20px;
+  font-size: var(--hn-f-20);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.cover-dawn {
+  background: linear-gradient(145deg, var(--hn-selected), var(--hn-surface), var(--hn-field));
 }
 .article-copy {
   white-space: pre-wrap;

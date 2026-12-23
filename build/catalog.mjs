@@ -15,7 +15,14 @@ function api(name) {
     descriptor.scriptSetup.content,
     ts.ScriptTarget.Latest,
   );
-  const info = { props: [], events: [], slot: descriptor.template.content.includes("<slot") };
+  const slots = [
+    ...new Set(
+      [...descriptor.template.content.matchAll(/<slot\b([^>]*)>/g)].map(
+        (m) => m[1].match(/\bname="([^"]+)"/)?.[1] || "default",
+      ),
+    ),
+  ];
+  const info = { props: [], events: [], slots };
   function visit(node) {
     if (ts.isCallExpression(node)) {
       const key = node.expression.getText(file);

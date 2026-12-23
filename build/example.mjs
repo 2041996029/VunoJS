@@ -10,7 +10,8 @@ for (const kind of ["vue", "uni"]) {
     'document.querySelector(\'link[rel="icon"]\').href = "' + icon + '";\n',
   );
 }
-const imports = names
+const projectNames = names.filter((name) => new RegExp("<" + name + "\\s").test(demo));
+const imports = projectNames
   .map((name) => "import " + name + ' from "@vunojs/uni/' + name + '.vue"')
   .join("\n");
 mkdirSync("apps/uni/src/pages/index", { recursive: true });
@@ -24,7 +25,7 @@ writeFileSync(
     demo
       .replace(
         "<!-- catalog-link -->",
-        '<navigator class="hx-btn lab-catalog" url="/pages/catalog/Catalog">组件中心</navigator><navigator class="hx-btn lab-dashboard" url="/pages/dashboard/Dashboard">数据概览</navigator><navigator class="hx-btn lab-records" url="/pages/records/Records">数据管理</navigator><navigator class="hx-btn lab-editor" url="/pages/content/Editor">内容编辑</navigator><navigator class="hx-btn lab-media" url="/pages/content/Media">媒体中心</navigator><navigator class="hx-btn lab-login" url="/pages/account/Login">登录</navigator><navigator class="hx-btn lab-settings" url="/pages/account/Settings">设置</navigator>',
+        '<navigator class="hx-btn lab-catalog" url="/pages/catalog/Catalog">组件中心</navigator><navigator class="hx-btn lab-dashboard" url="/pages/dashboard/Dashboard">数据概览</navigator><navigator class="hx-btn lab-records" url="/pages/records/Records">数据管理</navigator><navigator class="hx-btn lab-editor" url="/pages/content/Editor">内容编辑</navigator><navigator class="hx-btn lab-media" url="/pages/content/Media">媒体中心</navigator><navigator class="hx-btn lab-login" url="/pages/account/Login">登录</navigator><navigator class="hx-btn lab-settings" url="/pages/account/Settings">设置</navigator><navigator class="hx-btn lab-admin" url="/pages/templates/Admin">管理后台</navigator><navigator class="hx-btn lab-detail-page" url="/pages/templates/Detail">项目详情</navigator>',
       )
       .replace(
         "/* imports */",
@@ -40,12 +41,12 @@ writeFileSync(
     demo
       .replace(
         "<!-- catalog-link -->",
-        '<a class="hx-btn lab-catalog" href="#/catalog">组件中心</a><a class="hx-btn lab-dashboard" href="#/dashboard">数据概览</a><a class="hx-btn lab-records" href="#/records">数据管理</a><a class="hx-btn lab-editor" href="#/editor">内容编辑</a><a class="hx-btn lab-media" href="#/media">媒体中心</a><a class="hx-btn lab-login" href="#/login">登录</a><a class="hx-btn lab-settings" href="#/settings">设置</a>',
+        '<a class="hx-btn lab-catalog" href="#/catalog">组件中心</a><a class="hx-btn lab-dashboard" href="#/dashboard">数据概览</a><a class="hx-btn lab-records" href="#/records">数据管理</a><a class="hx-btn lab-editor" href="#/editor">内容编辑</a><a class="hx-btn lab-media" href="#/media">媒体中心</a><a class="hx-btn lab-login" href="#/login">登录</a><a class="hx-btn lab-settings" href="#/settings">设置</a><a class="hx-btn lab-admin" href="#/admin">管理后台</a><a class="hx-btn lab-detail-page" href="#/detail">项目详情</a>',
       )
       .replace(
         "/* imports */",
         "import {useForm,useTask,usePagination,isValidDate," +
-          names.join(",") +
+          projectNames.join(",") +
           '} from "@vunojs/vue"',
       )
       .replace(
@@ -78,6 +79,8 @@ for (const web of [true, false]) {
   if (web) writeFileSync(contentDir + "/platform.ts", 'export * from "./content-web"\n');
   else copyFileSync("example/content-uni.ts", contentDir + "/platform.ts");
   const pages = [
+    { name: "Admin", folder: "templates", hooks: [] },
+    { name: "Detail", folder: "templates", hooks: [] },
     { name: "Editor", folder: "content", hooks: ["isValidDate"] },
     { name: "Media", folder: "content", hooks: [] },
     ...accountPages.map((name) => ({ name, folder: "account", hooks: ["useForm"] })),
@@ -88,7 +91,7 @@ for (const web of [true, false]) {
     const target = (web ? "apps/vue/src/" : "apps/uni/src/pages/") + folder;
     if (folder !== "account") {
       mkdirSync(target, { recursive: true });
-      writeFileSync(target + "/navigation.ts", adapter + "\nexport {back}\n");
+      writeFileSync(target + "/navigation.ts", adapter + "\nexport {back,visit}\n");
     }
     if (folder === "dashboard")
       copyFileSync("example/dashboard-keyboard.ts", target + "/dashboard-keyboard.ts");

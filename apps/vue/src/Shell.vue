@@ -7,6 +7,14 @@ import { computed, defineAsyncComponent, onUnmounted, ref, watchEffect } from "v
 import App from "./App.vue";
 const pages = new Map([
   [
+    "#/admin",
+    { title: "管理后台", component: defineAsyncComponent(() => import("./templates/Admin.vue")) },
+  ],
+  [
+    "#/detail",
+    { title: "项目详情", component: defineAsyncComponent(() => import("./templates/Detail.vue")) },
+  ],
+  [
     "#/editor",
     { title: "内容编辑", component: defineAsyncComponent(() => import("./content/Editor.vue")) },
   ],

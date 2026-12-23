@@ -12,7 +12,7 @@
       :disabled="disabled"
       @click="open = !open"
     >
-      <text class="hx-value">{{ modelValue || "请选择" }}</text
+      <text class="hx-value">{{ display || "请选择" }}</text
       ><text class="hx-chevron" aria-hidden="true"></text>
     </button>
     <text v-if="message" class="hx-error" role="alert">{{ message }}</text>
@@ -32,17 +32,17 @@
           v-for="item in filtered"
           :key="item"
           class="hx-option"
-          :class="{ 'hx-selected': modelValue === item }"
-          :aria-pressed="modelValue === item"
+          :class="{ 'hx-selected': selected(item) }"
+          :aria-pressed="selected(item)"
           @click="choose(item)"
         >
           <text>{{ item }}</text
-          ><text v-if="modelValue === item">✓</text>
+          ><text v-if="selected(item)">✓</text>
         </button>
         <text v-if="!filtered.length" class="hx-label hx-no-results" role="status">{{
           options.length ? "没有匹配的选项" : "暂无选项"
         }}</text>
-        <button class="hx-btn hx-cancel" @click="close">取消</button>
+        <button class="hx-btn hx-cancel" @click="close">{{ multiple ? "完成" : "取消" }}</button>
       </view>
     </view>
   </view>
@@ -54,7 +54,8 @@ import { inputText } from "./platform";
 import { useOverlay } from "./overlay";
 const props = defineProps<{
   label: string;
-  modelValue: string;
+  modelValue: string | string[];
+  multiple?: boolean;
   options: string[];
   disabled?: boolean;
   required?: boolean;
@@ -63,7 +64,7 @@ const props = defineProps<{
   hint?: string;
   searchable?: boolean;
 }>();
-const emit = defineEmits<{ "update:modelValue": [value: string] }>();
+const emit = defineEmits<{ "update:modelValue": [value: string | string[]] }>();
 const { message, description, touch } = useField(props);
 const open = ref(false);
 const query = ref("");
@@ -83,7 +84,23 @@ function close() {
 }
 watch(() => props.disabled, close);
 const pane = useOverlay("select", () => open.value, close);
+const display = computed(() =>
+  Array.isArray(props.modelValue) ? props.modelValue.join("、") : props.modelValue,
+);
+function selected(item: string) {
+  return props.multiple && Array.isArray(props.modelValue)
+    ? props.modelValue.includes(item)
+    : props.modelValue === item;
+}
 function choose(value: string) {
+  if (props.multiple && !props.disabled) {
+    const prev = Array.isArray(props.modelValue) ? props.modelValue : [];
+    emit(
+      "update:modelValue",
+      prev.includes(value) ? prev.filter((x) => x !== value) : [...prev, value],
+    );
+    return;
+  }
   if (!props.disabled) emit("update:modelValue", value);
   close();
 }

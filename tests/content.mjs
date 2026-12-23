@@ -39,7 +39,9 @@ export async function checkContent(p, kind, width) {
   const date = await $(".article-date .hx-value").innerText();
   assert.match(date, /-15$/);
   await click(".hx-switch");
+  await click(".hx-segments .hx-btn", 1);
   await click(".article-preview");
+  await has(".article-copy .article-cover", "山野日记");
   for (const msg of ["山野日记", "<正文>", "旅行", date, "评论已关闭"])
     await has(".article-copy", msg);
   await click(".hx-popup-cancel");

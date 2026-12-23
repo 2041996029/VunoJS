@@ -121,7 +121,8 @@ const missing = mount(
   {},
 );
 missing().i();
-missing().x();
+assert.equal(missing().x, "取消");
+missing().y();
 assert.equal(missing().k, "项目状态不能为空");
 const dateProblem = (modelValue, range = false) =>
   mount("HnDatePicker", { ...binding("draft-date"), modelValue, range }, {})().k;

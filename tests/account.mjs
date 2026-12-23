@@ -78,6 +78,12 @@ export async function checkAccount(p, kind, width) {
   assert.equal(await $(".hx-switch.hx-on").count(), 1);
   assert.match(await switches.first().getAttribute("class"), /hx-on/);
   assert.match(await $(".saved").innerText(), /春日工作室/);
+  await click($(".clear-settings"));
+  await click($(".hx-cancel"));
+  await $(".saved").waitFor();
+  await click($(".clear-settings"));
+  await click($(".hx-dialog-pane .hx-confirm"));
+  await $(".saved").waitFor({ state: "detached" });
   await click($(".account-back"));
   await home();
 }

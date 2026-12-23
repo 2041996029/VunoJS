@@ -1,0 +1,28 @@
+.hx-transfer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hx-tree-panel {
+  position: relative;
+  top: auto;
+  left: auto;
+}
+.hx-disabled {
+  opacity: var(--hx-disabled-opacity);
+  pointer-events: none;
+}
+.hx-schema {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hx-schema .hx-control {
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 759px) {
+  .hx-transfer {
+    grid-template-columns: 1fr;
+  }
+}

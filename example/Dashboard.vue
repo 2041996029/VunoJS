@@ -37,6 +37,13 @@
         <HnEmpty v-else class="dash-none" label="暂无概览数据" action="恢复示例" @action="load()" />
       </view>
       <template v-else>
+        <view class="hx-card"
+          ><view class="hx-heading">工作台 · 今日待办</view
+          ><view class="dash-actions"
+            ><HnButton label="核对项目详情" @click="visit('detail')" /><HnButton
+              label="撰写本周动态"
+              @click="visit('editor')" /></view
+        ></view>
         <view class="dash-metrics">
           <view class="hx-card dash-metric" v-for="item in metrics" :key="item.label">
             <text class="hx-muted">{{ item.label }}</text>
@@ -93,7 +100,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 /* imports */
-import { back } from "./navigation";
+import { back, visit } from "./navigation";
 import { usePageKeyboard } from "./dashboard-keyboard";
 
 usePageKeyboard(".dashboard");

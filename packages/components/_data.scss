@@ -1,0 +1,140 @@
+.hx-badge-wrap,
+.hx-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+}
+.hx-badge {
+  background: var(--hn-danger);
+  color: var(--hn-surface);
+  padding: 2px 6px;
+  border-radius: 14px;
+  font-size: var(--hn-f-12);
+}
+.hx-dot {
+  height: 8px;
+  width: 8px;
+  padding: 0;
+}
+.hx-avatar {
+  overflow: hidden;
+  justify-content: center;
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+  border: 2px solid var(--hn-surface);
+}
+.hx-avatar-stack {
+  margin-left: -12px;
+}
+.hx-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.hx-picture {
+  position: relative;
+  overflow: hidden;
+  background: var(--hn-field);
+  border-radius: var(--hn-radius-control);
+}
+.hx-image-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.hx-zoom {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+.hx-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hn-line);
+}
+.hx-desc {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.hx-figure {
+  font-size: var(--hn-f-28);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.hx-event {
+  position: relative;
+  border-left: 1px solid var(--hn-line);
+  padding: 0 0 20px 18px;
+  margin-left: 6px;
+  &:before {
+    content: "";
+    background: var(--hn-accent);
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    left: -5px;
+    top: 6px;
+  }
+}
+.hx-meter {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  min-width: 84px;
+  border-radius: 8px;
+  background: var(--hn-line);
+}
+.hx-fill {
+  background: var(--hn-accent);
+  height: 100%;
+  border-radius: 8px;
+}
+.hx-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  &:after {
+    content: "";
+    width: 50px;
+    height: 50px;
+    background: var(--hn-surface);
+    border-radius: 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hx-busy-fill {
+    animation: hx-move 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes hx-move {
+  to {
+    transform: translateX(200%);
+  }
+}
+.hx-window {
+  display: block;
+  overflow: auto;
+  width: 100%;
+}
+.hx-virtual-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hn-line);
+}
+.hx-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.hx-tree-row .hx-inline {
+  margin: 0;
+}

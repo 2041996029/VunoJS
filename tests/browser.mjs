@@ -4,6 +4,7 @@ import { checkContent } from "./content.mjs";
 import { checkDashboard } from "./dashboard.mjs";
 import { checkRecords } from "./records.mjs";
 import { checkAccount } from "./account.mjs";
+import {checkTemplates} from "./templates.mjs";
 import { checkCatalog } from "./catalog.mjs";
 import { verifyUnmount } from "./unmount.mjs";
 import { chromium } from "playwright-core";
@@ -91,6 +92,7 @@ try {
           await p.goto(server.resolvedUrls.local[0]);
           await run(p, kind, width);
           await checkCatalog(p, kind, width);
+          await checkTemplates(p,width);
           await checkAccount(p, kind, width);
           await checkRecords(p, kind, width);
           await checkDashboard(p, kind, width);

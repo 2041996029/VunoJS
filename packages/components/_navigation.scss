@@ -1,0 +1,115 @@
+.hx-float,
+.hx-notice,
+.hx-tour,
+.hx-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  border-radius: var(--hn-radius-panel);
+  box-sizing: border-box;
+  border: 1px solid var(--hn-line);
+  overflow-wrap: anywhere;
+  max-height: 80vh;
+  overflow: auto;
+}
+.hx-float,
+.hx-tour,
+.hx-notices {
+  position: fixed;
+  z-index: 1250;
+  right: 12px;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  box-shadow: 0 8px 24px rgba(20, 35, 60, 0.13);
+}
+.hx-float {
+  right: auto;
+  left: 12px;
+  top: 25vh;
+}
+.hx-notices {
+  top: calc(12px + env(safe-area-inset-top));
+  max-height: 80vh;
+  overflow: auto;
+}
+.hx-tour {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+.hx-highlight {
+  position: fixed;
+  outline: 3px solid var(--hn-accent);
+  pointer-events: none;
+  z-index: 1240;
+}
+.hx-drawer {
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.hx-drawer-sheet {
+  width: min(420px, 90vw);
+  max-height: 100vh;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  border-radius: 0;
+}
+.hx-drawer-left {
+  justify-content: flex-start;
+}
+.hx-drawer-bottom {
+  align-items: flex-end;
+  justify-content: center;
+}
+.hx-drawer-bottom .hx-drawer-sheet {
+  width: 100%;
+  max-height: 85vh;
+  border-radius: 20px 20px 0 0;
+}
+.hx-alert {
+  background: var(--hn-selected);
+  padding: 16px;
+  border-left: 4px solid var(--hn-accent);
+  border-radius: var(--hn-radius-nav);
+}
+.hx-result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+.hx-destructive {
+  color: var(--hn-danger);
+  font-weight: bold;
+}
+.hx-step {
+  margin: 0;
+  background: var(--hn-field);
+  font-size: var(--hn-f-14);
+  color: var(--hn-ink);
+  border: none;
+  border-radius: 8px;
+}
+.hx-step[aria-current="step"],
+.hx-inline[aria-current="location"] {
+  font-weight: 700;
+  text-decoration: underline;
+  color: var(--hn-accent);
+}
+.hx-top {
+  position: fixed;
+  right: 20px;
+  bottom: 72px;
+  z-index: 60;
+}
+.hx-page-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}

@@ -62,6 +62,17 @@
           >
         </HnForm>
       </view>
+      <view class="hx-card" v-if="saved"
+        ><view class="hx-heading">危险操作</view
+        ><HnButton
+          class="clear-settings"
+          label="清除已保存的设置"
+          :disabled="busy"
+          @click="confirmClear = true"
+      /></view>
+      <HnDialog v-model="confirmClear" title="清除已保存的设置" @confirm="clearSaved"
+        >本次演示将恢复默认设置，是否继续？</HnDialog
+      >
       <view class="hx-card saved" role="status" v-if="saved">
         <view class="hx-heading">上次保存的设置</view>
         <view>{{ saved.name }} · {{ saved.email }}</view>
@@ -89,6 +100,11 @@ const defaults = {
   notify: false,
   chart: charts,
 };
+const confirmClear = ref(false);
+function clearSaved() {
+  saved.value = undefined;
+  reset();
+}
 const saved = ref<typeof defaults>();
 const {
   values,

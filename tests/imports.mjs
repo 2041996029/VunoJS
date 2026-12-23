@@ -4,6 +4,14 @@ import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 const root = resolve("apps/vue");
 import { components } from "../build/registry.mjs";
+const dependencies = {
+  HnActionSheet: ["HnPopup"],
+  HnPicker: ["HnPopup"],
+  HnTreeSelect: ["HnTree"],
+  HnProForm: ["HnDynamicForm"],
+  HnSearchForm: ["HnDynamicForm"],
+  HnProTable: ["HnTable", "HnPagination"],
+};
 for (const name of components) {
   const id = resolve(root, "src/only-" + name + ".js");
   const output = await build({
@@ -17,8 +25,7 @@ for (const name of components) {
           if (path === id) return id;
         },
         load(path) {
-          if (path === id)
-            return `import { ${name} } from "@vunojs/vue"; export default ${name}`;
+          if (path === id) return `import { ${name} } from "@vunojs/vue"; export default ${name}`;
         },
       },
     ],
@@ -31,8 +38,8 @@ for (const name of components) {
   });
   const code = output[0].output[0].code;
   assert.deepEqual(
-    [...code.matchAll(/__name:\s*["'](Hn\w+)["']/g)].map((match) => match[1]),
-    [name],
+    [...code.matchAll(/__name:\s*["'](Hn\w+)["']/g)].map((match) => match[1]).sort(),
+    [name, ...(dependencies[name] || [])].sort(),
   );
   if (name === "HnButton") {
     assert.match(code, /hx-btn/);
@@ -42,7 +49,7 @@ for (const name of components) {
     assert.match(code, /hx-invalid/);
     assert.doesNotMatch(code, /hx-day|hx-dialog-pane|hx-table|hx-option|document\.body/);
   }
-  console.log(name, Buffer.byteLength(code), "bytes, other components absent");
+  console.log(name, Buffer.byteLength(code), "bytes, exact component dependencies verified");
 }
 const wx = readFileSync("apps/uni/dist/build/mp-weixin/common/vendor.js", "utf8");
 assert.doesNotMatch(wx, /document\.body\.style\.overflow|hx-.*-pane\b/);

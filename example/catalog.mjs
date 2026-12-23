@@ -1,4 +1,10 @@
 // 每条定义同时生成可运行的 SFC 与复制文本。只使用已安装包的公共接口。
+import { foundation } from "./foundation.mjs";
+import { controls } from "./controls.mjs";
+import { display } from "./display.mjs";
+import { navigation } from "./navigation.mjs";
+import { business } from "./business.mjs";
+import { mobile } from "./mobile.mjs";
 export const examples = [
   {
     name: "HnButton",
@@ -30,10 +36,10 @@ export const examples = [
     name: "HnSelect",
     title: "下拉选择",
     group: "表单",
-    body: '<HnSelect v-model="category" label="分类" :options="options" searchable />',
-    state: 'const category = ref("随笔")\nconst options = ["随笔", "旅行", "摄影"]',
+    body: '<HnSelect v-model="category" label="分类" :options="options" searchable />\n<HnSelect v-model="many" multiple label="多个分类" :options="options" />',
+    state: 'const many=ref<string[]>([])\nconst category = ref("随笔")\nconst options = ["随笔", "旅行", "摄影"]',
     platform: "宽屏浏览器使用锚点面板，窄屏使用底部面板。微信使用触摸选择。",
-    error: "传入数组作为单选值会造成选中态错误。多选请用 HnCheckbox。",
+    error: "传入数组作为单选值会造成选中态错误。multiple 模式使用字符串数组，点选立即回写。",
   },
   {
     name: "HnDatePicker",
@@ -156,4 +162,10 @@ export const examples = [
     platform: "浏览器和微信都使用静态占位，默认 3 行，最多 20 行。",
     error: "加载结束后要切换为真实内容、空态或错误提示，避免一直占位。",
   },
+  ...foundation,
+  ...controls,
+  ...display,
+  ...navigation,
+  ...business,
+  ...mobile,
 ];
