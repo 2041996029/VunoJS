@@ -1,0 +1,1 @@
+import{d as e,o as t,c as s,a as o,u as c,al as r,n,e as d}from"./index-B-KArO_S.js";const l=e({__name:"DemoStatistic",props:{dark:{type:Boolean}},setup(a){return(_,m)=>(t(),s("div",{class:n(["hx-root demo-stack",{"hx-dark":a.dark}])},[o(c(r),{label:"本月访问量",value:13268,trend:12.5})],2))}}),p=d(l,[["__scopeId","data-v-7c474fce"]]);export{p as default};

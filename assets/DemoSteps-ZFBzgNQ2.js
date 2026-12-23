@@ -1,0 +1,1 @@
+import{d as a,o as s,c as o,a as t,u as r,am as c,n,e as m}from"./index-B-KArO_S.js";const d=a({__name:"DemoSteps",props:{dark:{type:Boolean}},setup(e){return(p,_)=>(s(),o("div",{class:n(["hx-root demo-stack",{"hx-dark":e.dark}])},[t(r(c),{items:["填写","确认","完成"],current:1})],2))}}),f=m(d,[["__scopeId","data-v-828dc526"]]);export{f as default};
