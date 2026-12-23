@@ -1,0 +1,1 @@
+import{d as e,o,c as s,a as t,u as r,N as c,n,e as m}from"./index-A5jRbBy9.js";const _=e({__name:"DemoImage",props:{dark:{type:Boolean}},setup(a){return(d,p)=>(o(),s("div",{class:n(["hx-root demo-stack",{"hx-dark":a.dark}])},[t(r(c),{src:"",alt:"项目封面",ratio:2})],2))}}),f=m(_,[["__scopeId","data-v-c05870b2"]]);export{f as default};

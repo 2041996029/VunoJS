@@ -1,0 +1,1 @@
+import{d as a,o as s,c as o,a as t,u as r,f as c,n,e as l}from"./index-A5jRbBy9.js";const d=a({__name:"DemoAlert",props:{dark:{type:Boolean}},setup(e){return(m,_)=>(s(),o("div",{class:n(["hx-root demo-stack",{"hx-dark":e.dark}])},[t(r(c),{title:"同步提醒",message:"离线时只保留本地草稿。",closable:""})],2))}}),f=l(d,[["__scopeId","data-v-909ed6a2"]]);export{f as default};

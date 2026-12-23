@@ -1,0 +1,1 @@
+import{d as c,o as n,c as r,a as e,u as a,M as o,n as t,e as m}from"./index-A5jRbBy9.js";const d=c({__name:"DemoIcon",props:{dark:{type:Boolean}},setup(s){return(_,l)=>(n(),r("div",{class:t(["hx-root demo-stack",{"hx-dark":s.dark}])},[e(a(o),{name:"search",label:"搜索",size:28}),e(a(o),{name:"check"})],2))}}),f=m(d,[["__scopeId","data-v-88d4a9ec"]]);export{f as default};

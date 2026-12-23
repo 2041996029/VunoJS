@@ -1,0 +1,1 @@
+import{d as a,o as s,c as o,a as r,u as c,L as n,n as t,e as l}from"./index-A5jRbBy9.js";const d=a({__name:"DemoGrid",props:{dark:{type:Boolean}},setup(e){return(m,_)=>(s(),o("div",{class:t(["hx-root demo-stack",{"hx-dark":e.dark}])},[r(c(n),{columns:3,cells:[{key:"a",label:"项目",span:2},{key:"b",label:"状态"}]})],2))}}),i=l(d,[["__scopeId","data-v-b8608858"]]);export{i as default};

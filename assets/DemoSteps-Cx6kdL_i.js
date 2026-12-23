@@ -1,0 +1,1 @@
+import{d as a,o as s,c as o,a as t,u as r,al as n,n as c,e as m}from"./index-A5jRbBy9.js";const p=a({__name:"DemoSteps",props:{dark:{type:Boolean}},setup(e){return(_,d)=>(s(),o("div",{class:c(["hx-root demo-stack",{"hx-dark":e.dark}])},[t(r(n),{items:["填写","确认","完成"],current:1})],2))}}),f=m(p,[["__scopeId","data-v-e291a989"]]);export{f as default};

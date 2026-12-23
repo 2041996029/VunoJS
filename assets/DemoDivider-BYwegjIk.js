@@ -1,0 +1,1 @@
+import{d as r,o as t,c,a as e,u as a,i as o,n,e as d}from"./index-A5jRbBy9.js";const _=r({__name:"DemoDivider",props:{dark:{type:Boolean}},setup(s){return(i,m)=>(t(),c("div",{class:n(["hx-root demo-stack",{"hx-dark":s.dark}])},[e(a(o),{label:"今天"}),e(a(o),{gap:8})],2))}}),l=d(_,[["__scopeId","data-v-3977e55b"]]);export{l as default};
