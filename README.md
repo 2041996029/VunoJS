@@ -2,7 +2,7 @@
 
 **82 个组件家族 · 6 个页面模板 · Vue 3 / H5 / 微信小程序**
 
-用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。当前版本为本地候选版，尚未发布至 npm。
+用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.0.0 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.0.0) 提供两个独立安装包，尚未发布至 npm。
 
 ## 选择安装包
 
@@ -56,7 +56,17 @@ pnpm run preview
 
 ## 在自己的工程使用
 
-将 artifacts 中对应的 tgz 复制到目标项目，再用 npm install 加文件相对路径安装。以下为普通 Vue 示例。
+从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.0.0) 下载对应的 tgz 和 SHA256SUMS，或使用本地构建的 artifacts。将包复制到目标项目根目录，按宿主选择一条命令。
+
+```sh
+# Vue 3 / PC Web
+npm install ./vunojs-vue-1.0.0.tgz
+
+# uni-app / H5 / 微信小程序
+npm install ./vunojs-uni-1.0.0.tgz
+```
+
+以下为普通 Vue 示例。
 
 ```vue
 <script setup lang="ts">
