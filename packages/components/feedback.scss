@@ -1,0 +1,104 @@
+.hx-popup.hx-bottom {
+  align-items: flex-end;
+}
+.hx-bottom .hx-popup-pane {
+  width: 100%;
+  max-width: 540px;
+  border-radius: var(--hn-radius-dialog) var(--hn-radius-dialog) 0 0;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.hx-popup-body {
+  margin: 12px 0 16px;
+  overflow-wrap: anywhere;
+}
+.hx-popup-pane .hx-popup-cancel {
+  width: 100%;
+  background: var(--hn-field);
+  border-color: transparent;
+}
+.hx-toast,
+.hx-loading,
+.hx-loading-content,
+.hx-toast-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hx-toast,
+.hx-loading-mask .hx-loading-content {
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--hn-radius-panel);
+  background: var(--hn-surface);
+  box-shadow: var(--hn-dialog-shadow);
+  border: 1px solid var(--hn-line);
+  color: var(--hn-ink);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.hx-toast {
+  position: fixed;
+  top: calc(18px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1300;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(420px, 90vw);
+}
+.hx-toast-symbol {
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+  font-weight: 700;
+}
+.hx-toast-error .hx-toast-symbol {
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-toast-success .hx-toast-symbol {
+  background: var(--hn-mint);
+  color: var(--hn-success);
+}
+.hx-loading-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--hn-overlay);
+  z-index: 1200;
+  outline: none;
+  touch-action: none;
+}
+.hx-loading-content {
+  gap: 10px;
+  max-width: 90%;
+}
+.hx-spinner {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid var(--hn-line);
+  border-top-color: var(--hn-accent);
+  border-radius: 50%;
+  animation: hx-turn 0.8s linear infinite;
+}
+@keyframes hx-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-spinner {
+    animation: none;
+  }
+}
+@media (max-width: 759px) {
+  .hx-toast {
+    top: calc(52px + env(safe-area-inset-top));
+  }
+}

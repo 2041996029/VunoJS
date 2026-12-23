@@ -1,0 +1,60 @@
+<template>
+  <view class="hx-table" role="table" :aria-label="label">
+    <view class="hx-tr hx-head" role="row">
+      <text v-if="selectable" class="hx-pick-cell" role="columnheader">选择</text>
+      <text v-for="col in columns" :key="col.key" class="hx-td" role="columnheader">{{
+        col.label
+      }}</text>
+      <text class="hx-td" role="columnheader">操作</text>
+    </view>
+    <view
+      v-for="row in rows"
+      :key="row.id"
+      class="hx-tr"
+      :class="{ 'hx-picked': selectable && checked(row.id) }"
+      role="row"
+    >
+      <view v-if="selectable" class="hx-td hx-pick-cell" role="cell">
+        <text class="hx-mobile-label">选择</text>
+        <button
+          class="hx-btn hx-pick"
+          role="checkbox"
+          :aria-label="'选择 ' + row.id"
+          :aria-checked="checked(row.id)"
+          :class="{ 'hx-checked': checked(row.id) }"
+          @click="toggle(row.id)"
+        >
+          <text class="hx-mark" aria-hidden="true"></text>
+        </button>
+      </view>
+      <view v-for="col in columns" :key="col.key" class="hx-td" role="cell">
+        <text class="hx-mobile-label">{{ col.label }}</text
+        ><text>{{ row[col.key] }}</text>
+      </view>
+      <view class="hx-td" role="cell">
+        <button class="hx-link" :aria-label="'查看 ' + row.id" @click="$emit('select', row.id)">
+          查看详情
+        </button>
+      </view>
+    </view>
+    <view v-if="!rows.length" class="hx-empty">没有匹配的项目</view>
+  </view>
+</template>
+<script setup lang="ts">
+const props = defineProps<{
+  selectable?: boolean;
+  checkedIds?: string[];
+  label: string;
+  columns: { key: string; label: string }[];
+  rows: ({ id: string } & Record<string, string>)[];
+}>();
+const emit = defineEmits<{ select: [id: string]; "update:checkedIds": [ids: string[]] }>();
+function checked(id: string) {
+  return props.checkedIds?.includes(id) ?? false;
+}
+function toggle(id: string) {
+  if (!props.selectable) return;
+  const ids = props.checkedIds || [];
+  emit("update:checkedIds", checked(id) ? ids.filter((value) => value !== id) : [...ids, id]);
+}
+</script>

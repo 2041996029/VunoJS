@@ -1,0 +1,24 @@
+{
+  "name": "vunojs-workspace",
+  "version": "0.1.0-rc.2",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "node tests/registry.mjs && vue-tsc --project tsconfig.json && node build/pack.mjs && node build/example.mjs",
+    "verify": "node tests/registry.mjs --weixin && vue-tsc -p apps/vue/tsconfig.json && node tests/imports.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/browser.mjs",
+    "preview": "node build/preview.mjs",
+    "verify:wx": "node tests/weixin.cjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "@vue/compiler-sfc": "3.4.21",
+    "vue": "3.4.21",
+    "vite": "5.2.8",
+    "typescript": "5.7.3",
+    "vue-tsc": "2.2.10",
+    "sass": "1.83.4",
+    "miniprogram-automator": "0.12.1",
+    "playwright-core": "1.66.1"
+  }
+}

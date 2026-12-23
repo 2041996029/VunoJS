@@ -1,0 +1,60 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "Vuno JS"
+      }
+    },
+    {
+      "path": "pages/templates/Admin",
+      "style": { "navigationBarTitleText": "Vuno JS · 管理后台" }
+    },
+    {
+      "path": "pages/templates/Detail",
+      "style": { "navigationBarTitleText": "Vuno JS · 项目详情" }
+    },
+    {
+      "path": "pages/catalog/Catalog",
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 组件中心"
+      }
+    },
+    {
+      "path": "pages/account/Login",
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 演示登录"
+      }
+    },
+    {
+      "path": "pages/account/Settings",
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 设置"
+      }
+    },
+    {
+      "path": "pages/records/Records",
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 数据管理"
+      }
+    },
+    {
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 数据概览"
+      },
+      "path": "pages/dashboard/Dashboard"
+    },
+    {
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 内容编辑"
+      },
+      "path": "pages/content/Editor"
+    },
+    {
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 媒体中心"
+      },
+      "path": "pages/content/Media"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+.hx-tabbar,
+.hx-mobile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--hn-surface);
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 12px;
+  box-sizing: border-box;
+}
+.hx-tabbar .hx-inline {
+  color: var(--hn-muted);
+  min-height: 44px;
+}
+.hx-tabbar [aria-current="page"] {
+  color: var(--hn-accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.hx-docked,
+.hx-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 80;
+}
+.hx-docked {
+  bottom: 0;
+  padding-bottom: calc(4px + env(safe-area-inset-bottom));
+}
+.hx-mobile-head {
+  justify-content: space-between;
+}
+.hx-fixed {
+  top: 0;
+  padding-top: calc(4px + env(safe-area-inset-top));
+}
+.hx-nav-placeholder {
+  height: calc(48px + env(safe-area-inset-top));
+}
+.hx-slide {
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+  border-radius: var(--hn-radius-panel);
+  touch-action: pan-y;
+}
+.hx-marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hx-running {
+    display: inline-block;
+    white-space: nowrap;
+    animation: hx-marquee 14s linear infinite;
+  }
+}
+@keyframes hx-marquee {
+  from {
+    transform: translateX(60%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.hx-wheel {
+  flex: 1;
+  max-height: 200px;
+  overflow: auto;
+  scroll-snap-type: y mandatory;
+  min-width: 0;
+}
+.hx-wheel .hx-btn {
+  width: 100%;
+  scroll-snap-align: center;
+}

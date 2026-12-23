@@ -1,0 +1,5 @@
+{
+  "name": "@vunojs/source",
+  "private": true,
+  "type": "module"
+}
