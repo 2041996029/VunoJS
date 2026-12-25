@@ -1,0 +1,128 @@
+# Vuno JS
+
+> 基于 Vue 3 的跨端 UI 组件库：一套源码，适配 PC Web、移动 H5 与微信小程序。
+
+站点：https://2041996029.github.io/VunoJS/ · 源码：https://github.com/2041996029/VunoJS
+
+## 文档
+- [开发指南](https://2041996029.github.io/VunoJS/guide/): 从安装 Vuno JS、引入样式到创建第一个 HnSwitch 组件：Vue 3 与 uni-app 双包安装、SHA256 校验与运行步骤。
+- [组件](https://2041996029.github.io/VunoJS/components/): 浏览 Vuno JS 全部 84 个组件：基础、表单、反馈、列表、导航与数据展示分组，每个组件提供在线演示、API 说明及 Vue 3 / uni-app 源码。
+- [设计](https://2041996029.github.io/VunoJS/design/): Vuno JS 设计系统与主题指南：hx-root 作用域、深色模式、主题 CSS 变量、760px 响应式断点与可访问性约定。
+- [示例](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板与在线演示：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器，全部本地模拟，不连接真实后端。
+- [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.0.0 正式版与 1.0.1-rc.3 本地预览的组件、输入、可访问性、账本与官网更新记录。
+
+## 组件（84）
+- [按钮 HnButton](https://2041996029.github.io/VunoJS/components/button/): 按钮 HnButton：Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [状态标签 HnTag](https://2041996029.github.io/VunoJS/components/tag/): 状态标签 HnTag：微信与浏览器共用主题色，状态需要同时提供文字。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [输入框 HnInput](https://2041996029.github.io/VunoJS/components/input/): 输入框 HnInput：浏览器和微信输入事件结构不同，v-model 统一返回字符串；提交边界（失焦 / 确认）会先同步 H5 当前文本。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [下拉选择 HnSelect](https://2041996029.github.io/VunoJS/components/select/): 下拉选择 HnSelect：宽屏浏览器使用锚点面板，窄屏使用底部面板。微信使用触摸选择。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [日期选择器 HnDatePicker](https://2041996029.github.io/VunoJS/components/date-picker/): 日期选择器 HnDatePicker：各端统一使用 YYYY-MM-DD。浏览器可按 Esc 取消，微信可点击遮罩取消。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [单选 HnRadio](https://2041996029.github.io/VunoJS/components/radio/): 单选 HnRadio：浏览器支持键盘聚焦后激活，微信通过点击切换。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [多选 HnCheckbox](https://2041996029.github.io/VunoJS/components/checkbox/): 多选 HnCheckbox：浏览器和微信都以字符串数组保存选择，不依赖原生表单序列化。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [开关 HnSwitch](https://2041996029.github.io/VunoJS/components/switch/): 开关 HnSwitch：浏览器可通过键盘操作，微信点击切换，两端都返回布尔值。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [表单 HnForm](https://2041996029.github.io/VunoJS/components/form/): 表单 HnForm：浏览器与微信均通过 submit 事件提交，字段放在默认插槽。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [确认对话框 HnDialog](https://2041996029.github.io/VunoJS/components/dialog/): 确认对话框 HnDialog：浏览器支持焦点恢复与 Esc，微信使用取消按钮或遮罩；locked 且无交互子项时焦点落在面板，确认/取消同轮互斥。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [弹出面板 HnPopup](https://2041996029.github.io/VunoJS/components/popup/): 弹出面板 HnPopup：底部面板预留安全区，浏览器支持 Esc，微信使用遮罩或按钮关闭。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [轻提示 HnToast](https://2041996029.github.io/VunoJS/components/toast/): 轻提示 HnToast：浏览器和微信均在页面内显示，不依赖系统提示框。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [加载提示 HnLoading](https://2041996029.github.io/VunoJS/components/loading/): 加载提示 HnLoading：开启 mask 后浏览器会锁定滚动并管理焦点，微信需另外验证触摸行为。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [数据表格 HnTable](https://2041996029.github.io/VunoJS/components/table/): 数据表格 HnTable：760px 起使用表格，小屏使用卡片。选择与查看详情是独立操作。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [分页 HnPagination](https://2041996029.github.io/VunoJS/components/pagination/): 分页 HnPagination：各端从第 1 页开始，窄屏分页控件会折行。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [空态与重试 HnEmpty](https://2041996029.github.io/VunoJS/components/empty/): 空态与重试 HnEmpty：浏览器和微信都由父级监听 action 处理重试，此处模拟成功后的空列表。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [骨架屏 HnSkeleton](https://2041996029.github.io/VunoJS/components/skeleton/): 骨架屏 HnSkeleton：浏览器和微信都使用静态占位，默认 3 行，最多 20 行。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [图标 HnIcon](https://2041996029.github.io/VunoJS/components/icon/): 图标 HnIcon：纯 CSS 绘制，默认 20px，支持 12 至 96px。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [文字 HnTypography](https://2041996029.github.io/VunoJS/components/typography/): 文字 HnTypography：默认正文，设 lines 启用截断。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [链接 HnLink](https://2041996029.github.io/VunoJS/components/link/): 链接 HnLink：浏览器默认当前页，external 隔离新窗口。微信仅发 click，由宿主处理跳转。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [分割线 HnDivider](https://2041996029.github.io/VunoJS/components/divider/): 分割线 HnDivider：默认水平，间距 12px。vertical 适合横排容器。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [间距 HnSpace](https://2041996029.github.io/VunoJS/components/space/): 间距 HnSpace：默认横排，可换行，间距 8px。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [栅格 HnGrid](https://2041996029.github.io/VunoJS/components/grid/): 栅格 HnGrid：默认三列，窄屏一列。cells 的 span 和 offset 受列数约束。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [容器 HnContainer](https://2041996029.github.io/VunoJS/components/container/): 容器 HnContainer：默认最大宽度 1120px，两侧 16px。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [卡片 HnCard](https://2041996029.github.io/VunoJS/components/card/): 卡片 HnCard：标题、说明均可省略，操作放入 actions。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [侧边栏 HnSidebar](https://2041996029.github.io/VunoJS/components/sidebar/): 侧边栏 HnSidebar：默认宽度 240px，窄屏抽屉，浏览器 Esc 关闭抽屉。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [响应式布局 HnResponsive](https://2041996029.github.io/VunoJS/components/responsive/): 响应式布局 HnResponsive：760px 以下使用 narrow 插槽，默认回退普通内容。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [面板分隔 HnSplitter](https://2041996029.github.io/VunoJS/components/splitter/): 面板分隔 HnSplitter：默认范围 15–85%，复位至 50%。浏览器支持拖动、左右键和 Home、End。微信使用折叠与复位。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [滑块 HnSlider](https://2041996029.github.io/VunoJS/components/slider/): 滑块 HnSlider：默认范围 0–100，步长 1，松开后才提交。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [数字输入 HnInputNumber](https://2041996029.github.io/VunoJS/components/input-number/): 数字输入 HnInputNumber：默认步长 1。失焦校验，长按加减连续调整；无效草稿保留上次有效 modelValue，validity 事件与 validate() 暴露草稿状态。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [多行输入 HnTextarea](https://2041996029.github.io/VunoJS/components/textarea/): 多行输入 HnTextarea：默认不限长度，计数按 UTF-16 单元。微信使用宿主自适应高度。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [评分 HnRating](https://2041996029.github.io/VunoJS/components/rating/): 评分 HnRating：默认整星。半星模式重复点击同一颗星可选整星，浏览器支持左右键。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [分段控制器 HnSegmented](https://2041996029.github.io/VunoJS/components/segmented/): 分段控制器 HnSegmented：浏览器支持左右键和首尾键，小屏横向滚动。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [时间选择 HnTimePicker](https://2041996029.github.io/VunoJS/components/time-picker/): 时间选择 HnTimePicker：默认 HH:mm，seconds 开启秒，步长作用于分钟。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [日历 HnCalendar](https://2041996029.github.io/VunoJS/components/calendar/): 日历 HnCalendar：周一为首日，传 YYYY-MM-DD，支持 mark 插槽。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [年月选择 HnYearMonthPicker](https://2041996029.github.io/VunoJS/components/year-month-picker/): 年月选择 HnYearMonthPicker：使用本地年月，范围含起止月份。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [树形控件 HnTree](https://2041996029.github.io/VunoJS/components/tree/): 树形控件 HnTree：展开使用按钮或左右键，默认多选并向已加载叶子级联；结构变化后分支键归一为叶子，叶索引缓存供勾选态复用。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [徽标 HnBadge](https://2041996029.github.io/VunoJS/components/badge/): 徽标 HnBadge：默认上限 99，支持 dot。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [头像 HnAvatar](https://2041996029.github.io/VunoJS/components/avatar/): 头像 HnAvatar：默认圆形 40px，图片失败显示首字或插槽。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [列表 HnList](https://2041996029.github.io/VunoJS/components/list/): 列表 HnList：支持 loading、empty 与 more 插槽。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [描述列表 HnDescriptions](https://2041996029.github.io/VunoJS/components/descriptions/): 描述列表 HnDescriptions：默认两列，移动端一列。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [统计数值 HnStatistic](https://2041996029.github.io/VunoJS/components/statistic/): 统计数值 HnStatistic：默认精度 0，趋势按百分数输入；非有限数字显示 —，趋势隐藏。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [时间线 HnTimeline](https://2041996029.github.io/VunoJS/components/timeline/): 时间线 HnTimeline：时间文本由宿主格式化。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [折叠面板 HnCollapse](https://2041996029.github.io/VunoJS/components/collapse/): 折叠面板 HnCollapse：默认多开并保留内容，按钮可用回车切换。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [进度条 HnProgress](https://2041996029.github.io/VunoJS/components/progress/): 进度条 HnProgress：支持 circle；不传 value 或非有限数字按忙碌（不确定）显示。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [虚拟列表 HnVirtualList](https://2041996029.github.io/VunoJS/components/virtual-list/): 虚拟列表 HnVirtualList：默认固定行高 44px；index 变化即定位，重复定位同一值调用 scrollTo(index)。more 触底加载，离开底部或数据更新后可重试，不足一屏时挂载/更新后自动触发。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [图片 HnImage](https://2041996029.github.io/VunoJS/components/image/): 图片 HnImage：无地址或加载失败时显示占位，preview 发出预览事件。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [水印 HnWatermark](https://2041996029.github.io/VunoJS/components/watermark/): 水印 HnWatermark：水印层 aria-hidden、pointer-events:none，覆盖默认插槽；SVG 瓦片随内容、配色与间距重算。微信端仅静态编译验证。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [通知 HnNotification](https://2041996029.github.io/VunoJS/components/notification/): 通知 HnNotification：默认 4500ms，同键保留最后一条。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [抽屉 HnDrawer](https://2041996029.github.io/VunoJS/components/drawer/): 抽屉 HnDrawer：默认右侧，可用 left 或 bottom。浏览器 Esc 关闭。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [气泡确认 HnPopconfirm](https://2041996029.github.io/VunoJS/components/popconfirm/): 气泡确认 HnPopconfirm：确认函数等待 Promise，失败可重试。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [提示条 HnAlert](https://2041996029.github.io/VunoJS/components/alert/): 提示条 HnAlert：默认常驻，closable 可关闭。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [结果页 HnResult](https://2041996029.github.io/VunoJS/components/result/): 结果页 HnResult：宿主处理 action 和 secondary。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [文字提示 HnTooltip](https://2041996029.github.io/VunoJS/components/tooltip/): 文字提示 HnTooltip：浏览器悬停或聚焦，触屏点击。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [气泡卡片 HnPopover](https://2041996029.github.io/VunoJS/components/popover/): 气泡卡片 HnPopover：默认点击触发，浏览器可选 hover。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [引导 HnTour](https://2041996029.github.io/VunoJS/components/tour/): 引导 HnTour：target 为元素 ID，打开期间随滚动/缩放重算高亮；微信或缺少目标时显示步骤卡。打开时重置进度，不随 steps 引用变化。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [菜单 HnMenu](https://2041996029.github.io/VunoJS/components/menu/): 菜单 HnMenu：默认纵向，group 分组可折叠。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [标签页 HnTabs](https://2041996029.github.io/VunoJS/components/tabs/): 标签页 HnTabs：默认仅挂载当前项，keep 保留访问过的内容；modelValue 无匹配项时首项仍可 Tab 聚焦。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [面包屑 HnBreadcrumb](https://2041996029.github.io/VunoJS/components/breadcrumb/): 面包屑 HnBreadcrumb：默认超过五层折叠，末项为当前页；items 或 max 变化时恢复折叠。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [步骤条 HnSteps](https://2041996029.github.io/VunoJS/components/steps/): 步骤条 HnSteps：从 0 开始，默认只读。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [锚点 HnAnchor](https://2041996029.github.io/VunoJS/components/anchor/): 锚点 HnAnchor：浏览器按 ID 定位，微信监听 select 并由页面滚动。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [下拉菜单 HnDropdown](https://2041996029.github.io/VunoJS/components/dropdown/): 下拉菜单 HnDropdown：浏览器方向键切换，Esc 关闭。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [回到顶部 HnBackTop](https://2041996029.github.io/VunoJS/components/back-top/): 回到顶部 HnBackTop：默认阈值 320，微信传 scrollTop 并处理 back。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [页头 HnPageHeader](https://2041996029.github.io/VunoJS/components/page-header/): 页头 HnPageHeader：actions 插槽可放操作。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [命令面板 HnCommandPalette](https://2041996029.github.io/VunoJS/components/command-palette/): 命令面板 HnCommandPalette：打开后聚焦搜索框；↑↓ 循环移动，Enter 执行当前项，Esc 或点遮罩关闭。全局快捷键（如 Ctrl/⌘ K）由宿主绑定。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [级联选择 HnCascader](https://2041996029.github.io/VunoJS/components/cascader/): 级联选择 HnCascader：以键数组返回完整路径，支持懒加载；内置 chinaRegions 中国省市数据，默认定位到中国 / 浙江省 / 杭州市。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [树形选择 HnTreeSelect](https://2041996029.github.io/VunoJS/components/tree-select/): 树形选择 HnTreeSelect：默认单选，多选按叶子键级联。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [搜索选择 HnSearchSelect](https://2041996029.github.io/VunoJS/components/search-select/): 搜索选择 HnSearchSelect：默认防抖 250ms，保留最新响应。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [动态表单 HnDynamicForm](https://2041996029.github.io/VunoJS/components/dynamic-form/): 动态表单 HnDynamicForm：支持文本字段、条件和分组，editable 可上移、移除、触发添加。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [穿梭框 HnTransfer](https://2041996029.github.io/VunoJS/components/transfer/): 穿梭框 HnTransfer：支持筛选，移动当前筛选内已选项。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [高级表格 HnProTable](https://2041996029.github.io/VunoJS/components/pro-table/): 高级表格 HnProTable：默认每页十条，跨页保留选择，查询重置选择；dataSourceKey 或页容量变化清空选择并回到第 1 页，ref.refresh() 刷新当前页。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [高级表单 HnProForm](https://2041996029.github.io/VunoJS/components/pro-form/): 高级表单 HnProForm：读取和保存由宿主提供，保存后回读；显式 recordKey 变化才重载，同键回调替换只作废旧操作并保留草稿（refresh() 主动重读）；未给 recordKey 时回调身份变化仍触发重载。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [上传管理 HnUpload](https://2041996029.github.io/VunoJS/components/upload/): 上传管理 HnUpload：串行队列，默认超时 60 秒，使用本地失败样本演示重试。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [权限控制 HnAuth](https://2041996029.github.io/VunoJS/components/auth/): 权限控制 HnAuth：默认要求全部权限，any 表示任一。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [搜索表单 HnSearchForm](https://2041996029.github.io/VunoJS/components/search-form/): 搜索表单 HnSearchForm：默认显示两个字段，支持自定义序列化；查询/保存边界会读取当前输入，避免 uni H5 的 input 节流丢最后一个字符。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [底部导航 HnTabBar](https://2041996029.github.io/VunoJS/components/tab-bar/): 底部导航 HnTabBar：默认固定到底部并预留安全区，inline 用于文档预览。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [操作面板 HnActionSheet](https://2041996029.github.io/VunoJS/components/action-sheet/): 操作面板 HnActionSheet：底部弹出，选项按 label 返回。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [轮播 HnSwiper](https://2041996029.github.io/VunoJS/components/swiper/): 轮播 HnSwiper：默认手动切换；interval 毫秒开启播放（最低 1000ms），非循环到末页自动暂停，数据或索引变化后恢复。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [下拉刷新 HnPullRefresh](https://2041996029.github.io/VunoJS/components/pull-refresh/): 下拉刷新 HnPullRefresh：默认下拉 64px，可点击刷新。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [滑动操作 HnSwipeCell](https://2041996029.github.io/VunoJS/components/swipe-cell/): 滑动操作 HnSwipeCell：横滑或点击操作，危险右按钮需再次确认。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [导航栏 HnNavBar](https://2041996029.github.io/VunoJS/components/nav-bar/): 导航栏 HnNavBar：默认随内容滚动，fixed 预留顶部占位。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [公告栏 HnNoticeBar](https://2041996029.github.io/VunoJS/components/notice-bar/): 公告栏 HnNoticeBar：默认静态，开启滚动后可暂停；关闭后收到新 message 会重新显示。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [加载更多 HnLoadMore](https://2041996029.github.io/VunoJS/components/load-more/): 加载更多 HnLoadMore：支持加载、结束、重试状态。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [滚轮选择 HnPicker](https://2041996029.github.io/VunoJS/components/picker/): 滚轮选择 HnPicker：滚动选择列，点选或按步进调整，确认才写回；打开期间列结构变化会重建草稿并重新校验列数/选项。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+
+## 页面模板（8）
+- [管理后台](https://2041996029.github.io/VunoJS/play/#/admin): 项目统计、团队分工、编辑与归档
+- [运营中台](https://2041996029.github.io/VunoJS/play/#/admin-pro): 指标、订单、客户与权限的一站式后台
+- [登录](https://2041996029.github.io/VunoJS/play/#/login): 验证码、表单校验与失败重试
+- [注册](https://2041996029.github.io/VunoJS/play/#/register): 邮箱、密码强度与协议确认的本地模拟注册
+- [工作台](https://2041996029.github.io/VunoJS/play/#/dashboard): 趋势、指标与明细联动
+- [项目详情](https://2041996029.github.io/VunoJS/play/#/detail): 状态、时间线与归档确认
+- [设置](https://2041996029.github.io/VunoJS/play/#/settings): 偏好回填、保存和重置
+- [编辑器](https://2041996029.github.io/VunoJS/play/#/editor): 草稿恢复与封面预览
+
+## 常见问题
+
+### Vuno JS 是免费的吗？
+Vuno JS 以 MIT 许可发布，源码和 v1.0.0 正式版可在 GitHub 查看。当前 npm 注册表尚未发布，1.0.1-rc.3 是本地预览版本，安装包通过 GitHub Release 或本地构建获取。
+
+### 支持哪些平台？
+组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs/vue 与 @vunojs/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
+
+### 有多少组件和页面模板？
+当前提供 84 个组件、90 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
+
+### 如何安装和升级？
+从 GitHub Release 下载 tgz，按快速开始选择 @vunojs/vue 或 @vunojs/uni，在入口导入公共样式并核对 SHA256SUMS。当前未发布到 npm；升级前备份旧包与锁文件即可回退。
+
+### 在线演示的数据来自哪里？
+在线演示使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
+
+### 有可访问性和主题支持吗？
+支持 hx-root 作用域、深色模式与主题 CSS 变量；根主题 130 对文字色达到 4.5:1，组件中心 84 个演示在双端及 1440/390 两档完成 336 次 axe 扫描（默认状态，0 违规）。

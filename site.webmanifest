@@ -1,0 +1,26 @@
+{
+  "name": "Vuno JS · Vue 3 跨端 UI 组件库",
+  "short_name": "Vuno JS",
+  "description": "Vuno JS 是基于 Vue 3 的跨端 UI 组件库，一套源码适配 PC Web、H5 与微信小程序。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#225fea",
+  "icons": [
+    {
+      "src": "vuno.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
