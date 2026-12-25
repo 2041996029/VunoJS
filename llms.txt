@@ -70,7 +70,7 @@
 - [文字提示 HnTooltip](https://2041996029.github.io/VunoJS/components/tooltip/): 文字提示 HnTooltip：浏览器悬停或聚焦，触屏点击。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [气泡卡片 HnPopover](https://2041996029.github.io/VunoJS/components/popover/): 气泡卡片 HnPopover：默认点击触发，浏览器可选 hover。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [引导 HnTour](https://2041996029.github.io/VunoJS/components/tour/): 引导 HnTour：target 为元素 ID，打开期间随滚动/缩放重算高亮；微信或缺少目标时显示步骤卡。打开时重置进度，不随 steps 引用变化。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
-- [菜单 HnMenu](https://2041996029.github.io/VunoJS/components/menu/): 菜单 HnMenu：默认纵向，group 分组可折叠。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [菜单 HnMenu](https://2041996029.github.io/VunoJS/components/menu/): 菜单 HnMenu：默认纵向，group 分组可折叠；items[].icon 可选，传入 HnIcon 图标名并以 16px 显示。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [标签页 HnTabs](https://2041996029.github.io/VunoJS/components/tabs/): 标签页 HnTabs：默认仅挂载当前项，keep 保留访问过的内容；modelValue 无匹配项时首项仍可 Tab 聚焦。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [面包屑 HnBreadcrumb](https://2041996029.github.io/VunoJS/components/breadcrumb/): 面包屑 HnBreadcrumb：默认超过五层折叠，末项为当前页；items 或 max 变化时恢复折叠。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [步骤条 HnSteps](https://2041996029.github.io/VunoJS/components/steps/): 步骤条 HnSteps：从 0 开始，默认只读。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
