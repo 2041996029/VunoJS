@@ -1,0 +1,1 @@
+import{d as e,o,c as s,a as t,u as r,l as c,n,e as m}from"./index-B0FvDH0c.js";const _=e({__name:"DemoAvatar",props:{dark:{type:Boolean}},setup(a){return(d,p)=>(o(),s("div",{class:n(["hx-root demo-stack",{"hx-dark":a.dark}])},[t(r(c),{name:"林青",size:48})],2))}}),f=m(_,[["__scopeId","data-v-ce6b3879"]]);export{f as default};

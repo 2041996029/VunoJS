@@ -1,0 +1,1 @@
+import{d as e,o as t,c as s,a as o,u as c,an as n,n as r,e as d}from"./index-B0FvDH0c.js";const _=e({__name:"DemoStatistic",props:{dark:{type:Boolean}},setup(a){return(l,m)=>(t(),s("div",{class:r(["hx-root demo-stack",{"hx-dark":a.dark}])},[o(c(n),{label:"本月访问量",value:13268,trend:12.5})],2))}}),p=d(_,[["__scopeId","data-v-7c474fce"]]);export{p as default};
