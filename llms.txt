@@ -6,12 +6,12 @@
 
 ## 文档
 - [开发指南](https://2041996029.github.io/VunoJS/guide/): 从安装 Vuno JS、引入样式到创建第一个 HnSwitch 组件：Vue 3 与 uni-app 双包安装、SHA256 校验与运行步骤。
-- [组件](https://2041996029.github.io/VunoJS/components/): 浏览 Vuno JS 全部 84 个组件：基础、表单、反馈、列表、导航与数据展示分组，每个组件提供在线演示、API 说明及 Vue 3 / uni-app 源码。
+- [组件](https://2041996029.github.io/VunoJS/components/): 浏览 Vuno JS 全部 85 个组件：基础、表单、反馈、列表、导航与数据展示分组，每个组件提供在线演示、API 说明及 Vue 3 / uni-app 源码。
 - [设计](https://2041996029.github.io/VunoJS/design/): Vuno JS 设计系统与主题指南：hx-root 作用域、深色模式、主题 CSS 变量、760px 响应式断点与可访问性约定。
 - [示例](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板与在线演示：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器，全部本地模拟，不连接真实后端。
 - [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.0.0 正式版与 1.0.1-rc.3 本地预览的组件、输入、可访问性、账本与官网更新记录。
 
-## 组件（84）
+## 组件（85）
 - [按钮 HnButton](https://2041996029.github.io/VunoJS/components/button/): 按钮 HnButton：Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [状态标签 HnTag](https://2041996029.github.io/VunoJS/components/tag/): 状态标签 HnTag：微信与浏览器共用主题色，状态需要同时提供文字。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [输入框 HnInput](https://2041996029.github.io/VunoJS/components/input/): 输入框 HnInput：浏览器和微信输入事件结构不同，v-model 统一返回字符串；提交边界（失焦 / 确认）会先同步 H5 当前文本。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -48,6 +48,7 @@
 - [时间选择 HnTimePicker](https://2041996029.github.io/VunoJS/components/time-picker/): 时间选择 HnTimePicker：默认 HH:mm，seconds 开启秒，步长作用于分钟。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [日历 HnCalendar](https://2041996029.github.io/VunoJS/components/calendar/): 日历 HnCalendar：周一为首日，传 YYYY-MM-DD，支持 mark 插槽。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [年月选择 HnYearMonthPicker](https://2041996029.github.io/VunoJS/components/year-month-picker/): 年月选择 HnYearMonthPicker：使用本地年月，范围含起止月份。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [验证码输入 HnOtpInput](https://2041996029.github.io/VunoJS/components/otp-input/): 验证码输入 HnOtpInput：逐位输入、整段粘贴、退格回上一格、左右键移动；H5 自动聚焦下一格，微信端可逐格点击。value 始终是完整字符串。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [树形控件 HnTree](https://2041996029.github.io/VunoJS/components/tree/): 树形控件 HnTree：展开使用按钮或左右键，默认多选并向已加载叶子级联；结构变化后分支键归一为叶子，叶索引缓存供勾选态复用。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [徽标 HnBadge](https://2041996029.github.io/VunoJS/components/badge/): 徽标 HnBadge：默认上限 99，支持 dot。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [头像 HnAvatar](https://2041996029.github.io/VunoJS/components/avatar/): 头像 HnAvatar：默认圆形 40px，图片失败显示首字或插槽。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -98,14 +99,14 @@
 - [滚轮选择 HnPicker](https://2041996029.github.io/VunoJS/components/picker/): 滚轮选择 HnPicker：滚动选择列，点选或按步进调整，确认才写回；打开期间列结构变化会重建草稿并重新校验列数/选项。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 
 ## 页面模板（8）
-- [管理后台](https://2041996029.github.io/VunoJS/play/#/admin): 项目统计、团队分工、编辑与归档
-- [运营中台](https://2041996029.github.io/VunoJS/play/#/admin-pro): 指标、订单、客户与权限的一站式后台
-- [登录](https://2041996029.github.io/VunoJS/play/#/login): 验证码、表单校验与失败重试
-- [注册](https://2041996029.github.io/VunoJS/play/#/register): 邮箱、密码强度与协议确认的本地模拟注册
-- [工作台](https://2041996029.github.io/VunoJS/play/#/dashboard): 趋势、指标与明细联动
-- [项目详情](https://2041996029.github.io/VunoJS/play/#/detail): 状态、时间线与归档确认
-- [设置](https://2041996029.github.io/VunoJS/play/#/settings): 偏好回填、保存和重置
-- [编辑器](https://2041996029.github.io/VunoJS/play/#/editor): 草稿恢复与封面预览
+- [管理后台](https://2041996029.github.io/VunoJS/dome/#/admin): 项目统计、团队分工、编辑与归档
+- [运营中台](https://2041996029.github.io/VunoJS/dome/#/admin-pro): 指标、订单、客户与权限的一站式后台
+- [登录](https://2041996029.github.io/VunoJS/dome/#/login): 验证码、表单校验与失败重试
+- [注册](https://2041996029.github.io/VunoJS/dome/#/register): 邮箱、密码强度与协议确认的本地模拟注册
+- [工作台](https://2041996029.github.io/VunoJS/dome/#/dashboard): 趋势、指标与明细联动
+- [项目详情](https://2041996029.github.io/VunoJS/dome/#/detail): 状态、时间线与归档确认
+- [设置](https://2041996029.github.io/VunoJS/dome/#/settings): 偏好回填、保存和重置
+- [编辑器](https://2041996029.github.io/VunoJS/dome/#/editor): 草稿恢复与封面预览
 
 ## 常见问题
 
@@ -116,7 +117,7 @@ Vuno JS 以 MIT 许可发布，源码和 v1.0.0 正式版可在 GitHub 查看。
 组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs/vue 与 @vunojs/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
 
 ### 有多少组件和页面模板？
-当前提供 84 个组件、90 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
+当前提供 85 个组件、91 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
 
 ### 如何安装和升级？
 从 GitHub Release 下载 tgz，按快速开始选择 @vunojs/vue 或 @vunojs/uni，在入口导入公共样式并核对 SHA256SUMS。当前未发布到 npm；升级前备份旧包与锁文件即可回退。
@@ -125,4 +126,4 @@ Vuno JS 以 MIT 许可发布，源码和 v1.0.0 正式版可在 GitHub 查看。
 在线演示使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
 
 ### 有可访问性和主题支持吗？
-支持 hx-root 作用域、深色模式与主题 CSS 变量；根主题 130 对文字色达到 4.5:1，组件中心 84 个演示在双端及 1440/390 两档完成 336 次 axe 扫描（默认状态，0 违规）。
+支持 hx-root 作用域、深色模式与主题 CSS 变量；根主题 130 对文字色达到 4.5:1，组件中心 85 个演示在双端及 1440/390 两档完成 340 次 axe 扫描（默认状态，0 违规）。

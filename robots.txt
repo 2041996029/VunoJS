@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /VunoJS/dome/
 Disallow: /VunoJS/play/
+Disallow: /VunoJS/demo/
 Sitemap: https://2041996029.github.io/VunoJS/sitemap.xml
