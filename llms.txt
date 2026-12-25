@@ -7,6 +7,7 @@
 ## 文档
 - [开发指南](https://2041996029.github.io/VunoJS/guide/): 从安装 Vuno JS、引入样式到创建第一个 HnSwitch 组件：Vue 3 与 uni-app 双包安装、SHA256 校验与运行步骤。
 - [组件](https://2041996029.github.io/VunoJS/components/): 浏览 Vuno JS 全部 85 个组件：基础、表单、反馈、列表、导航与数据展示分组，每个组件提供在线演示、API 说明及 Vue 3 / uni-app 源码。
+- [图标](https://2041996029.github.io/VunoJS/icons/): 浏览 Vuno JS 图标库：基于 Lucide 1.96.0 精选的 210 个 24×24 线性图标，分 8 组，支持中文、英文名与旧别名搜索、尺寸切换和一键复制；231 个名称开箱即用。
 - [设计](https://2041996029.github.io/VunoJS/design/): Vuno JS 设计系统与主题指南：hx-root 作用域、深色模式、主题 CSS 变量、760px 响应式断点与可访问性约定。
 - [示例](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板与在线演示：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器，全部本地模拟，不连接真实后端。
 - [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.0.0 正式版与 1.0.1-rc.3 本地预览的组件、输入、可访问性、账本与官网更新记录。
@@ -29,7 +30,7 @@
 - [分页 HnPagination](https://2041996029.github.io/VunoJS/components/pagination/): 分页 HnPagination：各端从第 1 页开始，窄屏分页控件会折行。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [空态与重试 HnEmpty](https://2041996029.github.io/VunoJS/components/empty/): 空态与重试 HnEmpty：浏览器和微信都由父级监听 action 处理重试，此处模拟成功后的空列表。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [骨架屏 HnSkeleton](https://2041996029.github.io/VunoJS/components/skeleton/): 骨架屏 HnSkeleton：浏览器和微信都使用静态占位，默认 3 行，最多 20 行。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
-- [图标 HnIcon](https://2041996029.github.io/VunoJS/components/icon/): 图标 HnIcon：旧 7 个纯 CSS 图标保留；新增常用图标以 24×24 描边路径经 mask 用 currentColor 着色，默认 20px，支持 12 至 96px。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [图标 HnIcon](https://2041996029.github.io/VunoJS/components/icon/): 图标 HnIcon：图标来自 Lucide 1.96.0 精选集：210 个图标、8 个分组、21 个旧名称别名；24×24 视框、2px 圆角描边经 mask 用 currentColor 着色。默认 20px，size 支持 12 至 96px，stroke-width 支持 1 至 3；完整清单见官网 …
 - [文字 HnTypography](https://2041996029.github.io/VunoJS/components/typography/): 文字 HnTypography：默认正文，设 lines 启用截断。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [链接 HnLink](https://2041996029.github.io/VunoJS/components/link/): 链接 HnLink：浏览器默认当前页，external 隔离新窗口。微信仅发 click，由宿主处理跳转。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [分割线 HnDivider](https://2041996029.github.io/VunoJS/components/divider/): 分割线 HnDivider：默认水平，间距 12px。vertical 适合横排容器。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -117,7 +118,7 @@ Vuno JS 以 MIT 许可发布，源码和 v1.0.0 正式版可在 GitHub 查看。
 组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs/vue 与 @vunojs/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
 
 ### 有多少组件和页面模板？
-当前提供 85 个组件、91 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
+当前提供 85 个组件、92 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
 
 ### 如何安装和升级？
 从 GitHub Release 下载 tgz，按快速开始选择 @vunojs/vue 或 @vunojs/uni，在入口导入公共样式并核对 SHA256SUMS。当前未发布到 npm；升级前备份旧包与锁文件即可回退。

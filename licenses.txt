@@ -31,6 +31,87 @@ not relicensed by this notice.
 
 Vuno JS brand and logo · all rights reserved.
 
+Vuno JS icon data · Lucide 1.96.0
+
+# 第三方声明
+
+Vuno JS 自有源码与主题按 [MIT](LICENSE) 提供。本文件列出交付包内随附的第三方图标数据及其许可；它不改变其他历史资源、品牌图形或第三方材料的授权范围。
+
+## Lucide 1.96.0
+
+- 来源：<https://lucide.dev> · <https://github.com/lucide-icons/lucide>
+- npm：`lucide-static@1.96.0`（2026-12-23 发布）
+- 用途：`@vunojs/vue` 与 `@vunojs/uni` 的 `icons.ts` 内置 210 个图标（按 24×24 视框、2px 圆角描边整理；部分图元为满足多端 mask 渲染由 `lab/build/icons.mjs` 重新序列化），另保留 21 个旧名称别名。
+- 许可：ISC License；其中列出的部分图标源自 Feather，按 MIT License 授权。
+- 约定：升级图标版本时重新运行 `lab/build/icons.mjs`，必须同时保留本文件、`icons.ts` 生成头与测试覆盖；不得删除署名与许可文本。
+
+```text
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Vuno JS 图标与 Feather 派生清单的对应（Lucide 1.96.0）
+
+上述 Feather 清单沿用 Lucide 的历史名称。按 24×24 图元逐一核对，本包 210 个精选图标中 **60 个**属于 Feather 派生图标，适用上方 MIT 许可。其中 11 个在 Lucide 1.96.0 中使用新名称，对应关系如下：
+
+| Vuno JS / Lucide 1.96.0 名称 | Feather 清单中的历史名称 |
+|---|---|
+| ellipsis | more-horizontal |
+| ellipsis-vertical | more-vertical |
+| panel-left | sidebar |
+| panels-top-left | layout |
+| triangle-alert | alert-triangle |
+| circle-x | x-circle |
+| circle-help | help-circle |
+| circle-alert | alert-circle |
+| circle-plus | plus-circle |
+| circle-minus | minus-circle |
+| octagon-alert | alert-octagon |
+
+其余 49 个 Feather 派生图标在两边同名（例如 search、calendar、clock、download、info、lock、moon、trash、upload）。该核对只用于清楚标注已选图标，不改变 Lucide 上游许可的适用范围或授权文本。
+
+
 Vue
 
 The MIT License (MIT)

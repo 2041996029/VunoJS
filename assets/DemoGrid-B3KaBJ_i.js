@@ -1,0 +1,1 @@
+import{d as a,o as s,c as o,a as r,u as c,O as n,n as t,e as l}from"./index-DCLYdPHK.js";const d=a({__name:"DemoGrid",props:{dark:{type:Boolean}},setup(e){return(m,_)=>(s(),o("div",{class:t(["hx-root demo-stack",{"hx-dark":e.dark}])},[r(c(n),{columns:3,cells:[{key:"a",label:"项目",span:2},{key:"b",label:"状态"}]})],2))}}),i=l(d,[["__scopeId","data-v-91094435"]]);export{i as default};

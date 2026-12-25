@@ -1,0 +1,1 @@
+import{d as a,o as s,c as o,a as r,u as t,aa as c,n,e as d}from"./index-DCLYdPHK.js";const l=a({__name:"DemoProgress",props:{dark:{type:Boolean}},setup(e){return(_,m)=>(s(),o("div",{class:n(["hx-root demo-stack",{"hx-dark":e.dark}])},[r(t(c),{label:"完成进度",value:75,threshold:70})],2))}}),f=d(l,[["__scopeId","data-v-670326df"]]);export{f as default};
