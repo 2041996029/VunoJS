@@ -5,7 +5,7 @@ export async function checkFoundation(p, name, width) {
   const narrow = width < 760;
   switch (name) {
     case "HnIcon":
-      assert.equal(await el(".hx-icon").count(), 2);
+      assert.equal(await el(".hx-icon").count(), 30);
       assert.equal(
         await el('[aria-label="搜索"]')
           .first()

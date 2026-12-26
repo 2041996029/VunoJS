@@ -1,0 +1,599 @@
+// Vuno Moments 互动表单 B（UI-54）：档位滑块 / 划线清单 / 方案卡片。
+// 交互概念参考 UI Moments 公开演示，结构、样式与脚本均为 Vuno 独立实现，未复制上游源码。
+// 类名前缀约定：HnNotchSlider → .hx-notch-*，HnStrokeChecklist → .hx-stroke-*，HnPlanPicker → .hx-plan-*。
+
+/* ---------- HnNotchSlider · 档位滑块 ---------- */
+.hx-notch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+}
+.hx-notch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.hx-notch-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hn-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hx-notch-readout {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hn-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-notch-rail {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 62px;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-notch-rail:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-notch-scale {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  bottom: 0;
+  left: 14px;
+  pointer-events: none;
+}
+.hx-notch-groove {
+  position: absolute;
+  top: 17px;
+  right: 0;
+  left: 0;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+}
+.hx-notch-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hn-accent);
+  opacity: 0.32;
+  transition: width 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.hx-notch-tick {
+  position: absolute;
+  top: 22px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hn-edge);
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+.hx-notch-tick-on {
+  width: 9px;
+  height: 9px;
+  background: var(--hn-accent);
+}
+/* 细粒度步长下缩小刻度点，并靠 JS 抽稀数值标签，避免刻度糊成一片。 */
+.hx-notch-dense .hx-notch-tick {
+  width: 4px;
+  height: 4px;
+}
+.hx-notch-dense .hx-notch-tick-on {
+  width: 8px;
+  height: 8px;
+}
+.hx-notch-thumb {
+  position: absolute;
+  top: 9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--hn-surface);
+  box-shadow: 0 0 0 2px var(--hn-accent), 0 3px 8px rgba(16, 30, 57, 0.18);
+  transform: translateX(-50%) rotate(-2deg);
+  transition: left 0.28s cubic-bezier(0.22, 0.8, 0.3, 1), width 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.hx-notch-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, border-radius 0.2s ease;
+}
+/* 拖动中滑块变宽，内芯拉成握柄；轨道与刻度保持不动。 */
+.hx-notch-dragging .hx-notch-thumb {
+  width: 36px;
+  box-shadow: 0 0 0 2px var(--hn-accent), 0 6px 14px rgba(16, 30, 57, 0.22);
+}
+.hx-notch-dragging .hx-notch-knob {
+  width: 14px;
+  border-radius: 999px;
+}
+.hx-notch-ticktext {
+  position: absolute;
+  top: 37px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--hn-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: top 0.2s cubic-bezier(0.22, 0.8, 0.3, 1), color 0.2s ease;
+}
+.hx-notch-ticktext-first {
+  transform: translateX(0);
+}
+.hx-notch-ticktext-last {
+  transform: translateX(-100%);
+}
+.hx-notch-ticktext-on {
+  top: 34px;
+  font-weight: 700;
+  color: var(--hn-accent);
+}
+.hx-notch-disabled .hx-notch-rail {
+  cursor: not-allowed;
+}
+.hx-notch-disabled .hx-notch-groove,
+.hx-notch-disabled .hx-notch-tick,
+.hx-notch-disabled .hx-notch-thumb {
+  opacity: 0.5;
+}
+@media (hover: hover) {
+  .hx-notch:not(.hx-notch-disabled) .hx-notch-rail:hover .hx-notch-thumb {
+    box-shadow: 0 0 0 2px var(--hn-accent), 0 5px 12px rgba(16, 30, 57, 0.22);
+  }
+}
+
+/* ---------- HnStrokeChecklist · 划线清单 ---------- */
+.hx-stroke {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-radius-panel);
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+}
+.hx-stroke-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-stroke-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.hx-stroke-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hx-stroke-count {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hn-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-stroke-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+}
+.hx-stroke-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hn-accent);
+  transition: width 0.32s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.hx-stroke-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hx-stroke-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease;
+}
+.hx-stroke-row:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: -2px;
+}
+.hx-stroke-box {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid var(--hn-edge);
+  border-radius: 7px;
+  background: var(--hn-surface);
+  transform: rotate(-2deg);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+.hx-stroke-tick {
+  width: 11px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid var(--hn-surface);
+  border-bottom: 2px solid var(--hn-surface);
+  border-radius: 1px;
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition: opacity 0.14s ease, transform 0.26s cubic-bezier(0.3, 1.35, 0.45, 1) 0.04s;
+}
+.hx-stroke-body {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.hx-stroke-text {
+  display: block;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hn-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: color 0.22s ease;
+}
+/* 手绘感划线：只覆盖文字，从文字左端向右掠过，带轻微倾斜和收笔渐隐。 */
+.hx-stroke-line {
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  left: -3px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  color: var(--hn-muted);
+  background: linear-gradient(90deg, transparent 0%, currentColor 5%, currentColor 94%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0) rotate(-1.4deg);
+  transform-origin: 0 50%;
+  transition: transform 0.34s cubic-bezier(0.22, 0.8, 0.3, 1) 0.06s, opacity 0.12s linear;
+}
+.hx-stroke-done .hx-stroke-box {
+  border-color: var(--hn-accent);
+  background: var(--hn-accent);
+  transform: rotate(0deg);
+  animation: hx-stroke-pop 0.34s cubic-bezier(0.28, 1.3, 0.4, 1);
+}
+.hx-stroke-done .hx-stroke-tick {
+  opacity: 1;
+  transform: scale(1) rotate(-45deg);
+}
+.hx-stroke-done .hx-stroke-text {
+  color: var(--hn-muted);
+}
+.hx-stroke-done .hx-stroke-line {
+  opacity: 0.9;
+  transform: scaleX(1) rotate(-1.4deg);
+}
+.hx-stroke-empty {
+  padding: 6px 2px;
+  font-size: 13px;
+  color: var(--hn-muted);
+}
+.hx-stroke-disabled .hx-stroke-row {
+  cursor: not-allowed;
+}
+.hx-stroke-disabled .hx-stroke-text {
+  color: var(--hn-muted);
+}
+.hx-stroke-disabled .hx-stroke-box {
+  border-style: dashed;
+}
+@media (hover: hover) {
+  .hx-stroke:not(.hx-stroke-disabled) .hx-stroke-row:hover {
+    background: var(--hn-field);
+  }
+}
+@keyframes hx-stroke-pop {
+  0% {
+    transform: scale(0.84) rotate(-6deg);
+  }
+  55% {
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ---------- HnPlanPicker · 方案卡片 ---------- */
+.hx-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+}
+.hx-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.hx-plan-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hx-plan-current {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hn-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hx-plan-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.hx-plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 76px;
+  box-sizing: border-box;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid var(--hn-line);
+  border-radius: 14px;
+  background: var(--hn-surface);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.hx-plan-card:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-plan-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-plan-name {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.hx-plan-label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--hn-ink);
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.hx-plan-badge {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 1px 7px;
+  border: 1px solid var(--hn-line);
+  border-radius: 999px;
+  background: var(--hn-surface);
+  color: var(--hn-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hx-plan-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--hn-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hx-plan-price {
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--hn-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.hx-plan-check {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid var(--hn-edge);
+  border-radius: 50%;
+  background: var(--hn-surface);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.hx-plan-tick {
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid var(--hn-surface);
+  border-bottom: 2px solid var(--hn-surface);
+  border-radius: 1px;
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition: opacity 0.14s ease, transform 0.24s cubic-bezier(0.3, 1.35, 0.45, 1);
+}
+/* 选中：边框 + 底色 + 勾选圆点三种线索；到达时轻微回弹压缩。 */
+.hx-plan-on {
+  border-color: var(--hn-accent);
+  background: var(--hn-selected);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+  animation: hx-plan-arrive 0.34s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.hx-plan-on .hx-plan-label,
+.hx-plan-on .hx-plan-price {
+  color: var(--hn-accent);
+}
+.hx-plan-on .hx-plan-check {
+  border-color: var(--hn-accent);
+  background: var(--hn-accent);
+  animation: hx-plan-pop 0.32s cubic-bezier(0.28, 1.3, 0.4, 1);
+}
+.hx-plan-on .hx-plan-tick {
+  opacity: 1;
+  transform: scale(1) rotate(-45deg);
+}
+.hx-plan-empty {
+  padding: 8px 2px;
+  font-size: 13px;
+  color: var(--hn-muted);
+}
+.hx-plan-disabled .hx-plan-card {
+  cursor: not-allowed;
+}
+.hx-plan-disabled .hx-plan-on {
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+@media (hover: hover) {
+  .hx-plan:not(.hx-plan-disabled) .hx-plan-card:hover {
+    border-color: var(--hn-edge);
+    transform: translateY(-2px);
+  }
+  .hx-plan:not(.hx-plan-disabled) .hx-plan-card.hx-plan-on:hover {
+    border-color: var(--hn-accent);
+    transform: none;
+  }
+}
+@media (max-width: 480px) {
+  .hx-plan-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@keyframes hx-plan-arrive {
+  0% {
+    transform: scale(0.985);
+  }
+  55% {
+    transform: scale(1.008);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes hx-plan-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 减少动效：保留静态可读的选中/完成态，关闭所有过渡与关键帧。 */
+@media (prefers-reduced-motion: reduce) {
+  .hx-notch-fill, .hx-notch-tick, .hx-notch-thumb, .hx-notch-knob, .hx-notch-ticktext,
+  .hx-stroke-row, .hx-stroke-box, .hx-stroke-tick, .hx-stroke-text, .hx-stroke-line,
+  .hx-stroke-progress-fill, .hx-plan-card, .hx-plan-label, .hx-plan-price, .hx-plan-check,
+  .hx-plan-tick {
+    transition: none !important;
+  }
+  .hx-stroke-done .hx-stroke-box, .hx-plan-on, .hx-plan-on .hx-plan-check {
+    animation: none !important;
+  }
+  .hx-plan:not(.hx-plan-disabled) .hx-plan-card:hover {
+    transform: none;
+  }
+}

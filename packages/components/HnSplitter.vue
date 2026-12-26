@@ -14,8 +14,9 @@
         aria-orientation="vertical"
         aria-label="调整面板比例"
         :aria-valuenow="ratio"
-        :aria-valuemin="low"
+        :aria-valuemin="ariaMin"
         :aria-valuemax="high"
+        :aria-valuetext="collapsed ? '已折叠' : ratio + '%'"
         @keydown="key" /><view class="hx-split-pane" :style="{ flex: 100 - ratio + ' 1 0%' }"
         ><slot /></view></view
   ></view>
@@ -33,21 +34,22 @@ function clamp(n: number) {
   return Math.min(high.value, Math.max(low.value, n));
 }
 const ratio = computed(() => (props.modelValue === 0 ? 0 : clamp(props.modelValue)));
+const collapsed = computed(() => ratio.value === 0);
+// 折叠时 ratio 为 0：最小值同步放宽到 0，保证 aria-valuenow 落在 [min, max] 内。
+const ariaMin = computed(() => (collapsed.value ? 0 : low.value));
 function set(n: number) {
   if (!n && ratio.value) last.value = ratio.value;
   emit("update:modelValue", n === 0 ? 0 : clamp(n));
 }
 function key(e: KeyboardEvent) {
-  const next: Record<string, number> = {
-    ArrowLeft: ratio.value - 5,
-    ArrowRight: ratio.value + 5,
-    Home: low.value,
-    End: high.value,
-  };
-  if (Object.hasOwn(next, e.key)) {
-    e.preventDefault();
-    set(clamp(next[e.key]));
-  }
+  let next: number | undefined;
+  if (e.key === "ArrowLeft") next = collapsed.value ? 0 : clamp(ratio.value - 5);
+  else if (e.key === "ArrowRight") next = collapsed.value ? low.value : clamp(ratio.value + 5);
+  else if (e.key === "Home") next = collapsed.value ? 0 : low.value;
+  else if (e.key === "End") next = high.value;
+  if (next === undefined) return;
+  e.preventDefault();
+  set(next);
 }
 dragRatio(root, (n) => set(clamp(n)));
 </script>

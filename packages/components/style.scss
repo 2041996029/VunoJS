@@ -6,6 +6,18 @@
 @use "./navigation";
 @use "./business";
 @use "./mobile";
+@use "./palette";
+@use "./moments";
+@use "./motion-icons";
+@use "./motion-icons-shapes";
+@use "./moments-forms-a";
+@use "./moments-forms-b";
+@use "./moments-forms-c";
+@use "./moments-switches";
+@use "./moments-actions";
+@use "./moments-gestures-a";
+@use "./moments-gestures-b";
+@use "./moments-visual";
 
 .hx-root {
   --hx-control-height: calc(var(--hn-input) + 2px);
@@ -116,6 +128,9 @@
   border: 1px solid var(--hn-line);
   font-weight: 500;
 }
+.hx-menu-item {
+  gap: 8px;
+}
 .hx-primary,
 .hx-day.hx-selected {
   background: var(--hn-ink);
@@ -136,6 +151,12 @@
   &:focus-visible {
     outline-color: var(--hn-danger);
   }
+}
+// 浏览器默认 ::placeholder（Chrome #757575）在 --hn-field 上只有 4.26:1；统一用 --hn-muted
+// （浅色 #58687e / 深色 #b3c0d8；实测 5.25:1 / 7.31:1，见 test-results/fix-20261223/site）。
+.hx-root ::placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
 }
 .hx-value {
   min-width: 0;
@@ -222,6 +243,11 @@
 }
 .hx-dialog-pane {
   scroll-padding-bottom: 88px;
+  & > .hx-actions {
+    border-top: 1px solid var(--hn-line);
+    padding-top: 16px;
+  }
+  & > .hx-actions .hx-btn { min-width: 82px; }
 }
 .hx-custom-actions .hx-form-actions {
   // 吸底时覆盖面板内边距，避免下方露出滚动中的字段。
@@ -243,8 +269,8 @@
 }
 .hx-options {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 8px;
 }
 .hx-choice,
 .hx-switch,
@@ -255,16 +281,25 @@
   justify-content: center;
   flex: none;
 }
-.hx-choice {
-  gap: 6px;
-  padding: 0 8px;
-  max-width: 100%;
-  font-size: var(--hn-f-13);
+.hx-options .hx-choice {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
   overflow-wrap: anywhere;
-  background: var(--hn-field);
-  border: 1px solid transparent;
+  background: var(--hn-surface);
+  border: 1px solid var(--hn-line);
 }
-.hx-choice.hx-checked {
+.hx-options .hx-choice[disabled] {
+  background: var(--hn-field);
+  opacity: .7;
+}
+.hx-options .hx-checked {
+  font-weight: 550;
+}
+.hx-options .hx-choice.hx-checked {
   color: var(--hn-accent);
   border-color: currentColor;
   background: var(--hn-selected);
@@ -416,9 +451,24 @@
     display: block;
     z-index: 1100;
   }
+  .hx-drop .hx-select-pane {
+    max-width: calc(100vw - 16px);
+    padding: 8px;
+    border-radius: var(--hn-radius-control);
+    .hx-label:first-child { display: none; }
+    .hx-no-results { margin: 16px 10px; text-align: center; }
+    .hx-option { border-radius: 7px; }
+    .hx-search { margin-bottom: 6px; }
+    .hx-cancel { margin-top: 6px; background: var(--hn-field); }
+  }
   .hx-drop .hx-pane {
     position: fixed;
     max-height: min(76vh, 540px);
+    box-shadow: 0 8px 26px rgba(22, 43, 74, .13), 0 2px 5px rgba(22, 43, 74, .04);
+  }
+  .hx-options .hx-choice:not([disabled]):hover {
+    border-color: var(--hn-accent);
+    background: var(--hn-selected);
   }
   .hx-option:hover,
   .hx-day:not(.hx-selected):hover {
@@ -438,6 +488,7 @@
     align-items: flex-end;
   }
   .hx-drop .hx-pane {
+    max-width: 100%;
     border-radius: var(--hn-radius-dialog) var(--hn-radius-dialog) 0 0;
     width: 100%;
     padding-bottom: calc(14px + env(safe-area-inset-bottom));
@@ -467,4 +518,45 @@
     flex: none;
     font-weight: 400;
   }
+}
+/* H5 的 uni-input/uni-textarea 把占位文字渲染成独立节点，默认 grey（#808080）在
+   --hn-field 上只有 3.65:1；与 Vue 端共用 --hn-muted，浅/深主题均 >= 4.5:1。 */
+.hx-root .uni-input-placeholder,
+.hx-root .uni-textarea-placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+}
+
+/* UI-43：HnOtpInput 分段验证码（输入槽共用一份 modelValue 字符数组） */
+.hx-otp {
+  gap: 8px;
+}
+.hx-otp-slots {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+.hx-otp .hx-otp-slot {
+  height: 54px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.hx-otp .hx-otp-slot:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-otp .hx-otp-slot:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hx-otp-disabled .hx-label {
+  opacity: 0.7;
 }

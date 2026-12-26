@@ -3,11 +3,12 @@ export const business = [
     name: "HnCascader",
     title: "级联选择",
     group: "高级表单",
-    body: '<HnCascader v-model="path" :nodes="nodes" label="地区" />',
-    platform: "以键数组返回完整路径，支持懒加载。",
-    error: "搜索只包含已加载节点。",
-    state:
-      "const nodes=[{key:'east',label:'华东',children:[{key:'sh',label:'上海'}]}];const path=ref<string[]>([])",
+    body: '<HnCascader v-model="path" :nodes="chinaRegions" label="地址" />',
+    data: [{ name: "chinaRegions", path: "china-regions" }],
+    platform:
+      "以键数组返回完整路径，支持懒加载；内置 chinaRegions 中国省市数据，默认定位到中国 / 浙江省 / 杭州市。",
+    error: "搜索只包含已加载节点；清空、返回上级或外部替换模型后，旧的慢加载结果会被丢弃。",
+    state: 'const path=ref<string[]>(["CN","CN-33","CN-3301"])',
   },
   {
     name: "HnTreeSelect",
@@ -17,7 +18,7 @@ export const business = [
     platform: "默认单选，多选按叶子键级联。",
     error: "单选同样以数组回写。",
     state:
-      "const nodes=[{key:'east',label:'华东',children:[{key:'sh',label:'上海'}]}];const keys=ref<string[]>([])",
+      "const nodes=[{key:'east',label:'华东',children:[{key:'sh',label:'上海'}]},{key:'south',label:'华南',children:[{key:'gz',label:'广州'},{key:'gx',label:'广西'}]}];const keys=ref<string[]>([])",
   },
   {
     name: "HnSearchSelect",
@@ -27,7 +28,7 @@ export const business = [
     platform: "默认防抖 250ms，保留最新响应。",
     error: "样例使用内存数据，真实请求通过第二参数登记取消。",
     state:
-      "const value=ref('');const search=async(q:string)=>['长沙','上海','北京'].filter(x=>x.includes(q))",
+      "const value=ref('');const search=async(q:string)=>['长沙','上海','北京','长春','长治'].filter(x=>x.includes(q))",
   },
   {
     name: "HnDynamicForm",
@@ -43,7 +44,7 @@ export const business = [
     name: "HnTransfer",
     title: "穿梭框",
     group: "高级表单",
-    body: "<HnTransfer v-model=\"keys\" :items=\"['设计','研发','测试']\" />",
+    body: "<HnTransfer v-model=\"keys\" :items=\"['设计','研发','测试','测控']\" />",
     platform: "支持筛选，移动当前筛选内已选项。",
     error: "项目文本必须唯一。",
     state: "const keys=ref(['设计'])",
@@ -52,19 +53,23 @@ export const business = [
     name: "HnProTable",
     title: "高级表格",
     group: "高级业务",
-    body: '<HnProTable label="项目" :columns="[{key:\'name\',label:\'项目名称\'}]" :request="request" />',
-    platform: "默认每页十条，跨页保留选择，查询重置选择。",
-    error: "示例使用内存数据，批量操作需宿主授权。",
+    body: '<HnProTable label="项目" :columns="[{key:\'name\',label:\'项目名称\'}]" :request="request" />\n<text>查询：{{ last || "—" }}</text>',
+    platform:
+      "默认每页十条，跨页保留选择，查询重置选择；dataSourceKey 或页容量变化清空选择并回到第 1 页，ref.refresh() 刷新当前页。",
+    error:
+      "未传 dataSourceKey 时按 request 引用识别数据源，内联函数会触发重载；示例使用内存数据，批量操作需宿主授权。",
     state:
-      "const request=async({query}:{query:string})=>{const rows=[{id:'a',name:'周报'}].filter(x=>x.name.includes(query));return {rows,total:rows.length}}",
+      "const last=ref('')\nconst all=[{id:'a',name:'周报'},{id:'b',name:'月报'},{id:'c',name:'项目计划'}]\nconst request=async({query}:{query:string})=>{last.value=query;const rows=all.filter(x=>x.name.includes(query));return {rows,total:rows.length}}",
   },
   {
     name: "HnProForm",
     title: "高级表单",
     group: "高级业务",
     body: '<HnProForm :fields="fields" :read="read" :save="save" />',
-    platform: "读取和保存由宿主提供，保存后回读。",
-    error: "模拟数据刷新后丢失。",
+    platform:
+      "读取和保存由宿主提供，保存后回读；显式 recordKey 变化才重载，同键回调替换只作废旧操作并保留草稿（refresh() 主动重读）；未给 recordKey 时回调身份变化仍触发重载。",
+    error:
+      "校验/超时/卸载后旧回调不会再写入；保存/查询前会同步 H5 当前输入文本。已发出的请求仍需宿主幂等与版本校验。模拟数据刷新后丢失。",
     state:
       "const fields=[{key:'name',label:'项目名称',required:true},{key:'owner',label:'负责人'}];let data:Record<string,string>={name:'周报'};const read=async()=>({...data});const save=async(v:Record<string,string>)=>{data={...v}}",
   },
@@ -91,9 +96,10 @@ export const business = [
     name: "HnSearchForm",
     title: "搜索表单",
     group: "高级业务",
-    body: '<HnSearchForm :fields="fields" @search="query=$event" />',
-    platform: "默认显示两个字段，支持自定义序列化。",
-    error: "查询由宿主执行。",
+    body: '<HnSearchForm :fields="fields" @search="query=$event" />\n<text>查询：{{ query.name || "—" }} · {{ query.owner || "—" }}</text>',
+    platform:
+      "默认显示两个字段，支持自定义序列化；查询/保存边界会读取当前输入，避免 uni H5 的 input 节流丢最后一个字符。",
+    error: "查询由宿主执行；重置清空草稿与查询值，不自动重新查询。",
     state:
       "const fields=[{key:'name',label:'项目名称',required:true},{key:'owner',label:'负责人'}];const query=ref<Record<string,string>>({})",
   },

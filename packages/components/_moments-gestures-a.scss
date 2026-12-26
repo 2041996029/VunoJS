@@ -1,0 +1,745 @@
+// Vuno Moments · 手势 A（UI-54）
+// HnSwipeConfirm / HnElasticString / HnDominoRow / HnScrubWave
+// 交互概念参考 UI Moments 的公开手势演示（MIT，观默）；结构、样式、脚本与图形均为 Vuno 独立实现，
+// 未复制上游 HTML / CSS / JS / 字体 / 图片。根类前缀：
+// hx-swipe-confirm / hx-elastic-string / hx-domino-row / hx-scrub-wave。
+
+/* ── HnSwipeConfirm · 滑动确认 ───────────────────────────── */
+.hx-swipe-confirm {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-swipe-confirm-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--hn-line);
+  border-radius: 16px;
+  background: var(--hn-field);
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease;
+}
+.hx-swipe-confirm-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--hn-selected);
+  opacity: 1;
+  pointer-events: none;
+  transition:
+    width 0.34s cubic-bezier(0.34, 1.28, 0.64, 1),
+    opacity 0.2s ease;
+}
+.hx-swipe-confirm-active .hx-swipe-confirm-fill {
+  transition: opacity 0.2s ease;
+}
+.hx-swipe-confirm-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 56px;
+  overflow: hidden;
+  color: var(--hn-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+.hx-swipe-confirm-active .hx-swipe-confirm-text {
+  color: var(--hn-ink);
+}
+.hx-swipe-confirm-done .hx-swipe-confirm-text {
+  color: var(--hn-surface);
+}
+.hx-swipe-confirm-done .hx-swipe-confirm-track {
+  border-color: var(--hn-accent);
+  background: var(--hn-accent);
+}
+.hx-swipe-confirm-done .hx-swipe-confirm-fill {
+  opacity: 0;
+}
+.hx-swipe-confirm-chevrons {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -5px;
+  pointer-events: none;
+}
+.hx-swipe-confirm-chev {
+  display: block;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border-top: 2px solid var(--hn-accent);
+  border-right: 2px solid var(--hn-accent);
+  border-radius: 1px;
+  opacity: 0.3;
+  transform: rotate(45deg);
+  animation: hx-swipe-chev 1.5s ease-in-out infinite;
+}
+.hx-swipe-confirm-chev-b {
+  animation-delay: 0.16s;
+}
+.hx-swipe-confirm-chev-c {
+  animation-delay: 0.32s;
+}
+.hx-swipe-confirm-handle {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--hn-line);
+  border-radius: 14px;
+  background: var(--hn-surface);
+  color: var(--hn-accent);
+  cursor: grab;
+  touch-action: none;
+  box-shadow:
+    0 2px 8px rgba(16, 30, 57, 0.12),
+    0 1px 2px rgba(16, 30, 57, 0.08);
+  transition:
+    left 0.34s cubic-bezier(0.34, 1.3, 0.64, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.hx-swipe-confirm-handle:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-swipe-confirm-handle-dragging {
+  cursor: grabbing;
+  border-color: var(--hn-accent);
+  box-shadow: 0 4px 14px rgba(16, 30, 57, 0.2);
+  transition: none;
+}
+.hx-swipe-confirm-done .hx-swipe-confirm-handle {
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(16, 30, 57, 0.2);
+}
+.hx-swipe-confirm-arrow {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  animation: hx-swipe-arrow 1.8s ease-in-out infinite;
+}
+.hx-swipe-confirm-active .hx-swipe-confirm-arrow {
+  animation: none;
+}
+.hx-swipe-confirm-arrow-line {
+  position: absolute;
+  top: 9px;
+  left: 3px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.hx-swipe-confirm-arrow-tip {
+  position: absolute;
+  top: 6px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  border-radius: 0 2px 0 0;
+  transform: rotate(45deg);
+}
+.hx-swipe-confirm-check {
+  display: block;
+  width: 16px;
+  height: 9px;
+  margin-top: -5px;
+  box-sizing: border-box;
+  border-left: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.hx-swipe-confirm-hint {
+  display: block;
+  margin-top: 8px;
+  padding: 0 2px;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.hx-swipe-confirm-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hx-swipe-confirm-active {
+  cursor: grabbing;
+}
+.hx-swipe-confirm-disabled {
+  cursor: not-allowed;
+}
+.hx-swipe-confirm-disabled .hx-swipe-confirm-track {
+  opacity: 0.55;
+}
+.hx-swipe-confirm-disabled .hx-swipe-confirm-handle {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.hx-swipe-confirm-disabled .hx-swipe-confirm-chev {
+  animation: none;
+  opacity: 0.35;
+}
+@media (hover: hover) {
+  .hx-swipe-confirm-handle:hover {
+    border-color: var(--hn-accent);
+    box-shadow: 0 3px 12px rgba(16, 30, 57, 0.18);
+  }
+}
+@keyframes hx-swipe-chev {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translateX(0) rotate(45deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(3px) rotate(45deg);
+  }
+}
+@keyframes hx-swipe-arrow {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+/* ── HnElasticString · 弹弦 ──────────────────────────────── */
+.hx-elastic-string {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-elastic-string-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.hx-elastic-string-label {
+  color: var(--hn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.hx-elastic-string-state {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.hx-elastic-string-stage {
+  position: relative;
+  display: block;
+  height: 152px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--hn-line);
+  border-radius: 16px;
+  background: var(--hn-field);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hx-elastic-string-stage:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-elastic-string-stage-dragging {
+  cursor: grabbing;
+}
+.hx-elastic-string-anchor {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  pointer-events: none;
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+.hx-elastic-string-anchor-l {
+  left: 6px;
+}
+.hx-elastic-string-anchor-r {
+  right: 6px;
+}
+.hx-elastic-string-wire {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  bottom: 0;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.hx-elastic-string-node {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 3px;
+  margin: 0 1px;
+  border-radius: 999px;
+  background: var(--hn-ink);
+  opacity: 0.72;
+  transform-origin: 50% 50%;
+}
+.hx-elastic-string-node-pick {
+  height: 5px;
+  background: var(--hn-accent);
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+.hx-elastic-string-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+.hx-elastic-string-hint {
+  flex: 1 1 160px;
+  min-width: 0;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.hx-elastic-string-reset {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--hn-line);
+  border-radius: 10px;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+.hx-elastic-string-reset::after {
+  border: 0;
+}
+.hx-elastic-string-reset:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .hx-elastic-string-reset:hover {
+    border-color: var(--hn-accent);
+    color: var(--hn-accent);
+  }
+}
+.hx-elastic-string-disabled .hx-elastic-string-stage {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hx-elastic-string-disabled .hx-elastic-string-reset {
+  opacity: 0.48;
+  cursor: not-allowed;
+  border-color: var(--hn-line);
+  color: var(--hn-muted);
+}
+.hx-elastic-string-disabled .hx-elastic-string-label,
+.hx-elastic-string-disabled .hx-elastic-string-state {
+  opacity: 0.6;
+}
+.hx-elastic-string-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── HnDominoRow · 多米诺 ────────────────────────────────── */
+.hx-domino-row {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-domino-row-toggle {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-domino-row-toggle::after {
+  border: 0;
+}
+.hx-domino-row-toggle:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-domino-row-board {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 108px;
+  box-sizing: border-box;
+  padding: 14px 48px 22px 10px;
+  overflow: hidden;
+  border: 1px solid var(--hn-line);
+  border-radius: 16px;
+  background: var(--hn-field);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.hx-domino-piece {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-width: 0;
+  max-width: 26px;
+  height: 56px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--hn-ink);
+  border-radius: 6px 6px 4px 4px;
+  background: var(--hn-surface);
+  transform: rotate(0deg);
+  transform-origin: 0 100%;
+  transition: transform 0.46s cubic-bezier(0.3, 0.78, 0.28, 1);
+  will-change: transform;
+}
+.hx-domino-piece::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  left: 4px;
+  height: 1px;
+  background: var(--hn-line);
+  pointer-events: none;
+}
+.hx-domino-pip {
+  position: relative;
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hn-ink);
+}
+.hx-domino-row-down .hx-domino-piece {
+  transform: rotate(76deg);
+}
+.hx-domino-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 4px 0;
+}
+.hx-domino-row-label {
+  color: var(--hn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.hx-domino-row-state {
+  flex: none;
+  padding: 2px 10px;
+  border: 1px solid var(--hn-line);
+  border-radius: 999px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.hx-domino-row-state-down {
+  border-color: var(--hn-accent);
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-domino-row-hint {
+  display: block;
+  padding: 8px 4px 0;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .hx-domino-row-toggle:hover .hx-domino-row-board {
+    border-color: var(--hn-edge);
+  }
+}
+.hx-domino-row-disabled .hx-domino-row-toggle {
+  cursor: not-allowed;
+}
+.hx-domino-row-disabled .hx-domino-row-board {
+  opacity: 0.55;
+  border-color: var(--hn-line);
+}
+.hx-domino-row-disabled .hx-domino-row-meta {
+  opacity: 0.6;
+}
+
+/* ── HnScrubWave · 波形拖动 ──────────────────────────────── */
+.hx-scrub-wave {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-scrub-wave-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.hx-scrub-wave-label {
+  color: var(--hn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.hx-scrub-wave-readout {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.hx-scrub-wave-time {
+  color: var(--hn-muted);
+}
+.hx-scrub-wave-pct {
+  margin-left: 8px;
+  color: var(--hn-accent);
+  font-weight: 600;
+}
+.hx-scrub-wave-stage {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding: 12px 10px 10px;
+  border: 1px solid var(--hn-line);
+  border-radius: 16px;
+  background: var(--hn-field);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hx-scrub-wave-stage:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-scrub-wave-plot {
+  position: relative;
+  display: block;
+  height: 92px;
+}
+.hx-scrub-wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+.hx-scrub-wave-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 3px;
+  border-radius: 999px;
+  background: var(--hn-edge);
+  opacity: 0.42;
+  transition:
+    background-color 0.14s ease,
+    opacity 0.14s ease;
+}
+.hx-scrub-wave-bar-lit {
+  background: var(--hn-accent);
+  opacity: 1;
+}
+.hx-scrub-wave-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--hn-accent);
+  pointer-events: none;
+}
+.hx-scrub-wave-knob {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  box-shadow: 0 0 0 3px var(--hn-surface);
+}
+.hx-scrub-wave-hint {
+  display: block;
+  margin-top: 8px;
+  padding: 0 2px;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.hx-scrub-wave-disabled .hx-scrub-wave-stage {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hx-scrub-wave-disabled .hx-scrub-wave-label,
+.hx-scrub-wave-disabled .hx-scrub-wave-readout,
+.hx-scrub-wave-disabled .hx-scrub-wave-pct {
+  opacity: 0.6;
+}
+
+/* ── 减少动效：全部显式关闭过渡与循环动画 ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hx-swipe-confirm-track,
+  .hx-swipe-confirm-fill,
+  .hx-swipe-confirm-text,
+  .hx-swipe-confirm-handle,
+  .hx-swipe-confirm-handle-dragging {
+    transition: none !important;
+  }
+  .hx-swipe-confirm-chev,
+  .hx-swipe-confirm-arrow {
+    animation: none !important;
+  }
+  .hx-swipe-confirm-arrow {
+    opacity: 0.85;
+  }
+  .hx-elastic-string-reset,
+  .hx-elastic-string-node,
+  .hx-elastic-string-node-pick {
+    transition: none !important;
+  }
+  .hx-domino-piece {
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+  .hx-domino-row-board,
+  .hx-domino-row-state {
+    transition: none !important;
+  }
+  .hx-scrub-wave-bar {
+    transition: none !important;
+  }
+}

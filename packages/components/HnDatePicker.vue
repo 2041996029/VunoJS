@@ -113,14 +113,16 @@ const invalid = computed(
 );
 const days = computed(() => calendar(month.value, props.min, props.max));
 const values = computed(() =>
-  Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue],
+  (Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]).filter(
+    (value) => value != null,
+  ),
 );
 const summary = computed(() => values.value.join(" 至 ") || "选择日期");
 const allowed = (value: string) => valid(value) && value >= props.min && value <= props.max;
 const { message, description, touch } = useField(props, () => {
   if (invalid.value) return "日期边界无效";
   const value = props.modelValue;
-  if (value === "" || !values.value.length) return "";
+  if (value == null || value === "" || !values.value.length) return "";
   if (
     !!props.range !== Array.isArray(value) ||
     values.value.length !== (props.range ? 2 : 1) ||

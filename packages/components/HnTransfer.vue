@@ -1,6 +1,6 @@
 <template>
-  <view class="hx-field"
-    ><input class="hx-control" placeholder="筛选项目" :value="query" @input="search" /><view
+  <view ref="root" class="hx-field"
+    ><input class="hx-control" aria-label="筛选项目" placeholder="筛选项目" :value="query" @input="search" /><view
       class="hx-transfer"
       ><view v-for="side in sides" :key="side.title" class="hx-field"
         ><text>{{ side.title }}</text
@@ -24,11 +24,20 @@
 <script setup lang="ts">
 const props = defineProps<{ items: string[]; modelValue: string[]; disabled?: string[] }>();
 const emit = defineEmits<{ "update:modelValue": [keys: string[]] }>();
-import { ref, computed } from "vue";
-import { inputText } from "./platform";
+import { ref, computed, onBeforeUnmount, onMounted } from "vue";
+import { bindNativeInput, hasNativeInput, inputText } from "./platform";
 const checked = ref<string[]>([]),
   query = ref("");
+const root = ref<unknown>(null);
+let unbind: (() => void) | undefined;
+onMounted(() => {
+  unbind = bindNativeInput(root.value, (value) => {
+    query.value = value;
+  });
+});
+onBeforeUnmount(() => unbind?.());
 function search(e: Event) {
+  if (hasNativeInput()) return;
   query.value = inputText(e);
 }
 const sides = computed(() =>

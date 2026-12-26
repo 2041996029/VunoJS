@@ -1,5 +1,5 @@
 <template>
-  <view class="hx-field"
+  <view ref="root" class="hx-field"
     ><text>{{ label }}</text
     ><input class="hx-control" :aria-label="label" :value="query" @input="input" /><view
       v-if="busy"
@@ -21,18 +21,24 @@ const props = defineProps<{
   delay?: number;
 }>();
 const emit = defineEmits<{ "update:modelValue": [value: string] }>();
-import { ref, watch, onBeforeUnmount } from "vue";
+import { ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { useTask } from "./task";
-import { inputText } from "./platform";
+import { bindNativeInput, hasNativeInput, inputText } from "./platform";
 const query = ref(props.modelValue),
   items = ref<string[]>([]),
   active = ref(false),
   busy = ref(false),
   error = ref(false),
   task = useTask();
-let timer: ReturnType<typeof setTimeout>;
+const root = ref<unknown>(null);
+let timer: ReturnType<typeof setTimeout> | undefined;
+let unbind: (() => void) | undefined;
+onMounted(() => {
+  unbind = bindNativeInput(root.value, (value) => schedule(value));
+});
 function reset() {
   clearTimeout(timer);
+  timer = undefined;
   task.cancel();
   active.value = busy.value = error.value = false;
 }
@@ -43,12 +49,22 @@ watch(
     query.value = v;
   },
 );
-onBeforeUnmount(reset);
-function input(e: Event) {
+onBeforeUnmount(() => {
+  unbind?.();
   reset();
-  query.value = inputText(e);
+});
+function schedule(text: string) {
+  reset();
+  query.value = text;
   busy.value = true;
   timer = setTimeout(run, props.delay ?? 250);
+}
+function input(e: Event) {
+  if (hasNativeInput()) return;
+  const text = inputText(e);
+  // 原生桥接已经按最新文本排期时，忽略紧随其后的节流 input，避免把防抖重新延后。
+  if (text === query.value && timer !== undefined) return;
+  schedule(text);
 }
 async function run() {
   busy.value = true;

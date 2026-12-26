@@ -11,10 +11,11 @@
       aria-modal="true"
       :aria-label="title"
       @click.stop
-      ><view class="hx-line"
+      ><view class="hx-line hx-drawer-head"
         ><text class="hx-heading">{{ title }}</text
-        ><button class="hx-inline" @click="dismiss">关闭</button></view
-      ><slot /></view
+        ><button class="hx-inline hx-dismiss" aria-label="关闭抽屉" @click="dismiss">
+          <text class="hx-dismiss-stroke"></text><text class="hx-dismiss-stroke"></text></button></view
+      ><view class="hx-drawer-body"><slot /></view></view
   ></view>
 </template>
 <script setup lang="ts">

@@ -28,14 +28,24 @@ export async function checkAccount(p, kind, width) {
       });
   }
   await click(p.locator(".lab-login"));
-  await $(".code input").waitFor();
+  await $(".code input").first().waitFor();
   await click($(".hx-trigger"));
   await click($(".hx-option").last());
   assert.match(await $(".hx-trigger").innerText(), /团队工作区/);
-  await $(".code input").fill("0000");
+  await $(".code input").first().fill("0000");
   await $(".hx-error").waitFor();
   assert(await disabled(submit));
-  await $(".code input").fill("1234");
+  await $(".code input").first().fill("1234");
+  assert.equal(await $(".code input").count(), 4, "OTP should render one input per digit");
+  await p.waitForFunction(() => {
+    const els = [...document.querySelectorAll(".account .code input")];
+    return els.length === 4 && els.every((el, i) => el.value === String(i + 1));
+  });
+  assert.deepEqual(
+    await $(".code input").evaluateAll((els) => els.map((el) => el.value)),
+    ["1", "2", "3", "4"],
+    "OTP multi-character fill should distribute across slots",
+  );
   await capture("login");
   await retry("登录失败");
   await home();
@@ -86,4 +96,35 @@ export async function checkAccount(p, kind, width) {
   await $(".saved").waitFor({ state: "detached" });
   await click($(".account-back"));
   await home();
+
+  // UI-42：登录态展示 + 注册校验 / 创建 / 自动登录 + 退出。
+  await p.locator(".lab-auth").filter({ hasText: "已登录" }).waitFor();
+  assert.match(await p.locator(".lab-auth").innerText(), /团队工作区/);
+  await click(p.locator(".lab-register"));
+  await $(".reg-name input").waitFor();
+  assert(await disabled(submit), "empty registration should be disabled");
+  await $(".reg-name input").fill("测试账号");
+  await $(".reg-email input").fill("not-an-email");
+  await $(".reg-email .hx-error").waitFor();
+  assert(await disabled(submit));
+  await $(".reg-email input").fill("tester@example.com");
+  await $(".reg-password input").fill("short");
+  await $(".reg-password .hx-error").waitFor();
+  assert(await disabled(submit));
+  await $(".reg-password input").fill("demo1234");
+  await $(".reg-confirm input").fill("demo12345");
+  await $(".reg-confirm .hx-error").waitFor();
+  assert(await disabled(submit));
+  await $(".reg-confirm input").fill("demo1234");
+  assert(await disabled(submit), "registration without agreement should be disabled");
+  await click($(".reg-agree .hx-checkbox"));
+  await p.waitForFunction(() => !document.querySelector(".account .hx-confirm")?.hasAttribute("disabled"));
+  await capture("register");
+  await click(submit);
+  await $(".hx-confirm[disabled]").filter({ hasText: "处理中" }).waitFor();
+  await home();
+  await p.locator(".lab-auth").filter({ hasText: "测试账号" }).waitFor();
+  assert.match(await p.locator(".lab-auth").innerText(), /个人工作区/);
+  await click(p.locator(".lab-signout"));
+  await p.waitForFunction(() => document.querySelector(".lab-auth")?.innerText.includes("未登录"));
 }

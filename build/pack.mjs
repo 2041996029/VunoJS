@@ -13,6 +13,7 @@ import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { webTags } from "./web-tags.mjs";
 
 const source = resolve("packages/components");
 const read = (path) => readFileSync(path, "utf8");
@@ -32,10 +33,11 @@ const theme = read(
 )
   .replaceAll(".hn-root", ".hx-root")
   .replaceAll(".hn-dark", ".hx-dark");
-const css = theme + sass.compile(source + "/style.scss").css;
+// Sass 遇到非 ASCII 输出时会在开头加 @charset；拼接主题后它已不在文件首位，必须去掉。
+const css = theme + sass.compile(source + "/style.scss").css.replace(/^@charset "UTF-8";\s*/, "");
 const stages = resolve("artifacts");
 mkdirSync(stages, { recursive: true });
-const tags = { view: "div", text: "span", image: "img", "scroll-view": "div" };
+const tags = webTags;
 await build({
   configFile: false,
   plugins: [
@@ -43,8 +45,14 @@ await build({
       name: "vuno-web-template",
       enforce: "pre",
       transform(code, id) {
-        if (id.endsWith(".vue") && code.includes("VUNO_WEB"))
-          return code.replace(/<!-- #ifndef VUNO_WEB -->[\s\S]*?<!-- #endif -->/g, "");
+        if (!id.endsWith(".vue")) return;
+        let out = code;
+        // Vue 包：保留 VUNO_WEB / 非 MP-WEIXIN 分支，去掉 uni 小程序分支。
+        out = out.replace(/<!-- #ifndef VUNO_WEB -->[\s\S]*?<!-- #endif -->/g, "");
+        out = out.replace(/<!-- #ifdef VUNO_WEB -->([\s\S]*?)<!-- #endif -->/g, "$1");
+        out = out.replace(/<!-- #ifdef MP-WEIXIN -->[\s\S]*?<!-- #endif -->/g, "");
+        out = out.replace(/<!-- #ifndef MP-WEIXIN -->([\s\S]*?)<!-- #endif -->/g, "$1");
+        return out;
       },
     },
     vue({
@@ -54,6 +62,15 @@ await build({
             (node) => {
               if (node.type !== 1) return;
               if (Object.hasOwn(tags, node.tag)) {
+                // uni 专用属性不能直出到浏览器标签；Vue 包在转换时清掉。
+                if (node.tag === "image")
+                  node.props = node.props.filter(
+                    (prop) =>
+                      !(
+                        (prop.type === 6 && prop.name === "mode") ||
+                        (prop.type === 7 && prop.name === "bind" && prop.arg?.content === "mode")
+                      ),
+                  );
                 node.tag = tags[node.tag];
                 node.tagType = 0;
               }
@@ -86,10 +103,12 @@ for (const file of modules) copyFileSync(source + "/" + file, "dist/uni/" + file
 for (const kind of ["vue", "uni"]) {
   const dir = "dist/" + kind;
   copyFileSync("LICENSE", dir + "/LICENSE");
+  copyFileSync("THIRD_PARTY_NOTICES.md", dir + "/THIRD_PARTY_NOTICES.md");
   const meta = {
     name: "@vunojs/" + kind,
     files: [
       "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
       "sources.json",
       "style.css",
       ...(kind === "vue" ? ["index.js", ...declarations] : modules),

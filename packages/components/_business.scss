@@ -4,6 +4,7 @@
   gap: 16px;
 }
 .hx-tree-panel {
+  width: min(400px, calc(100vw - 24px));
   position: relative;
   top: auto;
   left: auto;

@@ -5,15 +5,23 @@ import { display } from "./display.mjs";
 import { navigation } from "./navigation.mjs";
 import { business } from "./business.mjs";
 import { mobile } from "./mobile.mjs";
+import { examples as moments_forms_a } from "./moments-forms-a.mjs";
+import { examples as moments_forms_b } from "./moments-forms-b.mjs";
+import { examples as moments_forms_c } from "./moments-forms-c.mjs";
+import { examples as moments_switches } from "./moments-switches.mjs";
+import { examples as moments_actions } from "./moments-actions.mjs";
+import { examples as moments_gestures_a } from "./moments-gestures-a.mjs";
+import { examples as moments_gestures_b } from "./moments-gestures-b.mjs";
+import { examples as moments_visual } from "./moments-visual.mjs";
 export const examples = [
   {
     name: "HnButton",
     title: "按钮",
     group: "基础",
-    body: '<HnButton primary label="新建项目" @click="count++" />\n<HnButton disabled label="暂不可用" />\n<text>已点击 {{ count }} 次</text>',
-    state: "const count = ref(0)",
-    platform: "Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click。",
-    error: "保存中仍可重复点击时，绑定 loading，并在提交逻辑中加锁。",
+    body: '<HnButton primary label="新建项目" @click="count++" />\n<HnButton disabled label="暂不可用" />\n<text>已点击 {{ count }} 次</text>\n<HnButton variant="copy" label="复制链接" :copied="copied" @click="copied = !copied" />\n<text>{{ copied ? "已复制状态已显示" : "点击查看复制反馈" }}</text>',
+    state: "const count = ref(0)\nconst copied = ref(false)",
+    platform: 'Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click；variant="copy" 只负责复制反馈动效，copied 由宿主在剪贴板成功后设置。',
+    error: "保存中仍可重复点击时，绑定 loading，并在提交逻辑中加锁；复制失败时不要提前传入 copied。",
   },
   {
     name: "HnTag",
@@ -27,9 +35,10 @@ export const examples = [
     name: "HnInput",
     title: "输入框",
     group: "表单",
-    body: '<HnInput v-model="name" label="项目名称" placeholder="输入项目名称" :limit="20" required />\n<text>已输入 {{ name.length }} 个字符</text>',
-    state: 'const name = ref("")',
-    platform: "浏览器和微信输入事件结构不同，v-model 统一返回字符串。",
+    body: '<HnInput v-model="name" label="项目名称" placeholder="输入项目名称" :limit="20" required />\n<text>已输入 {{ name.length }} 个字符</text>\n<button class="hx-inline" @click="snapshot = name">读取当前值</button><text>提交值：{{ snapshot || "—" }}</text>',
+    state: 'const name = ref("")\nconst snapshot = ref("")',
+    platform:
+      "浏览器和微信输入事件结构不同，v-model 统一返回字符串；提交边界（失焦 / 确认）会先同步 H5 当前文本。",
     error: "空值仍提交时，在提交前校验 trim 后的值，并把错误传给 error。",
   },
   {
@@ -37,9 +46,9 @@ export const examples = [
     title: "下拉选择",
     group: "表单",
     body: '<HnSelect v-model="category" label="分类" :options="options" searchable />\n<HnSelect v-model="many" multiple label="多个分类" :options="options" />',
-    state: 'const many=ref<string[]>([])\nconst category = ref("随笔")\nconst options = ["随笔", "旅行", "摄影"]',
+    state: 'const many=ref<string[]>([])\nconst category = ref("随笔")\nconst options = ["随笔", "摄像", "旅行", "摄影"]',
     platform: "宽屏浏览器使用锚点面板，窄屏使用底部面板。微信使用触摸选择。",
-    error: "传入数组作为单选值会造成选中态错误。multiple 模式使用字符串数组，点选立即回写。",
+    error: "公开类型按 multiple 判别 modelValue 与 update 负载：单选用字符串，多选用字符串数组，点选立即回写。",
   },
   {
     name: "HnDatePicker",
@@ -49,7 +58,7 @@ export const examples = [
     state:
       'const date = ref("2028-02-29")\nconst period = ref<string[]>(["2028-02-16", "2028-02-29"])',
     platform: "各端统一使用 YYYY-MM-DD。浏览器可按 Esc 取消，微信可点击遮罩取消。",
-    error: "min 晚于 max 会禁用选择。单日用字符串，范围用字符串数组。",
+    error: "min 晚于 max 会禁用选择。公开类型按 range 判别：单日用字符串，范围用字符串数组。",
   },
   {
     name: "HnRadio",
@@ -74,9 +83,9 @@ export const examples = [
     name: "HnSwitch",
     title: "开关",
     group: "表单",
-    body: '<HnSwitch v-model="active" label="更新提醒" />\n<text>{{ active ? "已开启" : "已关闭" }}</text>',
-    state: "const active = ref(true)",
-    platform: "浏览器可通过键盘操作，微信点击切换，两端都返回布尔值。",
+    body: '<HnSwitch v-model="active" label="更新提醒" />\n<text>{{ active ? "已开启" : "已关闭" }}</text>\n<text class="hx-muted">墨滴变体</text>\n<HnSwitch variant="ink" v-model="inkActive" label="墨滴提醒" />\n<text>{{ inkActive ? "墨滴已开启" : "墨滴已关闭" }}</text>',
+    state: "const active = ref(true)\nconst inkActive = ref(true)",
+    platform: "浏览器可通过键盘操作，微信点击切换，两端都返回布尔值；variant=\"ink\" 只改变墨色铺开的视觉，不改变布尔值语义。",
     error: '字符串 "false" 仍是真值。请用布尔值 false。',
   },
   {
@@ -95,15 +104,16 @@ export const examples = [
     group: "反馈",
     body: '<HnButton label="发布项目" primary @click="open = true" />\n<HnDialog v-model="open" title="确认发布" @confirm="result = \'已发布\'" @cancel="result = \'已取消\'">发布后其他成员可见。</HnDialog>\n<text>{{ result }}</text>',
     state: 'const open = ref(false)\nconst result = ref("")',
-    platform: "浏览器支持焦点恢复与 Esc，微信使用取消按钮或遮罩。",
-    error: "仅禁用确认无法阻止取消。请求期间如需禁止退出，绑定 locked。",
+    platform:
+      "浏览器支持焦点恢复与 Esc，微信使用取消按钮或遮罩；locked 且无交互子项时焦点落在面板，确认/取消同轮互斥。",
+    error: "仅禁用确认无法阻止取消。请求期间如需禁止退出，绑定 locked；异步提交由业务配合。",
   },
   {
     name: "HnPopup",
     title: "弹出面板",
     group: "反馈",
-    body: '<HnButton label="更多操作" @click="open = true" />\n<HnPopup v-model="open" position="bottom" title="项目操作">\n  <HnButton label="完成" @click="open = false" />\n</HnPopup>',
-    state: "const open = ref(false)",
+    body: '<HnButton label="更多操作" @click="open = true" />\n<HnPopup v-model="open" position="bottom" title="项目操作">\n  <HnButton label="查看项目详情" @click="choose(0)" />\n  <HnButton label="管理成员" @click="choose(1)" />\n</HnPopup>\n<text v-if="action">{{ action }}</text>',
+    state: "const open = ref(false)\nconst action = ref('')\nfunction choose(i:number){action.value=['已选择项目详情','已选择成员管理'][i];open.value=false}",
     platform: "底部面板预留安全区，浏览器支持 Esc，微信使用遮罩或按钮关闭。",
     error: "插槽内按钮不会自动关闭面板，完成后要更新绑定值。",
   },
@@ -168,4 +178,12 @@ export const examples = [
   ...navigation,
   ...business,
   ...mobile,
+  ...moments_forms_a,
+  ...moments_forms_b,
+  ...moments_forms_c,
+  ...moments_switches,
+  ...moments_actions,
+  ...moments_gestures_a,
+  ...moments_gestures_b,
+  ...moments_visual,
 ];

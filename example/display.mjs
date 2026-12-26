@@ -4,7 +4,8 @@ export const display = [
     title: "树形控件",
     group: "数据展示",
     body: "<HnTree v-model=\"keys\" :nodes=\"[{key:'a',label:'设计',children:[{key:'b',label:'视觉'},{key:'c',label:'交互'}]}]\" />",
-    platform: "展开使用按钮或左右键，默认多选并向已加载叶子级联。",
+    platform:
+      "展开使用按钮或左右键，默认多选并向已加载叶子级联；结构变化后分支键归一为叶子，叶索引缓存供勾选态复用。",
     error: "节点键必须全树唯一，加载失败可重试。",
     state: "const keys=ref(['b'])",
   },
@@ -49,7 +50,7 @@ export const display = [
     title: "统计数值",
     group: "数据展示",
     body: '<HnStatistic label="本月访问量" :value="13268" :trend="12.5" />',
-    platform: "默认精度 0，趋势按百分数输入。",
+    platform: "默认精度 0，趋势按百分数输入；非有限数字显示 —，趋势隐藏。",
     error: "请传有限数字。",
     state: "",
   },
@@ -75,17 +76,18 @@ export const display = [
     name: "HnProgress",
     title: "进度条",
     group: "数据展示",
-    body: '<HnProgress label="完成进度" :value="75" :threshold="70" />',
-    platform: "支持 circle，不传 value 表示忙碌。",
+    body: '<HnProgress label="完成进度" :value="75" :threshold="70" />\n<text class="hx-muted">潮汐变体</text>\n<HnProgress variant="tide" label="潮汐进度" :value="tide" :threshold="80" />\n<HnButton label="设为 100%" @click="tide = 100" />',
+    platform: "支持 circle；不传 value 或非有限数字按忙碌（不确定）显示。variant=\"tide\" 以水位与缓动波纹呈现同一进度值，仍遵守 aria-valuenow 与 threshold。",
     error: "数值使用 0 至 100。",
-    state: "",
+    state: "const tide=ref(64)",
   },
   {
     name: "HnVirtualList",
     title: "虚拟列表",
     group: "数据展示",
     body: '<HnVirtualList :items="items" :height="176" />',
-    platform: "默认固定行高 44px，可通过 index 定位。",
+    platform:
+      "默认固定行高 44px；index 变化即定位，重复定位同一值调用 scrollTo(index)。more 触底加载，离开底部或数据更新后可重试，不足一屏时挂载/更新后自动触发。",
     error: "不支持变高内容。",
     state: 'const items=Array.from({length:1000},(_,i)=>({key:String(i),label:"项目 "+(i+1)}))',
   },
@@ -93,9 +95,23 @@ export const display = [
     name: "HnImage",
     title: "图片",
     group: "数据展示",
-    body: '<HnImage src="" alt="项目封面" :ratio="2" />',
+    body: '<HnImage :src="cover" alt="湖畔日出" :ratio="2" />\n<text>图片加载失败时</text>\n<HnImage src="" alt="缺失的封面" :ratio="4" />',
     platform: "无地址或加载失败时显示占位，preview 发出预览事件。",
     error: "宿主负责鉴权和临时地址回收。",
-    state: "",
+    state: `const cover=ref("data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8dcaff"/><stop offset="1" stop-color="#ffedce"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h600v300H0z"/><circle cx="390" cy="124" r="54" fill="#fff6da"/><path fill="#78a5cc" d="M0 140L90 99 240 150 300 118 470 160 600 110V300H0z"/><path fill="#396b9a" d="M0 180L124 120 360 200 600 132V300H0z"/><path fill="#82bdce" d="M0 192H600V300H0z"/><path fill="#214975" d="M0 165L210 242 0 290ZM600 150L340 260 600 300Z"/></svg>'))`,
+  },
+  {
+    name: "HnWatermark",
+    title: "水印",
+    group: "数据展示",
+    body: `<HnWatermark :content="mark">
+  <view class="hx-card" style="padding: 24px; min-height: 120px"><text>交付资料 · 内部预览</text></view>
+</HnWatermark>
+<HnButton label="更换水印" @click="mark = '仅限项目组 · 2026-12'" />
+<text>当前：{{ mark }}</text>`,
+    platform:
+      "水印层 aria-hidden、pointer-events:none，覆盖默认插槽；SVG 瓦片随内容、配色与间距重算。微信端仅静态编译验证。",
+    error: "水印是辅助标识，不能替代权限、脱敏或防截屏。",
+    state: 'const mark = ref("Vuno JS · 内部资料")',
   },
 ];

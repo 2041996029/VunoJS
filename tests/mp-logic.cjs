@@ -44,7 +44,7 @@ function binding(name, key = "u-p") {
 }
 const update = (name) => binding(name, "bindupdateModelValue");
 const toggleList = () =>
-  mount("HnButton", binding("list-theme"), { click: binding("list-theme", "bindclick") })().e();
+  mount("HnButton", binding("list-theme"), { click: binding("list-theme", "bindclick") })().l();
 toggleList();
 assert.equal(binding("list-theme").label, "跟随页面");
 toggleList();
@@ -53,9 +53,9 @@ const field = mount("HnInput", binding("filter-name"), {
   "update:modelValue": update("filter-name"),
 });
 field().j({ detail: { value: "山间" } });
-assert.equal(page().i, "1");
-mount("HnButton", binding("reset"), { click: binding("reset", "bindclick") })().e();
-assert.equal(page().i, "4");
+assert.equal(page().n, "1");
+mount("HnButton", binding("reset"), { click: binding("reset", "bindclick") })().l();
+assert.equal(page().n, "4");
 const select = mount("HnSelect", binding("filter-state"), {
   "update:modelValue": update("filter-state"),
 });
@@ -64,7 +64,7 @@ select().s({ detail: { value: "完成" } });
 assert.equal(select().t.length, 1);
 select().s({ detail: { value: "" } });
 select().t[2].f();
-assert.equal(page().i, "2");
+assert.equal(page().n, "2");
 const date = mount("HnDatePicker", binding("filter-period"), {
   "update:modelValue": update("filter-period"),
 });
@@ -81,7 +81,7 @@ date()
 assert.equal(date().A, false);
 date().B();
 assert.deepEqual(binding("filter-period").modelValue, ["2028-02-16", "2028-02-29"]);
-assert.equal(page().i, "1");
+assert.equal(page().n, "1");
 const table = mount("HnTable", binding("projects"), { select: binding("projects", "bindselect") });
 table().c[0].g();
 assert.equal(binding("details").modelValue, true);
@@ -91,8 +91,8 @@ const dialog = mount("HnDialog", binding("details"), {
 });
 dialog().h();
 assert.equal(binding("details").modelValue, false);
-assert.match(page().ap, /山间相册/);
-mount("HnButton", binding("create"), { click: binding("create", "bindclick") })().e();
+assert.match(page().at, /山间相册/);
+mount("HnButton", binding("create"), { click: binding("create", "bindclick") })().l();
 const lockedDialog = mount("HnDialog", { modelValue: true, confirmDisabled: true }, {});
 assert.equal(lockedDialog().g, true);
 lockedDialog().h();
@@ -113,8 +113,9 @@ assert.equal(editor().g, true);
 editor().h();
 assert.equal(binding("editor").modelValue, true);
 const blank = mount("HnInput", { ...binding("draft-name"), modelValue: "  ", required: true }, {});
-blank().k();
-assert.equal(blank().m, "项目名称不能为空");
+// HnInput 现在多绑定了 focus/confirm/keydown；按当前编译 WXML：bindblur=l，message=o。
+blank().l({ detail: { value: "  " } });
+assert.equal(blank().o, "项目名称不能为空");
 const missing = mount(
   "HnSelect",
   { ...binding("draft-state"), modelValue: "", required: true },
@@ -143,18 +144,18 @@ const control = (name, host) =>
     { "update:modelValue": update(host) },
   )();
 const tags = () => control("HnCheckbox", "draft-tags");
-assert.equal(tags().c[2].f, true);
-tags().c[2].g();
+assert.equal(tags().c[2].g, true);
+tags().c[2].h();
 assert.deepEqual(binding("draft-tags").modelValue, []);
-tags().c[0].g();
-tags().c[1].g();
+tags().c[0].h();
+tags().c[1].h();
 assert.deepEqual(binding("draft-tags").modelValue, ["设计", "开发"]);
-control("HnRadio", "draft-priority").c[2].f();
+control("HnRadio", "draft-priority").c[2].g();
 assert.equal(binding("draft-priority").modelValue, "高");
-control("HnSwitch", "draft-remind").f();
+control("HnSwitch", "draft-remind").i();
 assert.equal(binding("draft-remind").modelValue, true);
-mount("HnRadio", { ...binding("draft-priority"), disabled: true }, {})().c[0].f();
-mount("HnSwitch", { ...binding("draft-remind"), disabled: true }, {})().f();
+mount("HnRadio", { ...binding("draft-priority"), disabled: true }, {})().c[0].g();
+mount("HnSwitch", { ...binding("draft-remind"), disabled: true }, {})().i();
 assert.equal(editor().g, false);
 const ready = editor();
 ready.h();
@@ -163,10 +164,10 @@ assert.equal(submissions, 1);
 assert.equal(binding("saving").active, true);
 assert.equal(binding("editor").locked, true);
 // 保存成功前仍保留已完成和日期区间筛选。
-assert.equal(page().i, "1");
+assert.equal(page().n, "1");
 pending
   .then(() => {
-    assert.equal(page().i, "5");
+    assert.equal(page().n, "5");
     assert.equal(binding("projects").rows[0].name, "新相册");
     assert.equal(binding("editor").modelValue, false);
     assert.equal(binding("saving").active, false);

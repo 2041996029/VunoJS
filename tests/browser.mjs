@@ -7,19 +7,20 @@ import { checkAccount } from "./account.mjs";
 import {checkTemplates} from "./templates.mjs";
 import { checkCatalog } from "./catalog.mjs";
 import { verifyUnmount } from "./unmount.mjs";
-import { chromium } from "playwright-core";
 import { preview } from "vite";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
 import { components } from "../build/registry.mjs";
 mkdirSync("reports", { recursive: true });
 async function checkChevron(button, label) {
   const box = await button.boundingBox();
   const icon = button.locator(".hx-chevron");
   const rect = await icon.boundingBox();
-  assert.equal(rect.width, 16);
-  assert.equal(rect.height, 16);
+  // Firefox 在亚像素布局下会返回 16.00003 这类值；0.05px 内视为同一尺寸。
+  assert(Math.abs(rect.width - 16) <= 0.05, "icon width " + rect.width);
+  assert(Math.abs(rect.height - 16) <= 0.05, "icon height " + rect.height);
   assert(Math.abs(rect.y + rect.height / 2 - box.y - box.height / 2) <= 0.5);
   assert.equal(
     await icon.evaluate((el) => getComputedStyle(el, "::before").borderRightWidth),
@@ -33,10 +34,25 @@ async function checkChevron(button, label) {
   }
 }
 const results = [];
-const browser = await chromium.launch({ channel: process.env.HN_BROWSER || "chrome" });
+// 默认仍用 Chrome；跨浏览器复验可用 HN_ENGINE=firefox|webkit 指定引擎。
+// 已安装的浏览器若与当前 playwright-core 版本不匹配，可用 HN_PLAYWRIGHT_CORE
+// 指向本机匹配版本的 index.mjs（路径不进仓库，缺失时直接报错）。
+const engine = process.env.HN_ENGINE || "chromium";
+const player = process.env.HN_PLAYWRIGHT_CORE
+  ? await import(pathToFileURL(process.env.HN_PLAYWRIGHT_CORE).href)
+  : await import("playwright-core");
+if (!player[engine]) throw new Error("unknown HN_ENGINE: " + engine);
+const browser =
+  engine === "chromium"
+    ? await player.chromium.launch({ channel: process.env.HN_BROWSER || "chrome" })
+    : await player[engine].launch();
+console.log("engine", engine, browser.version());
+const kinds = (process.env.HN_KINDS || "vue,uni").split(",").filter((kind) => kind === "vue" || kind === "uni");
+const widths = (process.env.HN_WIDTHS || "1440,760,759,390,320").split(",").map(Number).filter((n) => n > 0);
+if (!kinds.length || !widths.length) throw new Error("HN_KINDS / HN_WIDTHS selected nothing");
 try {
   await verifyUnmount(browser);
-  for (const kind of ["vue", "uni"]) {
+  for (const kind of kinds) {
     const root = "apps/" + kind;
     const pack = root + "/node_modules/@vunojs/" + kind;
     const hashes = JSON.parse(readFileSync(pack + "/sources.json", "utf8"));
@@ -76,13 +92,14 @@ try {
       preview: { host: "127.0.0.1", port: 0 },
     });
     try {
-      for (const width of [1440, 760, 759, 390, 320]) {
+      for (const width of widths) {
         const p = await browser.newPage({
           viewport: { width, height: width === 1440 ? 960 : 844 },
           hasTouch: width < 760,
           locale: "zh-CN",
         });
-        p.setDefaultTimeout(2800);
+        // WebKit 首次装载 H5/字体通常比 Chrome 慢，沿用 2.8s 会把加载时间当成产品失败。
+        p.setDefaultTimeout(engine === "webkit" ? 8000 : 2800);
         const errors = [];
         p.on("pageerror", (e) => errors.push(e.message));
         p.on("console", (msg) => {
@@ -111,7 +128,10 @@ try {
               .filter((l) => l.includes("browser.mjs"))
               .slice(-3),
           );
-          await p.screenshot({ path: "reports/error-" + kind + "-" + width + ".png" });
+          if (process.env.HN_DEBUG) console.error(err.stack);
+          await p
+            .screenshot({ path: "reports/error-" + kind + "-" + width + ".png" })
+            .catch((shotError) => console.error("error screenshot failed:", shotError.message));
           results.push({ kind, width, passed: false });
           process.exitCode = 1;
         } finally {
@@ -125,7 +145,7 @@ try {
 } finally {
   writeFileSync(
     "reports/browser.json",
-    JSON.stringify({ browser: browser.version(), results }, null, 2),
+    JSON.stringify({ engine, browser: browser.version(), results }, null, 2),
   );
   await browser.close();
 }

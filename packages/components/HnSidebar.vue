@@ -7,7 +7,7 @@
         ref="pane"
         class="hx-side-body"
         :role="narrow ? 'dialog' : 'navigation'"
-        :aria-modal="narrow"
+        :aria-modal="narrow ? 'true' : undefined"
         :aria-label="title || '导航'"
         :style="{ width: Math.max(128, width || 240) + 'px' }"
         ><button v-if="narrow" class="hx-btn" @click="dismiss">关闭导航</button

@@ -37,6 +37,8 @@ export async function checkRecords(p, kind, width) {
   await $(".rec-query input").fill("不存在");
   await $(".hx-empty").first().waitFor();
   assert.equal(await $(".rec-count").count(), 0);
+  // uni H5 输入事件有 100ms 节流，等尾随事件到达后再重置，避免旧筛选回写。
+  await p.waitForTimeout(120);
   await click(".rec-reset");
   await total(13);
   await click(".rec-pick");

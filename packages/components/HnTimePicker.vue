@@ -13,7 +13,7 @@
               :key="n"
               class="hx-btn"
               :aria-pressed="draft[i] === n"
-              :class="{ 'hx-primary': draft[i] === n }"
+              :class="{ 'hx-primary': draft[i] === n, 'hx-selected': draft[i] === n }"
               @click="draft[i] = n"
             >
               {{ n }}
@@ -41,7 +41,7 @@ const props = defineProps<{
   disabled?: boolean;
 }>();
 const emit = defineEmits<{ "update:modelValue": [time: string] }>();
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useModal } from "./overlay";
 const open = ref(false);
 const { pane, dismiss } = useModal(
@@ -61,19 +61,46 @@ function start() {
   const time = (props.modelValue || props.min || "00:00").split(":");
   draft.value = parts.value.map((_, i) => time[i] || "00");
   open.value = true;
+  nextTick(reveal);
+}
+// 打开后把每列已选值滚到列中间（H5 的列是原生滚动容器；小程序无 DOM）。
+function reveal() {
+  // #ifdef H5
+  const node = pane.value;
+  const el: unknown =
+    node && typeof node === "object" && "$el" in node ? (node as { $el?: unknown }).$el : node;
+  if (!(el instanceof HTMLElement)) return;
+  for (const col of el.querySelectorAll<HTMLElement>(".hx-time-col")) {
+    const selected = col.querySelector<HTMLElement>(".hx-selected");
+    if (!selected) continue;
+    const box = col.getBoundingClientRect();
+    const item = selected.getBoundingClientRect();
+    col.scrollTop += item.top - box.top - (col.clientHeight - item.height) / 2;
+  }
+  // #endif
 }
 const value = computed(() => draft.value.join(":"));
 const valid = computed(
   () =>
+    draft.value.length === parts.value.length &&
     draft.value.every((n, i) => column(i).includes(n)) &&
     value.value >= (props.min || "00:00") &&
     value.value <= (props.max || "23:59:59"),
 );
+// 打开期间切换 seconds：列数从 2 变 3 或反向时补齐/截断草稿，确认值始终与当前列一致。
+watch(parts, (next) => {
+  if (!open.value) return;
+  draft.value = next.map((_, i) => {
+    const current = draft.value[i];
+    return current !== undefined && column(i).includes(current) ? current : "00";
+  });
+  nextTick(reveal);
+});
 function save(v: string) {
-  if (!props.disabled && (!v || valid.value)) {
-    emit("update:modelValue", v);
-    open.value = false;
-  }
+  if (props.disabled) return;
+  if (v && (!valid.value || v !== value.value)) return;
+  emit("update:modelValue", v);
+  open.value = false;
 }
 watch(() => props.disabled, dismiss);
 </script>

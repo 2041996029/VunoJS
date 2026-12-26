@@ -2,7 +2,9 @@ function visit(key: string) {
   const paths: Record<string, string> = {
     dashboard: "dashboard/Dashboard",
     login: "account/Login",
+    register: "account/Register",
     detail: "templates/Detail",
+    "admin-pro": "templates/AdminPro",
     settings: "account/Settings",
     editor: "content/Editor",
   };
@@ -11,6 +13,9 @@ function visit(key: string) {
 function back() {
   if (getCurrentPages().length > 1) uni.navigateBack();
   else uni.reLaunch({ url: "/pages/index/index" });
+}
+function home() {
+  uni.reLaunch({ url: "/pages/index/index" });
 }
 function copyCode(code: string) {
   // #ifdef H5

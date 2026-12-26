@@ -1,0 +1,681 @@
+// Vuno Moments · 表单 C（UI-54）
+// HnChipInput / HnStrengthMeter / HnCodeShake。交互概念参考观默 UI Moments 的公开演示，
+// 结构、样式、文案与脚本均为 Vuno 独立实现，未复制上游源码、类名、字体或图形；
+// 仅使用现有 --hn-* 语义变量，深色局部主题（.hx-dark）下随变量自动适配。
+
+/* ---------- HnChipInput · 标签输入 ---------- */
+.hx-chips {
+  min-width: 0;
+}
+.hx-chips-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.hx-chips-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-chips-count {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.hx-chips-count-full {
+  color: var(--hn-warning);
+  font-weight: 600;
+}
+.hx-chips-disabled .hx-chips-label {
+  opacity: 0.72;
+}
+.hx-chips-shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 5px 6px;
+  box-sizing: border-box;
+  background: var(--hn-field);
+  border: 1px solid var(--hn-edge);
+  border-radius: var(--hn-radius-control);
+  cursor: text;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.hx-chips-shell:focus-within {
+  border-color: var(--hn-accent);
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+.hx-chips-disabled .hx-chips-shell {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.hx-chips-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 0 0 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--hn-selected);
+  /* 标签正文用主文字色：selected 底色上的 accent 蓝在浅色主题仅约 2.5:1，不达 AA。 */
+  color: var(--hn-ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.2;
+  animation: hx-chips-in 0.2s ease-out;
+}
+.hx-chips-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hx-chips-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.16s ease,
+    opacity 0.16s ease;
+}
+.hx-chips-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.hx-chips-remove:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: -3px;
+}
+.hx-chips-x {
+  display: block;
+  font-size: 19px;
+  line-height: 1;
+  transform: translateY(-1px);
+  pointer-events: none;
+}
+.hx-chips-input {
+  flex: 1 1 96px;
+  min-width: 96px;
+  height: 40px;
+  margin: 0;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 40px;
+}
+.hx-chips-input::placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+}
+.hx-chips-input:disabled {
+  cursor: not-allowed;
+  color: var(--hn-muted);
+}
+/* uni H5 把输入框渲染为 uni-input 宿主 + 内部原生 input，补齐高度、字体与占位色。 */
+.hx-chips-input .uni-input-wrapper {
+  height: 40px;
+}
+.hx-chips-input .uni-input-input {
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 40px;
+}
+.hx-chips-input .uni-input-placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+  font-size: 14px;
+}
+.hx-chips-input .uni-input-input:disabled {
+  color: var(--hn-muted);
+}
+.hx-chips .hx-chips-hint,
+.hx-chips .hx-chips-notice {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hx-chips .hx-chips-notice {
+  color: var(--hn-warning);
+  font-weight: 500;
+}
+.hx-chips-full .hx-chips-shell {
+  border-color: var(--hn-warning);
+}
+.hx-chips-shaking .hx-chips-shell {
+  animation: hx-chips-shake 0.36s ease-out;
+}
+@keyframes hx-chips-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes hx-chips-shake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  42% {
+    transform: translateX(4px);
+  }
+  64% {
+    transform: translateX(-3px);
+  }
+  82% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@media (hover: hover) {
+  .hx-chips-remove:not(:disabled):hover {
+    background: var(--hn-field);
+  }
+  .hx-chips:not(.hx-chips-disabled) .hx-chips-shell:hover {
+    border-color: var(--hn-muted);
+  }
+}
+
+/* ---------- HnStrengthMeter · 密码强度 ---------- */
+.hx-strength {
+  min-width: 0;
+}
+.hx-strength-label {
+  overflow-wrap: anywhere;
+}
+.hx-strength-disabled .hx-strength-label {
+  opacity: 0.72;
+}
+.hx-strength-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.hx-strength-input {
+  display: block;
+  width: 100%;
+  height: var(--hn-input);
+  min-height: 44px;
+  margin: 0;
+  padding: 0 54px 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--hn-edge);
+  border-radius: var(--hn-radius-control);
+  outline: none;
+  background: var(--hn-field);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: var(--hn-input);
+  letter-spacing: 0.01em;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.hx-strength-input:focus {
+  border-color: var(--hn-accent);
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+.hx-strength-input::placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+  font-size: 15px;
+}
+.hx-strength-input:disabled {
+  cursor: not-allowed;
+  color: var(--hn-muted);
+  background: var(--hn-field);
+}
+.hx-strength-input .uni-input-wrapper {
+  height: var(--hn-input);
+}
+.hx-strength-input .uni-input-input {
+  height: var(--hn-input);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: var(--hn-input);
+  letter-spacing: 0.01em;
+}
+.hx-strength-input .uni-input-placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+  font-size: 15px;
+}
+.hx-strength-input .uni-input-input:disabled {
+  color: var(--hn-muted);
+}
+.hx-strength-eye {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--hn-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+.hx-strength-eye:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.hx-strength-eye:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-strength-eye-glyph {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: currentColor;
+}
+.hx-strength-eye-oval {
+  position: absolute;
+  top: 5px;
+  left: 1px;
+  width: 20px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 50% / 55%;
+  transform-origin: 50% 50%;
+}
+.hx-strength-eye-pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+.hx-strength-eye-slash {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.hx-strength-eye-off .hx-strength-eye-slash {
+  opacity: 1;
+}
+.hx-strength-eye-off .hx-strength-eye-pupil {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+.hx-strength-eye-blink .hx-strength-eye-oval {
+  animation: hx-strength-blink 0.3s ease;
+}
+@keyframes hx-strength-blink {
+  0% {
+    transform: scaleY(1);
+  }
+  40% {
+    transform: scaleY(0.14);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+.hx-strength-meter {
+  width: 100%;
+  min-width: 0;
+}
+.hx-strength-bars {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.hx-strength-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hn-line);
+  transition: background-color 0.2s ease;
+}
+.hx-strength-on {
+  background: var(--hn-edge);
+}
+.hx-strength-weak .hx-strength-on {
+  background: var(--hn-danger);
+}
+.hx-strength-fair .hx-strength-on {
+  background: var(--hn-warning);
+}
+.hx-strength-good .hx-strength-on {
+  background: var(--hn-accent);
+}
+.hx-strength-strong .hx-strength-on {
+  background: var(--hn-success);
+}
+.hx-strength-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.hx-strength-level {
+  min-width: 0;
+  color: var(--hn-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color 0.18s ease;
+}
+.hx-strength-weak .hx-strength-level {
+  color: var(--hn-danger);
+}
+.hx-strength-fair .hx-strength-level {
+  color: var(--hn-warning);
+}
+.hx-strength-good .hx-strength-level {
+  color: var(--hn-accent);
+}
+.hx-strength-strong .hx-strength-level {
+  color: var(--hn-success);
+}
+.hx-strength-count {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.hx-strength-disabled .hx-strength-level,
+.hx-strength-disabled .hx-strength-count {
+  opacity: 0.72;
+}
+@media (hover: hover) {
+  .hx-strength-eye:not(:disabled):hover {
+    color: var(--hn-ink);
+    background: var(--hn-selected);
+  }
+}
+
+/* ---------- HnCodeShake · 验证码错误摇晃 ---------- */
+.hx-codeshake {
+  min-width: 0;
+}
+.hx-codeshake-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.hx-codeshake-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-codeshake-count {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.hx-codeshake-disabled .hx-codeshake-label {
+  opacity: 0.72;
+}
+.hx-codeshake-field {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  min-width: 0;
+}
+.hx-codeshake-boxes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  border-radius: 14px;
+}
+.hx-codeshake-box {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 56px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--hn-edge);
+  border-radius: 12px;
+  background: var(--hn-field);
+  color: var(--hn-ink);
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.hx-codeshake-box-fill {
+  background: var(--hn-surface);
+}
+.hx-codeshake-box-active {
+  border-color: var(--hn-accent);
+  background: var(--hn-surface);
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+.hx-codeshake-digit {
+  display: block;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hx-codeshake-caret {
+  display: block;
+  width: 2px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--hn-accent);
+  animation: hx-codeshake-caret 1.2s ease-in-out infinite;
+}
+@keyframes hx-codeshake-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+}
+.hx-codeshake-focused .hx-codeshake-boxes {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+/* 错误态：整组抖动的 CSS 在 .hx-codeshake-shaking；状态同时有文字与 aria-invalid 兜底。 */
+.hx-codeshake-invalid .hx-codeshake-box {
+  border-color: var(--hn-danger);
+}
+.hx-codeshake-invalid .hx-codeshake-box-fill {
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-codeshake-invalid .hx-codeshake-box-active {
+  border-color: var(--hn-danger);
+  box-shadow: 0 0 0 3px var(--hn-rose);
+}
+.hx-codeshake-invalid .hx-codeshake-caret {
+  background: var(--hn-danger);
+}
+.hx-codeshake-invalid.hx-codeshake-focused .hx-codeshake-boxes {
+  outline-color: var(--hn-danger);
+}
+.hx-codeshake-disabled .hx-codeshake-boxes {
+  opacity: 0.62;
+}
+.hx-codeshake-field.hx-codeshake-shaking {
+  animation: hx-codeshake-shake 0.46s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes hx-codeshake-shake {
+  0% {
+    transform: translateX(0);
+  }
+  16% {
+    transform: translateX(-8px);
+  }
+  32% {
+    transform: translateX(8px);
+  }
+  48% {
+    transform: translateX(-5px);
+  }
+  64% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+/* 透明覆盖的原生输入：键盘、粘贴、退格、方向键都走浏览器/小程序的原生行为，格子只负责显示。 */
+.hx-codeshake-input {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  cursor: text;
+}
+.hx-codeshake-input:disabled {
+  cursor: not-allowed;
+}
+.hx-codeshake-input .uni-input-wrapper {
+  width: 100%;
+  height: 100%;
+}
+.hx-codeshake-input .uni-input-input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+}
+.hx-codeshake .hx-codeshake-error {
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-chips-shell,
+  .hx-chips-chip,
+  .hx-chips-remove,
+  .hx-strength-input,
+  .hx-strength-eye,
+  .hx-strength-eye-pupil,
+  .hx-strength-eye-slash,
+  .hx-strength-seg,
+  .hx-strength-level,
+  .hx-codeshake-box {
+    transition: none !important;
+  }
+  .hx-chips-shaking .hx-chips-shell,
+  .hx-chips-chip,
+  .hx-strength-eye-blink .hx-strength-eye-oval,
+  .hx-codeshake-field.hx-codeshake-shaking,
+  .hx-codeshake-caret {
+    animation: none !important;
+  }
+  .hx-codeshake-caret {
+    opacity: 1;
+  }
+}

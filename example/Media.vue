@@ -1,10 +1,10 @@
 <template>
   <view class="hx-root content-page media">
-    <view class="content-shell">
-      <view class="hx-line">
+    <view class="content-shell" role="main">
+      <view class="hx-line" role="navigation" aria-label="页面导航">
         <view
           ><text class="content-brand">Vuno JS 工作区</text
-          ><view class="content-title">媒体中心</view></view
+          ><view class="content-title" role="heading" aria-level="1">媒体中心</view></view
         >
         <HnButton class="content-back" label="返回项目" @click="back" />
       </view>

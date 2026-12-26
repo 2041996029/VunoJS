@@ -19,6 +19,7 @@ for (const [dir, port] of [
       response.writeHead(200, {
         "Content-Type": mime[extname(file)] + "; charset=utf-8",
         "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
       });
       response.end(data);
     } catch {

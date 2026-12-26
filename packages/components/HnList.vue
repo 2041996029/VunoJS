@@ -1,9 +1,11 @@
 <template>
-  <view role="list"
-    ><view v-for="item in items" :key="item.key" class="hx-entry" role="listitem"
-      ><slot :item="item"
-        ><text>{{ item.title }}</text
-        ><view class="hx-type-muted">{{ item.description }}</view></slot
+  <view
+    ><view role="list"
+      ><view v-for="item in items" :key="item.key" class="hx-entry" role="listitem"
+        ><slot :item="item"
+          ><text>{{ item.title }}</text
+          ><view class="hx-type-muted">{{ item.description }}</view></slot
+        ></view
       ></view
     ><view v-if="loading" role="status"><slot name="loading">加载中…</slot></view
     ><view v-else-if="!items.length"><slot name="empty">暂无记录</slot></view

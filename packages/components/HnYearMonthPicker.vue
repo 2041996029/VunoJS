@@ -1,9 +1,10 @@
 <template>
   <view
     ><view class="hx-line"
-      ><button class="hx-btn" :disabled="year <= +low.slice(0, 4)" @click="year--">上年</button
+      ><button class="hx-btn" :disabled="disabled || year <= +low.slice(0, 4)" @click="stepYear(-1)"
+        >上年</button
       ><text>{{ year }} 年</text
-      ><button class="hx-btn" :disabled="year >= +high.slice(0, 4)" @click="year++">
+      ><button class="hx-btn" :disabled="disabled || year >= +high.slice(0, 4)" @click="stepYear(1)">
         下年
       </button></view
     ><view class="hx-month-grid"
@@ -42,6 +43,13 @@ watchEffect(
 const months = computed(() =>
   Array.from({ length: 12 }, (_, i) => year.value + "-" + String(i + 1).padStart(2, "0")),
 );
+function stepYear(delta: number) {
+  if (props.disabled) return;
+  year.value = Math.min(
+    +high.value.slice(0, 4),
+    Math.max(+low.value.slice(0, 4), year.value + delta),
+  );
+}
 function pick(v: string) {
   if (!props.disabled && v >= low.value && v <= high.value) {
     year.value = +v.slice(0, 4);

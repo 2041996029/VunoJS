@@ -1,11 +1,64 @@
+const iconSample = [
+  "search", "home", "user", "users", "settings", "menu",
+  "layout-grid", "list", "plus", "minus", "pencil", "trash-2",
+  "download", "upload", "calendar", "clock", "bell", "mail",
+  "lock", "eye", "image", "play", "pause", "heart",
+  "star", "circle-check", "triangle-alert", "info", "external-link", "link",
+];
+const iconBody =
+  '<view class="hx-space" style="gap: 14px; align-items: center">\n' +
+  iconSample
+    .map((name) =>
+      name === "search"
+        ? '  <HnIcon name="search" label="搜索" :size="28" :stroke-width="2" />'
+        : '  <HnIcon name="' + name + '" />',
+    )
+    .join("\n") +
+  "\n</view>\n<text>Vuno 自研原创线性图标：24×24 视框、2px 圆角描边；210 个图标分 8 组，并保留 21 个旧名称别名。</text>";
+
+const motionSample = [
+  ["paper-fold", "纸张折叠"],
+  ["tide-ring", "潮环"],
+  ["pixel-snake", "方阵蛇"],
+  ["orbit-pair", "双星绕行"],
+  ["sand-turn", "翻转沙漏"],
+  ["draft-card", "文稿骨架"],
+];
+const motionBody =
+  '<view style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 22px">\n' +
+  motionSample
+    .map(
+      ([name, label]) =>
+        '  <view style="display: flex; flex-direction: column; align-items: center; gap: 8px">' +
+        '<HnMotionIcon name="' +
+        name +
+        '" :size="52" color="var(--hn-accent)" /><text>' +
+        label +
+        "</text></view>",
+    )
+    .join("\n") +
+  "\n</view>\n<text>18 个原创动效图标，与 210 个静态 HnIcon 分开；这里展示 6 个，完整画廊见官网「动效图标」。</text>";
+
 export const foundation = [
   {
     name: "HnIcon",
     title: "图标",
     group: "基础",
-    body: '<HnIcon name="search" label="搜索" :size="28" />\n<HnIcon name="check" />',
-    platform: "纯 CSS 绘制，默认 20px，支持 12 至 96px。",
-    error: "独立传意时需提供 label。",
+    body: iconBody,
+    platform:
+      "图标为 Vuno 自研原创：210 个图标、8 个分组、21 个旧名称别名（共 231 个可用名称）；24×24 视框、2px 圆角描边经 mask 用 currentColor 着色，全部从零绘制，不依赖任何第三方图标库。默认 20px，size 支持 12 至 96px，stroke-width 支持 1 至 3；完整清单见官网 /icons/。",
+    error:
+      "独立传意时提供 label，装饰性图标自动 aria-hidden；未知名称不渲染。图标清单与分组可导入 iconCatalog、iconGroups、iconNames。微信端仅静态编译，mask 运行时着色待真机复核。",
+  },
+  {
+    name: "HnMotionIcon",
+    title: "动效图标",
+    group: "基础",
+    body: motionBody,
+    platform:
+      "UI-53：把 UI Moments 的 18 个原创加载动效独立重实现为循环图标，与静态 HnIcon 分开（静态表意用 HnIcon，加载/处理中用 HnMotionIcon）。默认 64px，size 支持 24–160px；color 默认继承 currentColor；paused 可暂停；prefers-reduced-motion 下显示静态定格；H5 离屏自动暂停。全部是 view/text 与 CSS 关键帧，无图片、无运行时依赖。",
+    error:
+      "动效图标不能作为唯一的状态提示，请同时保留文字；循环图标不要替代静态表意图标或按钮文字。label 用于独立传意，装饰性自动 aria-hidden。完整 18 个形态见官网 /motion-icons/；微信端仅做静态编译，动画运行时待真机复核。",
   },
   {
     name: "HnTypography",

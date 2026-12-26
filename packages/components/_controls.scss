@@ -2,10 +2,13 @@
   flex: 1;
   min-width: 0;
 }
-.hx-area {
+.hx-control.hx-area {
   width: 100%;
+  height: auto;
   box-sizing: border-box;
-  min-height: 96px;
+  min-height: 112px;
+  padding: 12px 14px;
+  cursor: text;
   line-height: 1.6;
   resize: vertical;
   field-sizing: content;
@@ -26,10 +29,14 @@
   border-radius: var(--hn-radius-control);
   background: var(--hn-field);
 }
+.hx-segments > .hx-space {
+  flex: 1 0 auto;
+  flex-wrap: nowrap;
+}
 .hx-segments .hx-btn {
   flex: 1 0 auto;
 }
-.hx-time {
+.hx-time.hx-pane {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -38,6 +45,14 @@
   width: min(352px, 92vw);
   border-radius: var(--hn-radius-panel);
   box-sizing: border-box;
+}
+.hx-time .hx-space {
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid var(--hn-line);
+}
+.hx-time .hx-space .hx-btn:first-child {
+  margin-right: auto;
 }
 .hx-time-col {
   display: flex;
@@ -61,6 +76,9 @@
   margin: 12px 0;
 }
 .hx-calendar-grid .hx-inline {
+  justify-self: center;
+  min-height: 40px;
+  max-width: 46px;
   min-width: 0;
   width: 100%;
   color: var(--hn-ink);

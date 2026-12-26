@@ -1,0 +1,408 @@
+// Vuno Moments · 自有动效变体（UI-52）
+// 交互概念参考观默 UI Moments（MIT）的公开演示，样式、结构与脚本均为 Vuno 独立实现，
+// 未复制其源码、字体或第三方案例。所有增强都通过可选 variant 启用，默认外观不变。
+
+/* HnSwitch · ink：墨色从滑块一侧铺开，关闭时收回。 */
+.hx-switch-ink {
+  position: relative;
+  overflow: visible;
+}
+.hx-switch-ink .hx-track {
+  position: relative;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  transition: box-shadow 0.24s ease;
+}
+.hx-switch-ink.hx-on .hx-track {
+  justify-content: flex-start;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-switch-ink .hx-ink-wash {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.2);
+  transition:
+    left 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+.hx-switch-ink.hx-on .hx-ink-wash {
+  left: 44px;
+  opacity: 1;
+  transform: scale(1);
+}
+.hx-switch-ink .hx-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 1;
+  margin: 0;
+  box-shadow: 0 1px 3px rgba(16, 30, 57, 0.28);
+  transition: transform 0.42s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+.hx-switch-ink.hx-on .hx-thumb {
+  transform: translateX(18px);
+  animation: hx-ink-settle 0.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.hx-ink-splash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.hx-ink-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.hx-ink-dot-a {
+  top: 8px;
+  right: 1px;
+}
+.hx-ink-dot-b {
+  right: 0;
+  bottom: 7px;
+  width: 4px;
+  height: 4px;
+}
+.hx-ink-dot-c {
+  top: 3px;
+  right: -4px;
+  width: 3px;
+  height: 3px;
+}
+.hx-switch-ink.hx-on .hx-ink-dot-a {
+  animation: hx-ink-flick-a 0.62s ease-out 0.16s both;
+}
+.hx-switch-ink.hx-on .hx-ink-dot-b {
+  animation: hx-ink-flick-b 0.66s ease-out 0.2s both;
+}
+.hx-switch-ink.hx-on .hx-ink-dot-c {
+  animation: hx-ink-flick-c 0.58s ease-out 0.14s both;
+}
+@keyframes hx-ink-settle {
+  0% {
+    transform: translateX(0) scaleX(1.16) scaleY(0.88);
+  }
+  62% {
+    transform: translateX(21px) scaleX(0.94) scaleY(1.06);
+  }
+  100% {
+    transform: translateX(18px) scaleX(1) scaleY(1);
+  }
+}
+@keyframes hx-ink-flick-a {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.35);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(7px, -7px) scale(0.8);
+  }
+}
+@keyframes hx-ink-flick-b {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.35);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, 6px) scale(0.75);
+  }
+}
+@keyframes hx-ink-flick-c {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -2px) scale(0.6);
+  }
+}
+
+/* HnRating · pebble：五颗形状各异的石子，选中时依次回弹。 */
+.hx-rate-pebble-wrap {
+  gap: 2px;
+}
+.hx-rate.hx-rate-pebble {
+  min-width: 40px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 12px;
+  font-size: 0;
+}
+.hx-pebble {
+  display: block;
+  width: 27px;
+  height: 23px;
+  border-radius: 46% 54% 58% 42% / 62% 44% 56% 38%;
+  box-shadow:
+    inset 3px 3px 5px rgba(255, 255, 255, 0.3),
+    inset -3px -4px 6px rgba(0, 0, 0, 0.13),
+    0 1px 2px rgba(16, 30, 57, 0.12);
+  pointer-events: none;
+  transform: rotate(-10deg);
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+.hx-rate-pebble:nth-child(2n) .hx-pebble {
+  width: 26px;
+  height: 24px;
+  border-radius: 58% 42% 44% 56% / 48% 58% 42% 52%;
+  transform: rotate(8deg);
+}
+.hx-rate-pebble:nth-child(3n) .hx-pebble {
+  width: 28px;
+  height: 22px;
+  border-radius: 50% 50% 40% 60% / 55% 46% 54% 45%;
+  transform: rotate(-3deg);
+}
+.hx-pebble-lit {
+  box-shadow:
+    inset 3px 3px 5px rgba(255, 255, 255, 0.32),
+    inset -3px -4px 6px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(16, 30, 57, 0.16);
+}
+.hx-pebble-pop {
+  animation: hx-pebble-bounce 0.5s cubic-bezier(0.28, 0.9, 0.32, 1.2);
+}
+@keyframes hx-pebble-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  32% {
+    transform: translateY(-6px) scale(1.08, 0.92);
+  }
+  58% {
+    transform: translateY(1px) scale(0.95, 1.05);
+  }
+  78% {
+    transform: translateY(-2px) scale(1.02, 0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+@media (hover: hover) {
+  .hx-rate-pebble:not([disabled]):hover .hx-pebble {
+    filter: brightness(1.06);
+    transform: translateY(-2px) rotate(-4deg) scale(1.06);
+  }
+  .hx-rate-pebble:nth-child(2n):hover .hx-pebble {
+    transform: translateY(-2px) rotate(4deg) scale(1.06);
+  }
+}
+
+/* HnTabs · leaf：激活标签的折页从底部翻起，面板轻微上浮。 */
+.hx-tabs-leaf > .hx-segments {
+  flex-wrap: wrap;
+  gap: 2px;
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--hn-line);
+  background: transparent;
+}
+.hx-tabs-leaf > .hx-segments > .hx-space {
+  flex: 0 0 auto;
+}
+.hx-tabs-leaf .hx-btn {
+  position: relative;
+  flex: none;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  color: var(--hn-muted);
+  font-weight: 500;
+  overflow: visible;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.hx-tabs-leaf .hx-btn:hover {
+  color: var(--hn-ink);
+  background: var(--hn-field);
+}
+.hx-tabs-leaf .hx-btn.hx-primary {
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+  box-shadow: none;
+}
+.hx-leaf-flip {
+  position: absolute;
+  right: 10px;
+  bottom: -1px;
+  left: 10px;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--hn-accent);
+  transform-origin: 50% 100%;
+  animation: hx-leaf-flip 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes hx-leaf-flip {
+  0% {
+    opacity: 0.2;
+    transform: perspective(220px) rotateX(-78deg) scaleX(0.68);
+  }
+  60% {
+    opacity: 1;
+    transform: perspective(220px) rotateX(12deg) scaleX(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(220px) rotateX(0deg) scaleX(1);
+  }
+}
+.hx-tabs-leaf .hx-tab-content {
+  animation: hx-leaf-panel 0.26s ease-out both;
+}
+@keyframes hx-leaf-panel {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* HnProgress · tide：水位缓动，顶部两道波纹缓慢推移。 */
+.hx-progress-tide {
+  align-items: center;
+}
+.hx-meter-tide {
+  height: 18px;
+  min-width: 120px;
+  border-radius: 999px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+}
+.hx-meter-tide .hx-fill {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: var(--hn-accent);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0) 60%
+  );
+  transition: width 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hx-tide-crest {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hx-tide-wave {
+  position: absolute;
+  top: -10px;
+  left: -35%;
+  width: 170%;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+  animation: hx-tide-drift 3.6s ease-in-out infinite alternate;
+}
+.hx-tide-wave-b {
+  top: -6px;
+  background: rgba(255, 255, 255, 0.22);
+  animation-duration: 5.1s;
+  animation-direction: alternate-reverse;
+}
+.hx-progress-tide.hx-tide-offscreen .hx-tide-wave {
+  animation-play-state: paused;
+}
+@keyframes hx-tide-drift {
+  from {
+    transform: translateX(-7%) rotate(-2deg);
+  }
+  to {
+    transform: translateX(7%) rotate(2deg);
+  }
+}
+
+/* HnButton · copy：两行标签在同一格中滚动；copied 由宿主在复制成功后传入。 */
+.hx-btn.hx-btn-copy {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  padding-inline: 18px;
+}
+.hx-btn-copy .hx-copy-line {
+  display: block;
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+.hx-btn-copy .hx-copy-done {
+  opacity: 0;
+  transform: translateY(112%);
+}
+.hx-btn-copy.hx-copied .hx-copy-idle {
+  opacity: 0;
+  transform: translateY(-112%);
+}
+.hx-btn-copy.hx-copied .hx-copy-done {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hx-btn-copy.hx-copied {
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-switch-ink .hx-ink-wash,
+  .hx-switch-ink .hx-thumb,
+  .hx-btn-copy .hx-copy-line,
+  .hx-meter-tide .hx-fill {
+    transition: none !important;
+  }
+  .hx-switch-ink.hx-on .hx-thumb,
+  .hx-tabs-leaf .hx-tab-content,
+  .hx-leaf-flip,
+  .hx-tide-wave,
+  .hx-pebble-pop {
+    animation: none !important;
+  }
+  .hx-switch-ink .hx-ink-dot {
+    display: none;
+  }
+}

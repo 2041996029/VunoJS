@@ -1,0 +1,603 @@
+// Vuno Moments · 视觉与颜色（UI-54）
+// 磁吸点阵 / 果冻方块 / 色轮 / 融合水滴 / 涟漪画板。
+// 交互概念参考观默 UI Moments 的公开演示；结构、样式与脚本均为 Vuno 独立实现。
+// 只用 view、text、button 与 CSS 变换，无 canvas、图片、SVG 或第三方库。
+
+/* ---------- 五个组件的共同排版 ---------- */
+.hx-magnet,
+.hx-jelly,
+.hx-hue,
+.hx-merge,
+.hx-ripple {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+}
+
+.hx-magnet-head,
+.hx-jelly-head,
+.hx-hue-head,
+.hx-merge-head,
+.hx-ripple-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+
+.hx-magnet-label,
+.hx-jelly-label,
+.hx-hue-label,
+.hx-merge-label,
+.hx-ripple-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.hx-magnet-state,
+.hx-jelly-state,
+.hx-hue-degree,
+.hx-merge-state,
+.hx-ripple-state {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--hn-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hx-magnet-hint,
+.hx-jelly-hint,
+.hx-hue-hint,
+.hx-merge-hint,
+.hx-ripple-hint {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--hn-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- HnMagnetGrid · 磁吸点阵 ---------- */
+.hx-magnet-pad {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.hx-magnet-pad:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-magnet-disabled .hx-magnet-pad {
+  opacity: 0.55;
+  cursor: default;
+}
+.hx-magnet-grid {
+  display: grid;
+  width: 100%;
+}
+.hx-magnet-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hx-magnet-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hx-magnet-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hx-magnet-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hx-magnet-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.hx-magnet-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.hx-magnet-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.hx-magnet-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.hx-magnet-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.hx-magnet-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+}
+.hx-magnet-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  opacity: 0.42;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.56s cubic-bezier(0.2, 1.45, 0.36, 1), opacity 0.32s ease;
+}
+.hx-magnet-live .hx-magnet-dot {
+  transition: transform 0.12s linear, opacity 0.18s linear;
+}
+.hx-magnet-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid var(--hn-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.1s linear;
+}
+.hx-magnet-ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+}
+
+/* ---------- HnJellyCube · 果冻方块 ---------- */
+.hx-jelly-pad {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--hn-field);
+  background-image: radial-gradient(circle at 50% 46%, var(--hn-selected) 0%, rgba(0, 0, 0, 0) 64%),
+    radial-gradient(var(--hn-line) 1px, rgba(0, 0, 0, 0) 1px);
+  background-size: auto, 18px 18px;
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.hx-jelly-pad:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-jelly-dragging {
+  cursor: grabbing;
+}
+.hx-jelly-disabled .hx-jelly-pad {
+  opacity: 0.55;
+  cursor: default;
+}
+.hx-jelly-cube {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.68s cubic-bezier(0.2, 1.42, 0.34, 1);
+}
+.hx-jelly-moving .hx-jelly-cube {
+  transition: none;
+}
+.hx-jelly-surface {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 21px;
+  background-color: var(--hn-accent);
+  background-image: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.18) 100%);
+  box-shadow: inset 0 -7px 12px rgba(0, 0, 0, 0.14), inset 0 5px 10px rgba(255, 255, 255, 0.28),
+    0 16px 26px -12px rgba(16, 30, 57, 0.42);
+  transform-origin: 50% 50%;
+}
+.hx-jelly-gloss {
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  width: 22px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.58);
+  transform: rotate(-22deg);
+}
+.hx-jelly-settle .hx-jelly-surface {
+  animation: hx-jelly-wobble 0.58s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+@keyframes hx-jelly-wobble {
+  0% { transform: scale(1.14, 0.86); }
+  38% { transform: scale(0.93, 1.08); }
+  64% { transform: scale(1.04, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+.hx-jelly-note {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  z-index: 0;
+  display: block;
+  box-sizing: border-box;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--hn-muted);
+  pointer-events: none;
+}
+
+/* ---------- HnHueOrbit · 色轮 ---------- */
+.hx-hue-wheel {
+  position: relative;
+  flex: none;
+  align-self: center;
+  box-sizing: border-box;
+  width: 196px;
+  height: 196px;
+  margin: 4px 0 2px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.hx-hue-active .hx-hue-wheel {
+  cursor: grabbing;
+}
+.hx-hue-wheel:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 4px;
+}
+.hx-hue-disabled .hx-hue-wheel {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hx-hue-seg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 18px;
+  margin: -9px 0 0 -6px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.hx-hue-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: var(--hn-surface);
+  box-shadow: 0 0 0 3px var(--hn-surface), 0 0 0 5px var(--hn-accent), 0 6px 14px rgba(16, 30, 57, 0.28);
+  pointer-events: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hx-hue-knob-face {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.hx-hue-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 98px;
+  height: 98px;
+  margin: -49px 0 0 -49px;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 0 0 10px rgba(255, 255, 255, 0.1),
+    0 14px 28px -12px rgba(16, 30, 57, 0.55);
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+.hx-hue-core-gloss {
+  position: absolute;
+  top: 13px;
+  left: 18px;
+  width: 34px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  transform: rotate(-24deg);
+}
+.hx-hue-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.hx-hue-chip {
+  flex: none;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+}
+.hx-hue-hex {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--hn-ink);
+  font-variant-numeric: tabular-nums;
+}
+.hx-hue-mode {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--hn-muted);
+}
+.hx-hue-hint {
+  text-align: center;
+}
+.hx-hue-disabled .hx-hue-hex {
+  color: var(--hn-muted);
+}
+
+/* ---------- HnMergeDrops · 融合水滴 ---------- */
+.hx-merge-pad {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 228px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--hn-field);
+  background-image: radial-gradient(circle at 50% 56%, var(--hn-selected) 0%, rgba(0, 0, 0, 0) 72%);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hx-merge-disabled .hx-merge-pad {
+  opacity: 0.55;
+  cursor: default;
+}
+.hx-merge-neck {
+  position: absolute;
+  z-index: 0;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background: var(--hn-accent);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+.hx-merge-drop {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: var(--hn-accent);
+  background-image: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0.16) 100%);
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.16), inset 0 4px 8px rgba(255, 255, 255, 0.26),
+    0 10px 18px -8px rgba(16, 30, 57, 0.45);
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  will-change: left, top, transform;
+  transition: left 0.14s ease, top 0.14s ease, transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.26s ease;
+}
+.hx-merge-drop:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 3px;
+}
+.hx-merge-big {
+  width: 86px;
+  height: 86px;
+  transform: translate(-50%, -50%);
+}
+.hx-merge-small {
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+}
+.hx-merge-tiny {
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.hx-merge-grow-1 {
+  transform: translate(-50%, -50%) scale(1.09);
+}
+.hx-merge-grow-2 {
+  transform: translate(-50%, -50%) scale(1.17);
+}
+.hx-merge-gone {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.18);
+  pointer-events: none;
+}
+.hx-merge-dragging {
+  cursor: grabbing;
+  transition: transform 0.1s ease, opacity 0.26s ease;
+}
+.hx-merge-gloss {
+  position: absolute;
+  top: 18%;
+  left: 22%;
+  width: 24%;
+  height: 14%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.56);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+.hx-merge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hx-merge-btn {
+  flex: 1 1 120px;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+/* ---------- HnRipplePad · 涟漪画板 ---------- */
+.hx-ripple-pad {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 224px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background-color: var(--hn-field);
+  background-image: radial-gradient(circle at 50% 50%, var(--hn-selected) 0%, rgba(0, 0, 0, 0) 72%);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  color: inherit;
+  font: inherit;
+  line-height: 1.55;
+  text-align: left;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+.hx-ripple-pad::after {
+  border: 0;
+}
+.hx-ripple-pad:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-ripple-disabled .hx-ripple-pad {
+  opacity: 0.55;
+  cursor: default;
+}
+.hx-ripple-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--hn-accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation-name: hx-ripple-expand;
+  animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  animation-fill-mode: both;
+}
+.hx-ripple-quick {
+  border-width: 3px;
+  opacity: 0.9;
+  animation: none;
+}
+.hx-ripple-seed {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: hx-ripple-charge 1.1s linear forwards;
+}
+@keyframes hx-ripple-expand {
+  0% { transform: scale(0.07); opacity: 0.9; }
+  60% { opacity: 0.45; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes hx-ripple-charge {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(2.7); opacity: 0.22; }
+}
+.hx-ripple-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.hx-ripple-foot .hx-ripple-hint {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.hx-ripple-clear {
+  flex: none;
+  padding: 0 14px;
+}
+
+/* ---------- 减少动效：只保留位置/颜色的即时反馈 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hx-magnet-dot,
+  .hx-magnet-live .hx-magnet-dot {
+    transition: none !important;
+  }
+  .hx-magnet-ring {
+    display: none;
+  }
+  .hx-jelly-cube,
+  .hx-jelly-moving .hx-jelly-cube {
+    transition: none !important;
+  }
+  .hx-jelly-settle .hx-jelly-surface {
+    animation: none !important;
+  }
+  .hx-hue-knob,
+  .hx-hue-core {
+    transition: none !important;
+  }
+  .hx-merge-drop,
+  .hx-merge-dragging {
+    transition: none !important;
+  }
+  .hx-merge-neck {
+    transition: none !important;
+  }
+  .hx-ripple-ring {
+    animation: none !important;
+  }
+  .hx-ripple-seed {
+    animation: none !important;
+  }
+}

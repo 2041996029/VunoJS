@@ -1,0 +1,378 @@
+// Vuno Moments · HnMotionIcon 下半组（UI-53）：时针、缺环、绕方、点阵波、电平、回字、摆锤、翻块、文稿骨架。
+// 与 _motion-icons.scss 同属 HnMotionIcon；全部为独立实现，未复制上游 CSS。
+
+/* ── 时针 ─────────────────────────────────────────────────── */
+.hx-motion-clock-hands .hx-mp-face {
+  top: 0.1em;
+  right: 0.1em;
+  bottom: 0.1em;
+  left: 0.1em;
+  border: 0.055em solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.hx-motion-clock-hands .hx-mp-tick-1,
+.hx-motion-clock-hands .hx-mp-tick-2,
+.hx-motion-clock-hands .hx-mp-tick-3,
+.hx-motion-clock-hands .hx-mp-tick-4 {
+  background: currentColor;
+  opacity: 0.5;
+  border-radius: 0.02em;
+}
+.hx-motion-clock-hands .hx-mp-tick-1,
+.hx-motion-clock-hands .hx-mp-tick-3 {
+  left: 0.47em;
+  width: 0.06em;
+  height: 0.08em;
+}
+.hx-motion-clock-hands .hx-mp-tick-1 {
+  top: 0.16em;
+}
+.hx-motion-clock-hands .hx-mp-tick-3 {
+  bottom: 0.16em;
+}
+.hx-motion-clock-hands .hx-mp-tick-2,
+.hx-motion-clock-hands .hx-mp-tick-4 {
+  top: 0.47em;
+  width: 0.08em;
+  height: 0.06em;
+}
+.hx-motion-clock-hands .hx-mp-tick-2 {
+  right: 0.16em;
+}
+.hx-motion-clock-hands .hx-mp-tick-4 {
+  left: 0.16em;
+}
+.hx-motion-clock-hands .hx-mp-hand-minute {
+  bottom: 0.5em;
+  left: 0.468em;
+  width: 0.064em;
+  height: 0.3em;
+  border-radius: 0.032em;
+  background: currentColor;
+  transform: rotate(60deg);
+  transform-origin: 50% 100%;
+  animation: hx-minute 2.4s linear infinite;
+}
+.hx-motion-clock-hands .hx-mp-hand-hour {
+  bottom: 0.5em;
+  left: 0.459em;
+  width: 0.082em;
+  height: 0.2em;
+  border-radius: 0.041em;
+  background: currentColor;
+  transform: rotate(150deg);
+  transform-origin: 50% 100%;
+  animation: hx-hour 28.8s linear infinite;
+}
+.hx-motion-clock-hands .hx-mp-pin {
+  top: 0.46em;
+  left: 0.46em;
+  width: 0.08em;
+  height: 0.08em;
+  border-radius: 50%;
+  background: currentColor;
+}
+@keyframes hx-minute {
+  from { transform: rotate(60deg); }
+  to { transform: rotate(420deg); }
+}
+@keyframes hx-hour {
+  from { transform: rotate(150deg); }
+  to { transform: rotate(510deg); }
+}
+
+/* ── 缺环 ─────────────────────────────────────────────────── */
+.hx-motion-gap-ring .hx-mp-ring {
+  top: 17%;
+  right: 17%;
+  bottom: 17%;
+  left: 17%;
+  border: 0.09em dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: hx-gap 1.3s linear infinite;
+}
+@keyframes hx-gap {
+  to { transform: rotate(360deg); }
+}
+
+/* ── 绕方 ─────────────────────────────────────────────────── */
+.hx-motion-square-lap .hx-mp-frame {
+  top: 0.15em;
+  right: 0.15em;
+  bottom: 0.15em;
+  left: 0.15em;
+  border: 0.055em solid currentColor;
+  border-radius: 0.11em;
+  opacity: 0.24;
+}
+.hx-motion-square-lap .hx-mp-runner {
+  top: 0.105em;
+  left: 0.105em;
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: hx-lap 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes hx-lap {
+  0%, 4% { transform: translate(0, 0); }
+  27% { transform: translate(0.66em, 0); }
+  48%, 52% { transform: translate(0.66em, 0.66em); }
+  73% { transform: translate(0, 0.66em); }
+  96%, 100% { transform: translate(0, 0); }
+}
+
+/* ── 点阵波 ───────────────────────────────────────────────── */
+.hx-motion-dot-field {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  place-items: center;
+  gap: 0.07em;
+  padding: 0.14em;
+  box-sizing: border-box;
+}
+.hx-motion-dot-field .hx-motion-part {
+  position: relative;
+  width: 0.13em;
+  height: 0.13em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.38;
+  animation: hx-dot-wave 1.4s ease-in-out infinite;
+}
+@keyframes hx-dot-wave {
+  0%, 100% { opacity: 0.25; transform: scale(0.72); }
+  45% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ── 电平 ─────────────────────────────────────────────────── */
+.hx-motion-level-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.065em;
+}
+.hx-motion-level-bars .hx-motion-part {
+  position: relative;
+  width: 0.085em;
+  height: 0.64em;
+  border-radius: 0.043em;
+  background: currentColor;
+  opacity: 0.88;
+  transform: scaleY(0.55);
+  animation: hx-level 0.95s ease-in-out infinite alternate;
+}
+.hx-motion-level-bars .hx-mp-bar-1 {
+  animation-delay: -0.32s;
+}
+.hx-motion-level-bars .hx-mp-bar-2 {
+  height: 0.52em;
+  animation-delay: -0.12s;
+  animation-duration: 0.78s;
+}
+.hx-motion-level-bars .hx-mp-bar-3 {
+  animation-delay: -0.05s;
+  animation-duration: 0.88s;
+}
+.hx-motion-level-bars .hx-mp-bar-4 {
+  height: 0.56em;
+  animation-delay: -0.24s;
+  animation-duration: 0.82s;
+}
+.hx-motion-level-bars .hx-mp-bar-5 {
+  animation-delay: -0.4s;
+}
+@keyframes hx-level {
+  from { transform: scaleY(0.24); }
+  to { transform: scaleY(0.96); }
+}
+
+/* ── 回字 ─────────────────────────────────────────────────── */
+.hx-motion-nested-squares .hx-motion-part {
+  border: 0.055em solid currentColor;
+  border-radius: 0.07em;
+}
+.hx-motion-nested-squares .hx-mp-box-1 {
+  top: 0.34em;
+  left: 0.34em;
+  width: 0.32em;
+  height: 0.32em;
+  animation: hx-nested 2.6s linear infinite;
+}
+.hx-motion-nested-squares .hx-mp-box-2 {
+  top: 0.25em;
+  left: 0.25em;
+  width: 0.5em;
+  height: 0.5em;
+  opacity: 0.72;
+  animation: hx-nested-reverse 2.6s linear -0.45s infinite;
+}
+.hx-motion-nested-squares .hx-mp-box-3 {
+  top: 0.16em;
+  left: 0.16em;
+  width: 0.68em;
+  height: 0.68em;
+  opacity: 0.45;
+  animation: hx-nested 2.6s linear -0.9s infinite;
+}
+@keyframes hx-nested {
+  0% { transform: rotate(0deg) scale(0.86); }
+  50% { transform: rotate(180deg) scale(1); }
+  100% { transform: rotate(360deg) scale(0.86); }
+}
+@keyframes hx-nested-reverse {
+  0% { transform: rotate(360deg) scale(0.86); }
+  50% { transform: rotate(180deg) scale(1); }
+  100% { transform: rotate(0deg) scale(0.86); }
+}
+
+/* ── 摆锤 ─────────────────────────────────────────────────── */
+.hx-motion-pendulum .hx-mp-pivot {
+  top: 0.1em;
+  left: 0.455em;
+  width: 0.09em;
+  height: 0.09em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.hx-motion-pendulum .hx-mp-arm {
+  top: 0.14em;
+  left: 0.475em;
+  width: 0.05em;
+  height: 0.52em;
+  border-radius: 0.025em;
+  background: currentColor;
+  transform-origin: 50% 0;
+  animation: hx-pend 1.3s ease-in-out infinite alternate;
+}
+.hx-motion-pendulum .hx-mp-bob {
+  position: absolute;
+  bottom: -0.06em;
+  left: 50%;
+  width: 0.18em;
+  height: 0.18em;
+  margin-left: -0.09em;
+  border-radius: 50%;
+  background: currentColor;
+}
+@keyframes hx-pend {
+  from { transform: rotate(-26deg); }
+  to { transform: rotate(26deg); }
+}
+
+/* ── 翻块 ─────────────────────────────────────────────────── */
+.hx-motion-flip-tile {
+  perspective: 4em;
+}
+.hx-motion-flip-tile .hx-mp-trace {
+  top: 0.17em;
+  left: 0.17em;
+  width: 0.56em;
+  height: 0.56em;
+  border: 0.055em solid currentColor;
+  border-radius: 0.1em;
+  opacity: 0.26;
+  transform: rotate(12deg);
+}
+.hx-motion-flip-tile .hx-mp-tile {
+  top: 0.24em;
+  left: 0.24em;
+  width: 0.52em;
+  height: 0.52em;
+  border-radius: 0.1em;
+  background: currentColor;
+  transform: rotateZ(-10deg) scale(0.92);
+  animation: hx-flip 1.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes hx-flip {
+  0%, 100% { transform: rotateY(0deg) rotateZ(-10deg) scale(0.92); }
+  25% { transform: rotateY(90deg) rotateZ(-6deg) scale(1.02); }
+  50% { transform: rotateY(180deg) rotateZ(0deg) scale(1); }
+  75% { transform: rotateY(270deg) rotateZ(6deg) scale(1.02); }
+}
+
+/* ── 文稿骨架 ─────────────────────────────────────────────── */
+.hx-motion-draft-card {
+  overflow: hidden;
+  border-radius: 0.1em;
+}
+.hx-motion-draft-card .hx-mp-card {
+  top: 0.1em;
+  right: 0.07em;
+  bottom: 0.1em;
+  left: 0.07em;
+  border: 0.05em solid currentColor;
+  border-radius: 0.1em;
+  opacity: 0.28;
+}
+.hx-motion-draft-card .hx-mp-avatar {
+  top: 0.23em;
+  left: 0.18em;
+  width: 0.17em;
+  height: 0.17em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.72;
+}
+.hx-motion-draft-card .hx-mp-line-1,
+.hx-motion-draft-card .hx-mp-line-2,
+.hx-motion-draft-card .hx-mp-line-3 {
+  border-radius: 0.03em;
+  background: currentColor;
+  animation: hx-line 1.6s ease-in-out infinite;
+}
+.hx-motion-draft-card .hx-mp-line-1 {
+  top: 0.25em;
+  left: 0.41em;
+  width: 0.34em;
+  height: 0.06em;
+  opacity: 0.62;
+}
+.hx-motion-draft-card .hx-mp-line-2 {
+  top: 0.5em;
+  left: 0.18em;
+  width: 0.56em;
+  height: 0.055em;
+  opacity: 0.5;
+  animation-delay: 0.15s;
+}
+.hx-motion-draft-card .hx-mp-line-3 {
+  top: 0.64em;
+  left: 0.18em;
+  width: 0.4em;
+  height: 0.055em;
+  opacity: 0.42;
+  animation-delay: 0.3s;
+}
+.hx-motion-draft-card .hx-mp-sweep {
+  top: -0.2em;
+  left: -0.4em;
+  width: 0.24em;
+  height: 1.4em;
+  background: currentColor;
+  opacity: 0.16;
+  transform: rotate(20deg);
+  animation: hx-sweep 1.6s ease-in-out infinite;
+}
+@keyframes hx-line {
+  0%, 100% { filter: opacity(1); }
+  50% { filter: opacity(0.55); }
+}
+@keyframes hx-sweep {
+  0% { opacity: 0; transform: translateX(0) rotate(20deg); }
+  18% { opacity: 0.22; }
+  72% { opacity: 0.16; }
+  100% { opacity: 0; transform: translateX(1.55em) rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-motion,
+  .hx-motion .hx-motion-part,
+  .hx-motion .hx-motion-letter,
+  .hx-motion .hx-mp-bob {
+    animation: none !important;
+  }
+}

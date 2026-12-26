@@ -1,5 +1,9 @@
 <template>
-  <view role="navigation" :class="horizontal ? 'hx-segments' : 'hx-field'" @keydown="arrows"
+  <view
+    role="navigation"
+    :aria-label="label || '菜单'"
+    :class="horizontal ? 'hx-segments' : 'hx-field'"
+    @keydown="arrows"
     ><view v-for="section in sections" :key="section.key"
       ><button
         v-if="section.key"
@@ -12,25 +16,31 @@
         ><button
           v-for="item in section.items"
           :key="item.key"
-          class="hx-btn"
+          class="hx-btn hx-menu-item"
           :class="{ 'hx-primary': modelValue === item.key }"
           :disabled="item.disabled"
           :aria-current="modelValue === item.key"
           :aria-label="item.label"
           @click="emit('update:modelValue', item.key)"
         >
-          {{ collapsed ? item.label.slice(0, 1) : item.label }}
+          <HnIcon v-if="item.icon && !collapsed" :name="item.icon" :size="16" />{{
+            collapsed ? item.label.slice(0, 1) : item.label
+          }}
         </button></view
       ></view
     ></view
   >
 </template>
 <script setup lang="ts">
+import HnIcon from "./HnIcon.vue";
+import type { IconName } from "./icons";
 const props = defineProps<{
   modelValue: string;
-  items: { key: string; label: string; group?: string; disabled?: boolean }[];
+  items: { key: string; label: string; group?: string; disabled?: boolean; icon?: IconName }[];
   horizontal?: boolean;
   collapsed?: boolean;
+  // navigation 地标名称；同一页多个 HnMenu 时由调用方给出互不相同的文案。
+  label?: string;
 }>();
 const emit = defineEmits<{ "update:modelValue": [key: string] }>();
 import { computed, ref } from "vue";

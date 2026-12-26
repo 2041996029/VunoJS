@@ -1,10 +1,10 @@
 <template>
   <view class="hx-root records">
-    <view class="rec-body">
-      <view class="hx-line">
+    <view class="rec-body" role="main">
+      <view class="hx-line" role="navigation" aria-label="页面导航">
         <view
           ><text class="rec-brand">Vuno JS 工作区</text
-          ><view class="rec-title">数据管理</view></view
+          ><view class="rec-title" role="heading" aria-level="1">数据管理</view></view
         >
         <HnButton class="rec-back" label="返回项目" @click="back" />
       </view>

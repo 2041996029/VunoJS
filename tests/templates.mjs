@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { checkAdmin } from "./admin.mjs";
+import { checkAdminPro } from "./admin-pro.mjs";
 export async function checkTemplates(p, width) {
   const click = async (selector) => {
     const item = p.locator(selector).first();
@@ -10,6 +12,7 @@ export async function checkTemplates(p, width) {
   await click(".lab-admin");
   await p.locator(".admin-open").waitFor();
   await fits();
+  await checkAdmin(p, width);
   if (width < 760) await click(".admin-nav .hx-side > .hx-btn");
   await p
     .locator(".admin-nav .hx-side-body .hx-btn")
@@ -32,4 +35,18 @@ export async function checkTemplates(p, width) {
   await p.locator(".detail-shell .hx-event").filter({ hasText: "项目已归档" }).waitFor();
   await click(".detail-back .hx-inline");
   await p.locator(".lab-admin").waitFor();
+
+  // Admin Pro 从经典管理后台的「更多示例」进入，返回按钮回到当前来源页。
+  await click(".lab-admin");
+  await p.locator(".admin-open").waitFor();
+  if (width < 760) await click(".admin-nav .hx-side > .hx-btn");
+  await p
+    .locator(".admin-nav .hx-side-body .hx-btn")
+    .filter({ hasText: "运营中台 Pro" })
+    .first()
+    .click();
+  await p.locator(".admin-open").filter({ hasText: "打开运营中台 Pro" }).waitFor();
+  await click(".admin-open");
+  await p.locator(".ap").waitFor();
+  await checkAdminPro(p, width);
 }

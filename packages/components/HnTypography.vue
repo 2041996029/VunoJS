@@ -4,6 +4,7 @@
       class="hx-type"
       :class="'hx-type-' + (kind || 'body')"
       :role="kind === 'title' ? 'heading' : undefined"
+      :aria-level="kind === 'title' ? 2 : undefined"
       :style="lines && !open ? { display: '-webkit-box', WebkitLineClamp: lines } : {}"
       ><slot /></view
     ><button

@@ -1,11 +1,11 @@
 <template>
-  <view class="hx-field">
+  <view ref="root" class="hx-field">
     <text class="hx-label"
       >{{ label }}<text v-if="required" class="hx-required" aria-hidden="true"> *</text></text
     >
     <button
       class="hx-control hx-trigger"
-      :aria-label="description + ' ' + modelValue"
+      :aria-label="description + ' ' + (display || '请选择')"
       :aria-invalid="!!message"
       :class="{ 'hx-invalid': message }"
       :aria-expanded="open"
@@ -49,8 +49,8 @@
 </template>
 <script setup lang="ts">
 import { useField } from "./field";
-import { computed, ref, watch } from "vue";
-import { inputText } from "./platform";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { bindNativeInput, hasNativeInput, inputText } from "./platform";
 import { useOverlay } from "./overlay";
 const props = defineProps<{
   label: string;
@@ -68,6 +68,14 @@ const emit = defineEmits<{ "update:modelValue": [value: string | string[]] }>();
 const { message, description, touch } = useField(props);
 const open = ref(false);
 const query = ref("");
+const root = ref<unknown>(null);
+let unbind: (() => void) | undefined;
+onMounted(() => {
+  unbind = bindNativeInput(root.value, (value) => {
+    if (open.value && props.searchable && !props.disabled) query.value = value;
+  });
+});
+onBeforeUnmount(() => unbind?.());
 const filtered = computed(() => {
   const key = query.value.trim().toLowerCase();
   return key && props.searchable
@@ -75,6 +83,9 @@ const filtered = computed(() => {
     : props.options;
 });
 function search(event: Parameters<typeof inputText>[0]) {
+  // H5 由 bindNativeInput 单源处理；uni 的迟到节流事件可能带着更早的空/旧值，不能回写。
+  if (hasNativeInput()) return;
+  if (!open.value || props.disabled || !props.searchable) return;
   query.value = inputText(event);
 }
 function close() {

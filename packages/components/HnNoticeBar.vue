@@ -17,9 +17,16 @@
   >
 </template>
 <script setup lang="ts">
-defineProps<{ message: string; scroll?: boolean; closable?: boolean }>();
+const props = defineProps<{ message: string; scroll?: boolean; closable?: boolean }>();
 const emit = defineEmits<{ close: [] }>();
-import { ref } from "vue";
+import { ref, watch } from "vue";
 const pause = ref(false),
   closed = ref(false);
+// 关闭只针对当时那条公告；收到新 message 后重新显示。
+watch(
+  () => props.message,
+  () => {
+    closed.value = false;
+  },
+);
 </script>

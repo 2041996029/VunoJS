@@ -4,11 +4,23 @@ import { onMounted, onUnmounted } from "vue";
 
 export function usePageKeyboard(selector: string) {
   // #ifdef H5
-  // uni-button 默认无法用 Tab 聚焦。只在当前页面处理，保留原生 button 的键盘行为。
+  // uni-button 默认无法用 Tab 聚焦。这里只补没有自带 tabindex 的按钮；
+  // HnRadio/HnCheckbox roving（0/-1）与 HnTabs 的显式 tabindex 由组件自己维护，
+  // 首次见到时记下，之后 disabled 变化也不再改写它们。
   let root: HTMLElement | null = null;
   let observer: MutationObserver | undefined;
+  const explicitTabindex = new WeakSet<HTMLElement>();
+  const pageOwned = new WeakSet<HTMLElement>();
   function sync() {
     root?.querySelectorAll<HTMLElement>("uni-button").forEach((button) => {
+      if (explicitTabindex.has(button)) return;
+      if (!pageOwned.has(button)) {
+        if (button.hasAttribute("tabindex")) {
+          explicitTabindex.add(button);
+          return;
+        }
+        pageOwned.add(button);
+      }
       button.tabIndex = button.hasAttribute("disabled") ? -1 : 0;
     });
   }

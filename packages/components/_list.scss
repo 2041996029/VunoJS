@@ -26,6 +26,10 @@
 }
 .hx-tag {
   display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 13px;

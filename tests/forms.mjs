@@ -22,6 +22,9 @@ export async function createProject(p, { click, tap, within, shot, expectRows, d
   await field.blur();
   await warning.waitFor();
   assert.equal(await warning.innerText(), "项目名称不能为空");
+  // uni H5 对输入回写有 100ms 节流。自动化在节流窗口内 fill→blur→重置时，
+  // 旧值的回调会在重置之后回写（Firefox 实测可复现），等待事件落定再重置。
+  await p.waitForTimeout(120);
   await click(".hx-reset");
   await warning.waitFor({ state: "hidden" });
   await expectName("");

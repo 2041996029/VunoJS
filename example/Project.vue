@@ -1,12 +1,17 @@
 <template>
   <view class="hx-root lab" :class="{ 'hn-dark': dark, 'hx-dark': dark }">
-    <view class="lab-page">
+    <view class="lab-page" role="main">
       <view class="hx-line">
         <view
           ><view class="lab-brand">Vuno JS 工作区</view>
-          <view class="lab-title">项目管理</view></view
+          <view class="lab-title" role="heading" aria-level="1">项目管理</view>
+          <view class="lab-auth" aria-live="polite">
+            <text v-if="session">已登录：{{ session.name }} · {{ session.role }}</text>
+            <button v-if="session" class="hx-inline lab-signout" type="button" @click="signOut">退出登录</button>
+            <text v-else>未登录 · 演示模式（本地模拟）</text>
+          </view></view
         >
-        <view class="lab-navigation">
+        <view class="lab-navigation" role="navigation" aria-label="主导航">
           <!-- catalog-link -->
           <HnButton class="theme" :label="dark ? '浅色模式' : '深色模式'" @click="dark = !dark" />
         </view>
@@ -247,6 +252,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useProjectList } from "./list";
+/* account-imports */
 /* imports */
 const states = ["全部状态", "进行中", "已完成"];
 const columns = [
@@ -498,6 +504,21 @@ function save() {
   font-weight: 700;
   letter-spacing: -1px;
   margin-top: 6px;
+}
+.lab-auth {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--hn-muted);
+  font-size: 13px;
+}
+.lab-auth .lab-signout {
+  min-height: 30px;
+  color: var(--hn-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .lab-fields {
   display: grid;

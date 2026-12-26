@@ -27,50 +27,12 @@
 }
 .hx-icon-path {
   position: relative;
-  width: 0.68em;
-  height: 0.68em;
+  width: 1em;
+  height: 1em;
   box-sizing: border-box;
 }
-.hx-icon-add,
-.hx-icon-close {
-  .hx-icon-path:before,
-  .hx-icon-path:after {
-    content: "";
-    position: absolute;
-    top: 44%;
-    left: 0;
-    height: 12%;
-    width: 100%;
-    background: currentColor;
-    border-radius: 1em;
-  }
-  .hx-icon-path:after {
-    transform: rotate(90deg);
-  }
-}
-.hx-icon-close {
-  transform: rotate(45deg);
-}
-.hx-icon-right,
-.hx-icon-left,
-.hx-icon-check {
-  .hx-icon-path {
-    border-right: 0.11em solid;
-    border-bottom: 0.11em solid;
-    width: 0.5em;
-    height: 0.5em;
-    transform: translateX(-20%) rotate(-45deg);
-  }
-}
-.hx-icon-left {
-  transform: rotate(180deg);
-}
-.hx-icon-check .hx-icon-path {
-  width: 0.36em;
-  height: 0.65em;
-  transform: translateY(-10%) rotate(45deg);
-}
-.hx-icon-star .hx-icon-path {
+// HnRating 使用独立的评分星形，避免与 HnIcon 的 Lucide star 冲突。
+.hx-rate-star .hx-icon-path {
   width: 1em;
   height: 1em;
   background: currentColor;
@@ -86,22 +48,6 @@
     1% 37%,
     36% 34%
   );
-}
-.hx-icon-search .hx-icon-path {
-  border: 0.1em solid;
-  border-radius: 50%;
-  transform: translate(-10%, -10%);
-  &:after {
-    content: "";
-    position: absolute;
-    height: 0.1em;
-    width: 0.35em;
-    left: 85%;
-    top: 85%;
-    background: currentColor;
-    transform-origin: left;
-    transform: rotate(45deg);
-  }
 }
 .hx-type {
   line-height: 1.65;
@@ -197,7 +143,7 @@
   overflow: auto;
   max-height: 100vh;
 }
-.hx-side-mask {
+.hx-shade.hx-side-mask {
   justify-content: flex-start;
   align-items: stretch;
   padding: 0;

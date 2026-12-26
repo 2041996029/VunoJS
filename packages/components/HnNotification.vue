@@ -1,11 +1,24 @@
 <template>
   <view class="hx-notices" aria-live="polite"
-    ><view class="hx-notice" v-for="item in queue" :key="item.key"
-      ><view class="hx-heading"
-        >{{ item.kind === "error" ? "错误" : item.kind === "success" ? "成功" : "通知" }} ·
-        {{ item.title }}</view
-      ><view>{{ item.message }}</view
-      ><button class="hx-inline" @click="remove(item.key)">关闭</button></view
+    ><view
+      class="hx-notice"
+      v-for="item in queue"
+      :key="item.key"
+      :class="'hx-notice-' + (item.kind || 'info')"
+    >
+      <view class="hx-line">
+        <view class="hx-heading">
+          <text class="hx-notice-dot" aria-hidden="true"></text>
+          <text
+            >{{ item.kind === "error" ? "错误" : item.kind === "success" ? "成功" : "通知" }} ·
+            {{ item.title }}</text
+          >
+        </view>
+        <button class="hx-inline hx-dismiss" aria-label="关闭通知" @click="remove(item.key)">
+          <text class="hx-dismiss-stroke"></text><text class="hx-dismiss-stroke"></text>
+        </button>
+      </view>
+      <view class="hx-notice-body">{{ item.message }}</view></view
     ></view
   >
 </template>

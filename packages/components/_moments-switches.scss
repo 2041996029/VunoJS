@@ -1,0 +1,1017 @@
+// Vuno Moments · 开关与硬币（UI-54）
+// HnBellSwitch / HnRockerSwitch / HnBloomSwitch / HnPullCordSwitch / HnFlipCoin
+// 交互概念参考 UI Moments 的公开演示，HTML、CSS、脚本与图形均为 Vuno 独立实现。
+// 仅使用 hx-bell / hx-rocker / hx-bloom / hx-cord / hx-coin 类名前缀；颜色取 --hn-* 与 currentColor，
+// 开关状态同时有形状、文案差异，不依赖颜色单独传意。
+
+/* ── 共用按钮复位（uni-button / 微信 button 默认样式） ─────────────── */
+.hx-bell,
+.hx-rocker,
+.hx-bloom,
+.hx-cord {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  min-height: 64px;
+  margin: 0;
+  padding: 8px 14px 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--hn-line);
+  border-radius: 18px;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  text-decoration: none;
+  overflow: visible;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.hx-bell::after,
+.hx-rocker::after,
+.hx-bloom::after,
+.hx-cord::after,
+.hx-coin-btn::after {
+  display: none;
+  border: 0;
+}
+.hx-bell:focus,
+.hx-rocker:focus,
+.hx-bloom:focus,
+.hx-cord:focus,
+.hx-coin-btn:focus {
+  outline: none;
+}
+.hx-bell:focus-visible,
+.hx-rocker:focus-visible,
+.hx-bloom:focus-visible,
+.hx-cord:focus-visible,
+.hx-coin-btn:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-bell[disabled],
+.hx-rocker[disabled],
+.hx-bloom[disabled],
+.hx-cord[disabled],
+.hx-coin-btn[disabled] {
+  cursor: not-allowed;
+}
+.hx-bell-disabled,
+.hx-rocker-disabled,
+.hx-bloom-disabled,
+.hx-cord-disabled,
+.hx-coin-disabled {
+  background: var(--hn-field);
+}
+.hx-bell-disabled .hx-bell-stage,
+.hx-rocker-disabled .hx-rocker-stage,
+.hx-bloom-disabled .hx-bloom-stage,
+.hx-cord-disabled .hx-cord-stage,
+.hx-coin-disabled .hx-coin-stage {
+  opacity: 0.55;
+}
+@media (hover: hover) {
+  .hx-bell:not([disabled]):hover,
+  .hx-rocker:not([disabled]):hover,
+  .hx-bloom:not([disabled]):hover,
+  .hx-cord:not([disabled]):hover {
+    border-color: var(--hn-edge);
+  }
+  .hx-bell-on:not([disabled]):hover,
+  .hx-rocker-on:not([disabled]):hover,
+  .hx-bloom-on:not([disabled]):hover,
+  .hx-cord-on:not([disabled]):hover {
+    border-color: var(--hn-accent);
+  }
+}
+
+/* ── 文案区（四种开关共用；硬币另有卡片样式） ───────────────────── */
+.hx-bell-copy,
+.hx-rocker-copy,
+.hx-bloom-copy,
+.hx-cord-copy,
+.hx-coin-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hx-bell-label,
+.hx-rocker-label,
+.hx-bloom-label,
+.hx-cord-label,
+.hx-coin-label {
+  display: block;
+  max-width: 100%;
+  color: var(--hn-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hx-bell-state,
+.hx-rocker-state,
+.hx-bloom-state,
+.hx-cord-state {
+  display: block;
+  max-width: 100%;
+  color: var(--hn-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.hx-bell-on .hx-bell-state,
+.hx-rocker-on .hx-rocker-state,
+.hx-bloom-on .hx-bloom-state,
+.hx-cord-on .hx-cord-state {
+  color: var(--hn-accent);
+}
+
+/* ── 通知铃 HnBellSwitch ─────────────────────────────────────────── */
+.hx-bell-stage {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s ease,
+    transform 0.16s ease;
+}
+.hx-bell-on .hx-bell-stage {
+  background: var(--hn-selected);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-bell:active:not([disabled]) .hx-bell-stage {
+  transform: scale(0.96);
+}
+.hx-bell-swing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  transform-origin: 30px 9px;
+}
+.hx-bell-on .hx-bell-swing {
+  animation: hx-bell-swing 0.86s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+.hx-bell-cap {
+  position: absolute;
+  top: 5px;
+  left: 28px;
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--hn-muted);
+  transition: background-color 0.2s ease;
+}
+.hx-bell-dome {
+  position: absolute;
+  top: 12px;
+  left: 17px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 8px 8px / 60% 60% 14px 14px;
+  background: var(--hn-muted);
+  transition: background-color 0.2s ease;
+}
+.hx-bell-shine {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 5px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--hn-surface);
+  opacity: 0.5;
+  transform: rotate(16deg);
+}
+.hx-bell-lip {
+  position: absolute;
+  top: 36px;
+  left: 13px;
+  width: 34px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--hn-muted);
+  transition: background-color 0.2s ease;
+}
+.hx-bell-clapper {
+  position: absolute;
+  top: 43px;
+  left: 27px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hn-muted);
+  transition: background-color 0.2s ease;
+}
+.hx-bell-on .hx-bell-cap,
+.hx-bell-on .hx-bell-dome,
+.hx-bell-on .hx-bell-lip,
+.hx-bell-on .hx-bell-clapper {
+  background: var(--hn-accent);
+}
+.hx-bell-ring {
+  position: absolute;
+  width: 3px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--hn-accent);
+  opacity: 0;
+}
+.hx-bell-ring-a {
+  top: 12px;
+  left: 8px;
+  transform: rotate(-38deg);
+}
+.hx-bell-ring-b {
+  top: 21px;
+  left: 4px;
+  height: 6px;
+  transform: rotate(-70deg);
+}
+.hx-bell-on .hx-bell-ring {
+  animation: hx-bell-ring 1.5s ease-out infinite;
+}
+.hx-bell-on .hx-bell-ring-b {
+  animation-delay: 0.22s;
+}
+.hx-bell-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--hn-accent);
+  color: var(--hn-surface);
+  box-shadow: 0 0 0 2px var(--hn-selected);
+  opacity: 0;
+  transform: scale(0.3) translateY(3px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.3, 1.4, 0.4, 1);
+}
+.hx-bell-on .hx-bell-badge {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  animation: hx-bell-pop 0.42s cubic-bezier(0.3, 1.5, 0.4, 1) both;
+}
+.hx-bell-badge-text {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.hx-bell-slash {
+  position: absolute;
+  top: 29px;
+  left: 9px;
+  width: 42px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--hn-muted);
+  box-shadow: 0 0 0 2px var(--hn-field);
+  opacity: 1;
+  transform: rotate(-42deg);
+  transition:
+    opacity 0.18s ease,
+    transform 0.24s ease;
+}
+.hx-bell-on .hx-bell-slash {
+  opacity: 0;
+  transform: rotate(-42deg) scaleX(0.4);
+}
+@keyframes hx-bell-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(16deg);
+  }
+  32% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+  68% {
+    transform: rotate(-5deg);
+  }
+  84% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes hx-bell-ring {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes hx-bell-pop {
+  0% {
+    transform: scale(0.4) translateY(3px);
+  }
+  60% {
+    transform: scale(1.12) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── 翘板开关 HnRockerSwitch ─────────────────────────────────────── */
+.hx-rocker-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 76px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  perspective: 200px;
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.hx-rocker-on .hx-rocker-stage {
+  background: var(--hn-selected);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-rocker-paddle {
+  display: flex;
+  gap: 3px;
+  width: 58px;
+  height: 42px;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: var(--hn-field);
+  box-shadow:
+    4px 6px 10px rgba(6, 12, 26, 0.24),
+    inset 0 0 0 1px var(--hn-line);
+  transform: rotateY(20deg);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.34s cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 0.34s ease;
+}
+.hx-rocker-on .hx-rocker-paddle {
+  transform: rotateY(-20deg);
+  box-shadow:
+    -4px 6px 10px rgba(6, 12, 26, 0.24),
+    inset 0 0 0 1px var(--hn-accent);
+}
+.hx-rocker-half {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 8px;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  transition:
+    background-color 0.26s ease,
+    color 0.26s ease,
+    box-shadow 0.26s ease;
+}
+.hx-rocker-on .hx-rocker-half-on,
+.hx-rocker-off .hx-rocker-half-off {
+  background: #0b1322;
+  color: #f7f8fb;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(167, 200, 255, 0.55);
+}
+.hx-rocker-mark {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── 花朵开关 HnBloomSwitch ──────────────────────────────────────── */
+.hx-bloom-stage {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  overflow: hidden;
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.hx-bloom-on .hx-bloom-stage {
+  background: var(--hn-selected);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-bloom-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 2px solid var(--hn-accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.hx-bloom-on .hx-bloom-halo {
+  animation: hx-bloom-halo 0.72s ease-out both;
+}
+.hx-bloom-flower {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(-44deg) scale(0.9);
+  transition: transform 0.46s cubic-bezier(0.22, 0.9, 0.3, 1.1);
+}
+.hx-bloom-on .hx-bloom-flower {
+  transform: rotate(0deg) scale(1);
+  animation: hx-bloom-open 0.72s cubic-bezier(0.22, 0.9, 0.32, 1.15) both;
+}
+.hx-bloom-arm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.hx-bloom-petal {
+  position: absolute;
+  top: -29px;
+  left: -7px;
+  width: 14px;
+  height: 24px;
+  box-sizing: border-box;
+  border-radius: 50% 50% 48% 48% / 64% 64% 36% 36%;
+  background: var(--hn-muted);
+  opacity: 0.72;
+  transform: translateY(7px) scale(0.68);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 0.9, 0.3, 1.12),
+    background-color 0.3s ease,
+    opacity 0.3s ease;
+}
+.hx-bloom-on .hx-bloom-petal {
+  background: var(--hn-accent);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  box-shadow:
+    inset 0 -5px 7px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.hx-bloom-core {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hn-muted);
+  box-shadow: 0 0 0 3px var(--hn-field);
+  transform: scale(0.8);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.4s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+.hx-bloom-on .hx-bloom-core {
+  background: var(--hn-accent);
+  box-shadow:
+    0 0 0 4px var(--hn-selected),
+    0 0 10px 2px var(--hn-accent);
+  transform: scale(1);
+}
+.hx-bloom-sprout {
+  position: absolute;
+  bottom: 5px;
+  width: 13px;
+  height: 7px;
+  background: var(--hn-success);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease 0.18s,
+    transform 0.38s cubic-bezier(0.3, 1.3, 0.4, 1) 0.18s;
+}
+.hx-bloom-sprout-a {
+  left: 15px;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(18deg) scale(0.4);
+  transform-origin: 100% 100%;
+}
+.hx-bloom-sprout-b {
+  right: 15px;
+  border-radius: 0 100% 0 100%;
+  transform: rotate(-18deg) scale(0.4);
+  transform-origin: 0 100%;
+}
+.hx-bloom-on .hx-bloom-sprout-a {
+  opacity: 1;
+  transform: rotate(18deg) scale(1);
+}
+.hx-bloom-on .hx-bloom-sprout-b {
+  opacity: 1;
+  transform: rotate(-18deg) scale(1);
+}
+@keyframes hx-bloom-open {
+  0% {
+    transform: rotate(-58deg) scale(0.86);
+  }
+  55% {
+    transform: rotate(10deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+@keyframes hx-bloom-halo {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* ── 拉绳灯 HnPullCordSwitch ─────────────────────────────────────── */
+.hx-cord {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hx-cord-stage {
+  position: relative;
+  flex: none;
+  width: 66px;
+  height: 84px;
+  border-radius: 18px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.hx-cord-on .hx-cord-stage {
+  background: var(--hn-selected);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-cord-beam {
+  position: absolute;
+  top: 34px;
+  left: 8px;
+  width: 50px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(255, 190, 84, 0.55), rgba(255, 190, 84, 0));
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.hx-cord-on .hx-cord-beam {
+  opacity: 1;
+}
+.hx-cord-cap {
+  position: absolute;
+  top: 5px;
+  left: 26px;
+  width: 14px;
+  height: 8px;
+  border-radius: 4px 4px 0 0;
+  background: var(--hn-muted);
+  transition: background-color 0.22s ease;
+}
+.hx-cord-shade {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  width: 44px;
+  height: 21px;
+  background: var(--hn-muted);
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+  transition: background-color 0.22s ease;
+}
+.hx-cord-bulb {
+  position: absolute;
+  top: 25px;
+  left: 26px;
+  width: 14px;
+  height: 12px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--hn-muted);
+  box-shadow: 0 0 0 0 rgba(255, 190, 84, 0);
+  transition:
+    background-color 0.22s ease,
+    box-shadow 0.28s ease;
+}
+.hx-cord-on .hx-cord-cap,
+.hx-cord-on .hx-cord-shade {
+  background: var(--hn-ink);
+}
+.hx-cord-on .hx-cord-bulb {
+  background: #ffc24d;
+  box-shadow: 0 0 12px 3px rgba(255, 190, 84, 0.65);
+}
+.hx-cord-rope {
+  position: absolute;
+  top: 30px;
+  left: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 14px;
+  height: 50px;
+  will-change: transform;
+  transition: transform 0.48s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+.hx-cord-dragging .hx-cord-rope {
+  transition: none;
+}
+.hx-cord-line {
+  flex: none;
+  width: 2px;
+  height: 19px;
+  border-radius: 2px;
+  background: var(--hn-muted);
+}
+.hx-cord-bead {
+  flex: none;
+  width: 12px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--hn-ink);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
+    0 2px 3px rgba(6, 12, 26, 0.22);
+  transition: background-color 0.22s ease;
+}
+.hx-cord-on .hx-cord-bead {
+  background: var(--hn-accent);
+}
+.hx-cord-tip {
+  display: block;
+  max-width: 100%;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* ── 抛硬币 HnFlipCoin ───────────────────────────────────────────── */
+.hx-coin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  padding: 8px 14px 10px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--hn-line);
+  border-radius: 18px;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.hx-coin-flipping {
+  border-color: var(--hn-accent);
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+@media (hover: hover) {
+  .hx-coin:not(.hx-coin-disabled):not(.hx-coin-flipping):hover {
+    border-color: var(--hn-edge);
+  }
+}
+.hx-coin-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-coin-stage {
+  position: relative;
+  flex: none;
+  width: 66px;
+  height: 82px;
+  border-radius: 16px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  overflow: visible;
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.hx-coin-landed .hx-coin-stage {
+  background: var(--hn-selected);
+  box-shadow: inset 0 0 0 1px var(--hn-accent);
+}
+.hx-coin-shadow {
+  position: absolute;
+  top: 73px;
+  left: 13px;
+  width: 40px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hn-muted);
+  opacity: 0.3;
+}
+.hx-coin-toss {
+  position: absolute;
+  top: 13px;
+  left: 3px;
+  width: 60px;
+  height: 60px;
+  perspective: 280px;
+}
+.hx-coin-disc {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  transform-style: preserve-3d;
+}
+.hx-coin-face {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 5px 10px rgba(6, 12, 26, 0.25);
+}
+.hx-coin-face-heads {
+  background: var(--hn-accent);
+  color: var(--hn-surface);
+}
+.hx-coin-face-tails {
+  background: var(--hn-ink);
+  color: var(--hn-surface);
+  transform: rotateX(180deg);
+}
+.hx-coin-ring {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  bottom: 5px;
+  left: 5px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+// 两面只用太阳 / 月亮纹样区分，不写字、不使用货币符号；具体正反面名称由 status 文案与 label 给出。
+.hx-coin-sun {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.hx-coin-sun::before,
+.hx-coin-sun::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 3px;
+  margin: -1.5px 0 0 -18px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.hx-coin-sun::after {
+  transform: rotate(90deg);
+}
+.hx-coin-moon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset -7px 2px 0 0 currentColor;
+  transform: rotate(-16deg);
+}
+.hx-coin-disc.hx-coin-side-heads .hx-coin-face-tails,
+.hx-coin-disc.hx-coin-side-tails .hx-coin-face-heads {
+  visibility: hidden;
+}
+.hx-coin-flipping .hx-coin-disc .hx-coin-face {
+  visibility: visible;
+}
+.hx-coin-flipping .hx-coin-toss {
+  animation: hx-coin-toss 0.9s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+.hx-coin-flipping .hx-coin-shadow {
+  animation: hx-coin-shadow 0.9s ease both;
+}
+.hx-coin-flipping.hx-coin-to-heads .hx-coin-disc {
+  animation: hx-coin-spin-heads 0.9s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+.hx-coin-flipping.hx-coin-to-tails .hx-coin-disc {
+  animation: hx-coin-spin-tails 0.9s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+@keyframes hx-coin-toss {
+  0% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(-22px);
+  }
+  72% {
+    transform: translateY(-2px);
+  }
+  86% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes hx-coin-shadow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.1;
+    transform: scale(0.55);
+  }
+}
+@keyframes hx-coin-spin-heads {
+  from {
+    transform: rotateX(180deg);
+  }
+  to {
+    transform: rotateX(1080deg);
+  }
+}
+@keyframes hx-coin-spin-tails {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(900deg);
+  }
+}
+.hx-coin-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  align-self: stretch;
+  padding: 6px 2px 0;
+  border-top: 1px dashed var(--hn-line);
+}
+.hx-coin-hint {
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.hx-coin-result {
+  color: var(--hn-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.hx-coin-flipping .hx-coin-result,
+.hx-coin-landed .hx-coin-result {
+  color: var(--hn-accent);
+}
+.hx-coin-landed .hx-coin-result {
+  font-weight: 600;
+}
+
+/* ── 减少动效：静态形态仍完整表达开 / 关与落定结果 ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hx-bell,
+  .hx-rocker,
+  .hx-bloom,
+  .hx-cord,
+  .hx-coin,
+  .hx-coin-btn,
+  .hx-bell-state,
+  .hx-rocker-state,
+  .hx-bloom-state,
+  .hx-cord-state,
+  .hx-coin-result {
+    transition: none !important;
+  }
+  .hx-bell-stage,
+  .hx-bell-swing,
+  .hx-bell-cap,
+  .hx-bell-dome,
+  .hx-bell-lip,
+  .hx-bell-clapper,
+  .hx-bell-ring,
+  .hx-bell-badge,
+  .hx-bell-slash,
+  .hx-rocker-stage,
+  .hx-rocker-paddle,
+  .hx-rocker-half,
+  .hx-bloom-stage,
+  .hx-bloom-halo,
+  .hx-bloom-flower,
+  .hx-bloom-petal,
+  .hx-bloom-core,
+  .hx-bloom-sprout,
+  .hx-cord-rope,
+  .hx-cord-beam,
+  .hx-cord-cap,
+  .hx-cord-shade,
+  .hx-cord-bulb,
+  .hx-cord-bead,
+  .hx-coin-stage,
+  .hx-coin-shadow,
+  .hx-coin-toss,
+  .hx-coin-disc,
+  .hx-coin-face,
+  .hx-coin-ring {
+    transition: none !important;
+    animation: none !important;
+  }
+  .hx-bell:active:not([disabled]) .hx-bell-stage {
+    transform: none;
+  }
+  .hx-bell-ring,
+  .hx-bloom-halo {
+    display: none;
+  }
+  .hx-coin-flipping .hx-coin-toss,
+  .hx-coin-flipping .hx-coin-shadow,
+  .hx-coin-flipping.hx-coin-to-heads .hx-coin-disc,
+  .hx-coin-flipping.hx-coin-to-tails .hx-coin-disc {
+    animation: none !important;
+  }
+}

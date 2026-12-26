@@ -13,7 +13,9 @@ export function shown(fields: FieldSpec[], values: RecordValues) {
 export function problems(fields: FieldSpec[], values: RecordValues) {
   return Object.fromEntries(
     shown(fields, values).map((f) => {
-      const val = values[f.key] || "";
+      // 只读自有字段；否则 "constructor" 等键会读到 Object.prototype 上的继承成员。
+      const own = Object.hasOwn(values, f.key) ? values[f.key] : "";
+      const val = typeof own === "string" ? own : "";
       return [f.key, f.required && !val.trim() ? f.label + "不能为空" : f.validate?.(val) || ""];
     }),
   );

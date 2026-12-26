@@ -37,9 +37,15 @@ export async function checkList(p, { click, tap, shot, expectRows }) {
     assert.deepEqual(layout.cells, layout.headers);
   }
   await click(".hx-page-prev");
-  assert.equal(await $(".hx-picked .hx-link").getAttribute("aria-label"), "查看 1");
+  assert.equal(
+    await $(".hx-picked .hx-link").getAttribute("aria-label"),
+    "查看详情：春日手账（1）",
+  );
   await click(".hx-page-next");
-  assert.equal(await $(".hx-picked .hx-link").getAttribute("aria-label"), "查看 3");
+  assert.equal(
+    await $(".hx-picked .hx-link").getAttribute("aria-label"),
+    "查看详情：拾光日历（3）",
+  );
   await shot("selection");
   await button("batch-simulate");
   await page(1, 1);

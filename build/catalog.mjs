@@ -6,15 +6,9 @@ import { components } from "./registry.mjs";
 import { examples } from "../example/catalog.mjs";
 
 function api(name) {
-  const { descriptor, errors } = parse(
-    readFileSync("packages/components/" + name + ".vue", "utf8"),
-  );
+  const { descriptor, errors } = parse(readFileSync("packages/components/" + name + ".vue", "utf8"));
   assert.deepEqual(errors, []);
-  const file = ts.createSourceFile(
-    name + ".ts",
-    descriptor.scriptSetup.content,
-    ts.ScriptTarget.Latest,
-  );
+  const file = ts.createSourceFile(name + ".ts", descriptor.scriptSetup.content, ts.ScriptTarget.Latest);
   const slots = [
     ...new Set(
       [...descriptor.template.content.matchAll(/<slot\b([^>]*)>/g)].map(
@@ -46,13 +40,71 @@ function api(name) {
   return info;
 }
 
+// 对演示容器限宽，让展示代码、官网和两个组件中心共用同一布局。
+function demoStyle(name) {
+  const inline = ["HnButton", "HnTag", "HnIcon", "HnLink"].includes(name);
+  const compact = [
+    "HnDialog",
+    "HnPopup",
+    "HnDrawer",
+    "HnNotification",
+    "HnToast",
+    "HnTour",
+    "HnActionSheet",
+    "HnPicker",
+    "HnUpload",
+    "HnPopover",
+    "HnPopconfirm",
+    "HnTooltip",
+    "HnCommandPalette",
+  ].includes(name);
+  const forms = [
+    "HnInput",
+    "HnSelect",
+    "HnForm",
+    "HnRadio",
+    "HnCheckbox",
+    "HnSlider",
+    "HnSwitch",
+    "HnInputNumber",
+    "HnSegmented",
+    "HnCalendar",
+    "HnYearMonthPicker",
+    "HnDynamicForm",
+    "HnSearchSelect",
+    "HnSearchForm",
+    "HnProForm",
+    "HnCascader",
+    "HnTreeSelect",
+    "HnLoading",
+    "HnSkeleton",
+    "HnImage",
+    "HnTextarea",
+  ];
+  let layout = "flex-direction: column;";
+  if (inline) layout = "align-items: center; flex-wrap: wrap;";
+  if (compact) layout += " align-items: flex-start;";
+  if (forms.includes(name)) layout += " max-width: 480px;";
+  if (name === "HnDatePicker") layout += " max-width: 358px;";
+  if (["HnMenu", "HnTimePicker"].includes(name)) layout += " max-width: 320px;";
+  return ".demo-stack { display: flex; " + layout + " gap: 12px; background: var(--hn-surface); }";
+}
+
 function sample(item, uni) {
   const names = [...new Set([...item.body.matchAll(/<(Hn\w+)/g)].map((match) => match[1]))];
   assert(names.includes(item.name));
   for (const name of names) assert(components.includes(name), name);
+  const data = item.data || [];
+  for (const entry of data) assert(/^[a-z][A-Za-z]*$/.test(entry.name) && entry.path, "无效数据导出");
   const imports = uni
-    ? names.map((name) => "import " + name + ' from "@vunojs/uni/' + name + '.vue"').join("\n")
-    : "import { " + names.join(", ") + ' } from "@vunojs/vue"';
+    ? [
+        ...names.map((name) => "import " + name + ' from "@vunojs/uni/' + name + '.vue"'),
+        ...data.map(
+          (entry) =>
+            "import { " + entry.name + ' } from "@vunojs/uni/' + entry.path + '.ts"',
+        ),
+      ].join("\n")
+    : "import { " + [...names, ...data.map((entry) => entry.name)].join(", ") + ' } from "@vunojs/vue"';
   const body = uni
     ? item.body
     : item.body.replace(
@@ -73,7 +125,7 @@ function sample(item, uni) {
     ...(item.state ? ["", item.state] : []),
     "</script>",
     "<style scoped>",
-    ".demo-stack { display: flex; flex-direction: column; align-items: stretch; gap: 12px; background: var(--hn-surface); }",
+    demoStyle(item.name),
     "</style>",
   ].join("\n");
   assert.deepEqual(parse(code).errors, []);
@@ -96,9 +148,7 @@ export function generateCatalog() {
       const demo = "Demo" + item.name.slice(2);
       writeFileSync(dir + "/" + demo + ".vue", code + "\n");
       imports.push("import " + demo + ' from "./' + demo + '.vue"');
-      demos.push(
-        "<" + demo + ' v-if="active === ' + index + '" :dark="dark" class="catalog-sample" />',
-      );
+      demos.push("<" + demo + ' v-if="active === ' + index + '" :dark="dark" class="catalog-sample" />');
       return { ...item, ...api(item.name), code };
     });
     writeFileSync(

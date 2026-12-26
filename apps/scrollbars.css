@@ -1,0 +1,11 @@
+/* 仅用于官网和演示。保留滚动能力和宽表、代码块的横向滚动条。 */
+::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Firefox 无法按轴控制原生滚动条。 */
+@supports not selector(::-webkit-scrollbar) {
+  html, body, body * {
+    scrollbar-width: none;
+  }
+}

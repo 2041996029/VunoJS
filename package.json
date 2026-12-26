@@ -1,24 +1,36 @@
 {
   "name": "vunojs-workspace",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.4",
   "scripts": {
-    "build": "node tests/registry.mjs && vue-tsc --project tsconfig.json && node build/pack.mjs && node build/example.mjs",
-    "verify": "node tests/registry.mjs --weixin && vue-tsc -p apps/vue/tsconfig.json && node tests/imports.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/browser.mjs",
+    "build": "node tests/registry.mjs && vue-tsc --project tsconfig.json && node build/pack.mjs && node build/example.mjs && node build/ledger.mjs",
+    "verify": "node build/ledger.mjs --check && node tests/registry.mjs --weixin && node tests/icons-original.mjs && vue-tsc -p apps/vue/tsconfig.json && node tests/contract.mjs && node tests/imports.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/admin-pro-helpers.mjs && node tests/browser.mjs && node tests/audit.mjs && node tests/audit-extra.mjs && node tests/input-sync.mjs && node tests/a11y.mjs && node tests/release-a11y.mjs",
+    "ledger": "node build/ledger.mjs",
+    "ledger:check": "node build/ledger.mjs --check",
+    "ledger:approve": "node build/ledger.mjs --approve",
+    "verify:firefox": "node tests/browser-engine.mjs firefox",
+    "verify:webkit": "node tests/browser-engine.mjs webkit",
     "preview": "node build/preview.mjs",
     "verify:wx": "node tests/weixin.cjs"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "5.2.4",
     "@vue/compiler-sfc": "3.4.21",
-    "vue": "3.4.21",
-    "vite": "5.2.8",
-    "typescript": "5.7.3",
-    "vue-tsc": "2.2.10",
-    "sass": "1.83.4",
+    "axe-core": "4.14.1",
     "miniprogram-automator": "0.12.1",
-    "playwright-core": "1.66.1"
+    "playwright-core": "1.66.1",
+    "sass": "1.83.4",
+    "typescript": "5.7.3",
+    "vite": "5.4.21",
+    "vue": "3.4.21",
+    "vue-tsc": "2.2.10"
+  },
+  "pnpm": {
+    "overrides": {
+      "minimist": "1.2.8",
+      "jpeg-js": "0.4.4"
+    }
   }
 }

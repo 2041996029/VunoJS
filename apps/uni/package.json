@@ -21,5 +21,8 @@
     "@vue/runtime-core": "3.4.21",
     "rollup": "4.14.3",
     "vite": "5.2.8"
+  },
+  "overrides": {
+    "jpeg-js": "0.4.4"
   }
 }

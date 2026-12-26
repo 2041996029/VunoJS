@@ -3,12 +3,16 @@
     {
       "path": "pages/index/index",
       "style": {
-        "navigationBarTitleText": "Vuno JS"
+        "navigationBarTitleText": "Vuno JS · 项目管理"
       }
     },
     {
       "path": "pages/templates/Admin",
       "style": { "navigationBarTitleText": "Vuno JS · 管理后台" }
+    },
+    {
+      "path": "pages/templates/AdminPro",
+      "style": { "navigationBarTitleText": "Vuno JS · 运营中台" }
     },
     {
       "path": "pages/templates/Detail",
@@ -24,6 +28,12 @@
       "path": "pages/account/Login",
       "style": {
         "navigationBarTitleText": "Vuno JS · 演示登录"
+      }
+    },
+    {
+      "path": "pages/account/Register",
+      "style": {
+        "navigationBarTitleText": "Vuno JS · 注册演示"
       }
     },
     {

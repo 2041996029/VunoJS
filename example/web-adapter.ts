@@ -4,6 +4,9 @@ function visit(key: string) {
 function back() {
   location.hash = "/";
 }
+function home() {
+  location.hash = "/";
+}
 function scrollHome() {
   window.scrollTo(0, 0);
 }

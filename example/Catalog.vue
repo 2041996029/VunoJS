@@ -1,7 +1,7 @@
 <template>
   <view class="hx-root catalog" :class="{ 'hn-dark': dark, 'hx-dark': dark }">
     <view class="cat-shell">
-      <view class="cat-header">
+      <view class="cat-header" role="banner">
         <button class="hx-btn cat-back" @click="back">返回项目</button>
         <text class="cat-brand">Vuno JS</text>
         <button class="hx-btn cat-theme" @click="dark = !dark">
@@ -9,7 +9,7 @@
         </button>
       </view>
       <view class="cat-layout">
-        <view class="cat-nav hx-card">
+        <view class="cat-nav hx-card" role="navigation" aria-label="组件目录">
           <view class="hx-line">
             <text class="hx-heading">组件中心</text>
             <text class="hx-muted">{{ entries.length }} 个组件</text>
@@ -46,8 +46,8 @@
             </view>
           </view>
         </view>
-        <view class="cat-main">
-          <view class="cat-title"
+        <view class="cat-main" role="main">
+          <view class="cat-title" role="heading" aria-level="1"
             ><text>{{ entry.title }}</text
             ><text class="cat-name">{{ entry.name }}</text></view
           >
@@ -165,6 +165,13 @@ async function copy() {
   min-height: 100vh;
   padding: 0 32px 40px;
   box-sizing: border-box;
+}
+/* 窄桌面还需容纳系统滚动条和完整日历。 */
+@media (min-width: 760px) and (max-width: 800px) {
+  .catalog {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 .cat-shell {
   max-width: 1120px;

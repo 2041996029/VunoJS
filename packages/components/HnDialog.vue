@@ -6,6 +6,7 @@
       role="dialog"
       aria-modal="true"
       :aria-label="title"
+      tabindex="-1"
       @click.stop
     >
       <text class="hx-heading">{{ title }}</text>
@@ -25,6 +26,7 @@
 </template>
 <script setup lang="ts">
 import { useModal } from "./overlay";
+import { nextTick } from "vue";
 const props = defineProps<{
   modelValue: boolean;
   title: string;
@@ -38,8 +40,13 @@ const { pane, dismiss } = useModal(
   () => finish(false),
   () => !!props.locked,
 );
+let settling = false;
 function finish(ok: boolean) {
-  if (!props.modelValue || props.locked || (ok && props.confirmDisabled)) return;
+  if (settling || !props.modelValue || props.locked || (ok && props.confirmDisabled)) return;
+  settling = true;
+  nextTick(() => {
+    settling = false;
+  });
   emit("update:modelValue", false);
   if (ok) emit("confirm");
   else emit("cancel");

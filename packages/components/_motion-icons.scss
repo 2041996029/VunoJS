@@ -1,0 +1,403 @@
+// Vuno Moments · HnMotionIcon（UI-53）
+// 18 个加载动效图标的独立实现：全部使用 view/text + 自有 CSS 关键帧与 currentColor。
+// 交互概念参考 UI Moments 的原创加载动效（MIT，观默）；未复制上游 CSS、HTML、JS、字体或图片。
+// 与静态 HnIcon（Lucide mask）分开：这里只有循环动效；不支持动画的环境显示可读的静态定格。
+
+.hx-motion {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: 64px;
+  line-height: 1;
+  vertical-align: middle;
+  color: inherit;
+}
+.hx-motion > .hx-motion-part {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+.hx-motion-paused,
+.hx-motion-paused .hx-motion-part,
+.hx-motion-paused .hx-motion-letter,
+.hx-motion-offscreen,
+.hx-motion-offscreen .hx-motion-part,
+.hx-motion-offscreen .hx-motion-letter {
+  animation-play-state: paused !important;
+}
+
+/* ── 纸张折叠 ─────────────────────────────────────────────── */
+.hx-motion-paper-fold {
+  perspective: 5em;
+}
+.hx-motion-paper-fold .hx-motion-part {
+  top: 20%;
+  left: 27%;
+  width: 46%;
+  height: 60%;
+  border: 0.05em solid currentColor;
+  background: currentColor;
+  transform-origin: 8% 88%;
+}
+.hx-motion-paper-fold .hx-mp-leaf-back {
+  opacity: 0.26;
+  transform: translate(0.08em, 0.1em) rotateZ(-42deg);
+  animation: hx-fold-back 2.4s cubic-bezier(0.58, 0.03, 0.24, 0.99) -0.32s infinite;
+}
+.hx-motion-paper-fold .hx-mp-leaf-middle {
+  opacity: 0.5;
+  transform: translate(0.08em, 0) rotateZ(-36deg);
+  animation: hx-fold-middle 2.4s cubic-bezier(0.58, 0.03, 0.24, 0.99) -0.16s infinite;
+}
+.hx-motion-paper-fold .hx-mp-leaf-front {
+  opacity: 0.88;
+  transform: translate(0.08em, -0.1em) rotateZ(-30deg);
+  animation: hx-fold-front 2.4s cubic-bezier(0.58, 0.03, 0.24, 0.99) infinite;
+}
+@keyframes hx-fold-back {
+  0%, 15%, 90%, 100% { transform: translate(0.08em, 0.1em) rotateZ(-42deg) rotateY(0deg); }
+  49% { transform: translate(0.1em, -0.04em) rotateZ(-48deg) rotateY(-68deg); }
+  72% { transform: translate(0.08em, 0.07em) rotateZ(-38deg) rotateY(8deg); }
+}
+@keyframes hx-fold-middle {
+  0%, 15%, 90%, 100% { transform: translate(0.08em, 0) rotateZ(-36deg) rotateY(0deg); }
+  49% { transform: translate(0.1em, -0.14em) rotateZ(-42deg) rotateY(-68deg); }
+  72% { transform: translate(0.08em, -0.03em) rotateZ(-32deg) rotateY(8deg); }
+}
+@keyframes hx-fold-front {
+  0%, 15%, 90%, 100% { transform: translate(0.08em, -0.1em) rotateZ(-30deg) rotateY(0deg); }
+  49% { transform: translate(0.1em, -0.24em) rotateZ(-36deg) rotateY(-68deg); }
+  72% { transform: translate(0.08em, -0.13em) rotateZ(-26deg) rotateY(8deg); }
+}
+
+/* ── 潮环 ─────────────────────────────────────────────────── */
+.hx-motion-tide-ring .hx-mp-track {
+  top: 14%;
+  right: 14%;
+  bottom: 14%;
+  left: 14%;
+  border: 0.085em solid currentColor;
+  border-radius: 50%;
+  opacity: 0.16;
+}
+.hx-motion-tide-ring .hx-mp-arc {
+  top: 14%;
+  right: 14%;
+  bottom: 14%;
+  left: 14%;
+  border: 0.085em solid transparent;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  transform: rotate(30deg) scale(0.86);
+  animation: hx-tide-arc 1.6s linear infinite;
+}
+@keyframes hx-tide-arc {
+  0% { transform: rotate(30deg) scale(0.86); }
+  50% { transform: rotate(210deg) scale(1.02); }
+  100% { transform: rotate(390deg) scale(0.86); }
+}
+
+/* ── 方阵蛇 ───────────────────────────────────────────────── */
+.hx-motion-pixel-snake {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.055em;
+  padding: 0.13em;
+  box-sizing: border-box;
+}
+.hx-motion-pixel-snake .hx-motion-part {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.025em;
+  background: currentColor;
+  opacity: 0.34;
+  animation: hx-pixel 1.7s ease-in-out infinite;
+}
+@keyframes hx-pixel {
+  0%, 100% { opacity: 0.18; transform: scale(0.88); }
+  35% { opacity: 1; transform: scale(1.08); }
+  55% { opacity: 0.5; transform: scale(0.96); }
+}
+
+/* ── 双星绕行 ─────────────────────────────────────────────── */
+.hx-motion-orbit-pair .hx-mp-track {
+  top: 15%;
+  right: 15%;
+  bottom: 15%;
+  left: 15%;
+  border: 0.05em solid currentColor;
+  border-radius: 50%;
+  opacity: 0.22;
+}
+.hx-motion-orbit-pair .hx-mp-core {
+  top: 50%;
+  left: 50%;
+  width: 0.1em;
+  height: 0.1em;
+  margin: -0.05em 0 0 -0.05em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.32;
+}
+.hx-motion-orbit-pair .hx-mp-star-a,
+.hx-motion-orbit-pair .hx-mp-star-b {
+  top: 0.095em;
+  left: 50%;
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: -0.07em;
+  border-radius: 50%;
+  background: currentColor;
+  transform-origin: 50% 0.335em;
+}
+.hx-motion-orbit-pair .hx-mp-star-a {
+  transform: rotate(0deg);
+  animation: hx-orbit 1.8s linear infinite;
+}
+.hx-motion-orbit-pair .hx-mp-star-b {
+  opacity: 0.72;
+  transform: rotate(180deg);
+  animation: hx-orbit-reverse 1.3s linear infinite;
+}
+@keyframes hx-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes hx-orbit-reverse {
+  to { transform: rotate(-180deg); }
+}
+
+/* ── 信号回转 ─────────────────────────────────────────────── */
+.hx-motion-signal-return .hx-mp-rail-top,
+.hx-motion-signal-return .hx-mp-rail-bottom {
+  left: 0.16em;
+  width: 0.64em;
+  height: 0.06em;
+  border-radius: 0.03em;
+  background: currentColor;
+  opacity: 0.22;
+}
+.hx-motion-signal-return .hx-mp-rail-top {
+  top: 0.31em;
+}
+.hx-motion-signal-return .hx-mp-rail-bottom {
+  top: 0.63em;
+}
+.hx-motion-signal-return .hx-mp-rail-right {
+  top: 0.34em;
+  left: 0.77em;
+  width: 0.06em;
+  height: 0.32em;
+  border-radius: 0.03em;
+  background: currentColor;
+  opacity: 0.22;
+}
+.hx-motion-signal-return .hx-mp-terminal-a,
+.hx-motion-signal-return .hx-mp-terminal-b {
+  width: 0.13em;
+  height: 0.13em;
+  border: 0.045em solid currentColor;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+.hx-motion-signal-return .hx-mp-terminal-a {
+  top: 0.26em;
+  left: 0.11em;
+}
+.hx-motion-signal-return .hx-mp-terminal-b {
+  top: 0.58em;
+  left: 0.72em;
+}
+.hx-motion-signal-return .hx-mp-signal {
+  top: 0.275em;
+  left: 0.16em;
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0.16em currentColor;
+  animation: hx-signal 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes hx-signal {
+  0%, 6% { transform: translate(0, 0); }
+  42%, 50% { transform: translate(0.64em, 0); }
+  52%, 56% { transform: translate(0.64em, 0.32em); }
+  90%, 96% { transform: translate(0, 0.32em); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── 叠块 ─────────────────────────────────────────────────── */
+.hx-motion-stack-blocks .hx-motion-part {
+  left: 31%;
+  width: 38%;
+  height: 16%;
+  border-radius: 0.04em;
+  background: currentColor;
+}
+.hx-motion-stack-blocks .hx-mp-block-1 {
+  bottom: 20%;
+  animation: hx-stack 2.2s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+.hx-motion-stack-blocks .hx-mp-block-2 {
+  bottom: 40%;
+  opacity: 0.86;
+  animation: hx-stack 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.16s infinite;
+}
+.hx-motion-stack-blocks .hx-mp-block-3 {
+  bottom: 60%;
+  opacity: 0.7;
+  animation: hx-stack 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.32s infinite;
+}
+@keyframes hx-stack {
+  0% { opacity: 0; transform: translateY(-1.05em); }
+  12% { opacity: 1; }
+  24% { opacity: 1; transform: translateY(0) scale(1.08, 0.84); }
+  32%, 66% { opacity: 1; transform: translateY(0) scale(1); }
+  88%, 100% { opacity: 0; transform: translateX(1.15em) scale(1); }
+}
+
+/* ── 节拍弹跳 ─────────────────────────────────────────────── */
+.hx-motion-metronome-dot .hx-mp-wall-left,
+.hx-motion-metronome-dot .hx-mp-wall-right {
+  top: 0.28em;
+  width: 0.06em;
+  height: 0.44em;
+  border-radius: 0.03em;
+  background: currentColor;
+  opacity: 0.38;
+}
+.hx-motion-metronome-dot .hx-mp-wall-left {
+  left: 0.17em;
+}
+.hx-motion-metronome-dot .hx-mp-wall-right {
+  left: 0.76em;
+}
+.hx-motion-metronome-dot .hx-mp-dot {
+  top: 0.43em;
+  left: 0.23em;
+  width: 0.15em;
+  height: 0.15em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: hx-beat 1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes hx-beat {
+  0% { transform: translateX(0) scale(1, 1); }
+  8% { transform: translateX(0) scale(1.14, 0.86); }
+  44% { transform: translateX(0.38em) scale(1, 1); }
+  50% { transform: translateX(0.38em) scale(0.86, 1.14); }
+  56% { transform: translateX(0.38em) scale(1, 1); }
+  92% { transform: translateX(0) scale(1.14, 0.86); }
+  100% { transform: translateX(0) scale(1, 1); }
+}
+
+/* ── 浮字 ─────────────────────────────────────────────────── */
+.hx-motion-rising-words {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.025em;
+  white-space: nowrap;
+}
+.hx-motion-rising-words .hx-motion-letter {
+  display: block;
+  font-size: 0.16em;
+  font-weight: 700;
+  line-height: 1;
+  color: currentColor;
+  animation: hx-rise 1.8s ease-in-out infinite;
+}
+@keyframes hx-rise {
+  0%, 100% { opacity: 0.45; transform: translateY(0.09em); }
+  38% { opacity: 1; transform: translateY(-0.09em); }
+  60% { opacity: 0.85; transform: translateY(0); }
+}
+
+/* ── 翻转沙漏 ─────────────────────────────────────────────── */
+.hx-motion-sand-turn {
+  animation: hx-sand-flip 2.8s ease-in-out infinite;
+}
+.hx-motion-sand-turn .hx-mp-cap-top,
+.hx-motion-sand-turn .hx-mp-cap-bottom {
+  left: 24%;
+  width: 52%;
+  height: 0.07em;
+  border-radius: 0.04em;
+  background: currentColor;
+}
+.hx-motion-sand-turn .hx-mp-cap-top {
+  top: 0.13em;
+}
+.hx-motion-sand-turn .hx-mp-cap-bottom {
+  bottom: 0.13em;
+}
+.hx-motion-sand-turn .hx-mp-bulb-top,
+.hx-motion-sand-turn .hx-mp-bulb-bottom {
+  left: 29%;
+  right: 29%;
+  height: 29%;
+  background: currentColor;
+  opacity: 0.16;
+}
+.hx-motion-sand-turn .hx-mp-bulb-top {
+  top: 21%;
+  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
+}
+.hx-motion-sand-turn .hx-mp-bulb-bottom {
+  bottom: 21%;
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+}
+.hx-motion-sand-turn .hx-mp-sand-top,
+.hx-motion-sand-turn .hx-mp-sand-bottom {
+  left: 33%;
+  right: 33%;
+  height: 25%;
+  background: currentColor;
+  transform-origin: bottom;
+}
+.hx-motion-sand-turn .hx-mp-sand-top {
+  top: 23%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  animation: hx-sand-drain 2.8s ease-in-out infinite;
+}
+.hx-motion-sand-turn .hx-mp-sand-bottom {
+  bottom: 21%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation: hx-sand-fill 2.8s ease-in-out infinite;
+}
+.hx-motion-sand-turn .hx-mp-stream {
+  top: 0.47em;
+  left: 0.49em;
+  width: 0.025em;
+  height: 0.3em;
+  border-radius: 0.02em;
+  background: currentColor;
+  opacity: 0.6;
+  animation: hx-sand-stream 2.8s ease-in-out infinite;
+}
+@keyframes hx-sand-flip {
+  0%, 48% { transform: rotate(0deg); }
+  62%, 86% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes hx-sand-drain {
+  0% { transform: scaleY(1); }
+  46%, 62% { transform: scaleY(0.06); }
+  92%, 100% { transform: scaleY(1); }
+}
+@keyframes hx-sand-fill {
+  0% { transform: scaleY(0.06); }
+  46%, 62% { transform: scaleY(1); }
+  92%, 100% { transform: scaleY(0.06); }
+}
+@keyframes hx-sand-stream {
+  0%, 4% { opacity: 0; }
+  12%, 42% { opacity: 0.7; }
+  48%, 64% { opacity: 0; }
+  72%, 88% { opacity: 0.7; }
+  95%, 100% { opacity: 0; }
+}

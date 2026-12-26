@@ -32,7 +32,7 @@
         ><text>{{ row[col.key] }}</text>
       </view>
       <view class="hx-td" role="cell">
-        <button class="hx-link" :aria-label="'查看 ' + row.id" @click="$emit('select', row.id)">
+        <button class="hx-link" :aria-label="viewLabel(row)" @click="$emit('select', row.id)">
           查看详情
         </button>
       </view>
@@ -51,6 +51,12 @@ const props = defineProps<{
 const emit = defineEmits<{ select: [id: string]; "update:checkedIds": [ids: string[]] }>();
 function checked(id: string) {
   return props.checkedIds?.includes(id) ?? false;
+}
+// 可访问名必须包含可见文字「查看详情」，再补首列文本 + 行 id，既便于区分也避免同名行重复。
+function viewLabel(row: { id: string } & Record<string, string>) {
+  const first = props.columns[0]?.key;
+  const name = first ? row[first] : "";
+  return "查看详情：" + (name ? name + "（" + row.id + "）" : row.id);
 }
 function toggle(id: string) {
   if (!props.selectable) return;

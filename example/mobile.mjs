@@ -22,7 +22,8 @@ export const mobile = [
     title: "轮播",
     group: "移动端",
     body: "<HnSwiper v-model=\"index\" :items=\"['春季计划','夏季计划','秋季计划']\" loop />",
-    platform: "默认手动切换，interval 毫秒开启播放。",
+    platform:
+      "默认手动切换；interval 毫秒开启播放（最低 1000ms），非循环到末页自动暂停，数据或索引变化后恢复。",
     error: "索引从 0 开始。",
     state: "const index=ref(0)",
   },
@@ -58,7 +59,7 @@ export const mobile = [
     title: "公告栏",
     group: "移动端",
     body: '<HnNoticeBar message="周五下午进行版本演示，请提前准备。" scroll closable />',
-    platform: "默认静态，开启滚动后可暂停。",
+    platform: "默认静态，开启滚动后可暂停；关闭后收到新 message 会重新显示。",
     error: "关键信息还需提供固定入口。",
     state: "",
   },
@@ -76,7 +77,8 @@ export const mobile = [
     title: "滚轮选择",
     group: "移动端",
     body: "<HnPicker v-model=\"values\" label=\"时段\" :columns=\"[[{label:'上午'},{label:'下午'}],[{label:'整点'},{label:'半点'}]]\" />",
-    platform: "滚动选择列，点选或按步进调整，确认才写回。",
+    platform:
+      "滚动选择列，点选或按步进调整，确认才写回；打开期间列结构变化会重建草稿并重新校验列数/选项。",
     error: "每列标签唯一，禁用项不可提交。",
     state: "const values=ref(['上午','整点'])",
   },

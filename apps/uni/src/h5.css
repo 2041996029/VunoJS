@@ -1,0 +1,6 @@
+/* uni-app H5 的基础样式会在页面加载约 3 秒后向 cdn.dcloud.net.cn 预加载阴影图片。
+   演示站不依赖该 CDN；禁用预热，避免外部请求拖慢 load 或把访问信息发给第三方。 */
+body::after {
+  animation: none !important;
+  background-image: none !important;
+}

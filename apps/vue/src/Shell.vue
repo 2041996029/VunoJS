@@ -1,14 +1,26 @@
 <template>
+  <nav v-if="siteBase" class="play-back" aria-label="网站导航">
+    <a :href="siteBase"><span aria-hidden="true">←</span> 返回官网</a>
+    <a :href="siteBase + 'guide/'">开发文档</a>
+  </nav>
   <component v-if="page" :is="page.component" />
   <div v-show="!page"><App /></div>
 </template>
 <script setup lang="ts">
+/// <reference types="vite/client" />
 import { computed, defineAsyncComponent, onUnmounted, ref, watchEffect } from "vue";
 import App from "./App.vue";
+// 仅独立的 /dome/ 构建（含 GitHub Pages 的 /VunoJS/dome/）显示回官网入口；4316 主应用不显示。
+const base = import.meta.env.BASE_URL;
+const siteBase = base.endsWith("dome/") ? base.slice(0, -"dome/".length) : "";
 const pages = new Map([
   [
     "#/admin",
     { title: "管理后台", component: defineAsyncComponent(() => import("./templates/Admin.vue")) },
+  ],
+  [
+    "#/admin-pro",
+    { title: "运营中台", component: defineAsyncComponent(() => import("./templates/AdminPro.vue")) },
   ],
   [
     "#/detail",
@@ -42,10 +54,18 @@ const pages = new Map([
     { title: "演示登录", component: defineAsyncComponent(() => import("./account/Login.vue")) },
   ],
   [
+    "#/register",
+    { title: "演示注册", component: defineAsyncComponent(() => import("./account/Register.vue")) },
+  ],
+  [
     "#/settings",
     { title: "设置", component: defineAsyncComponent(() => import("./account/Settings.vue")) },
   ],
 ]);
+// 官网独立演示（/dome/、/play/、/demo/）不设 hash 时直接进入管理后台，不再停在旧的项目管理首页。
+if (siteBase && (!location.hash || location.hash === "#/" || location.hash === "#")) {
+  history.replaceState(null, "", location.pathname + location.search + "#/admin");
+}
 const route = ref(location.hash);
 const page = computed(() => pages.get(route.value));
 watchEffect(() => {
@@ -58,3 +78,32 @@ function update() {
 window.addEventListener("hashchange", update);
 onUnmounted(() => window.removeEventListener("hashchange", update));
 </script>
+<style>
+.play-back {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #f4f6fa;
+  border-bottom: 1px solid #e6eaf1;
+  color: #255bcc;
+  font:
+    13px/1.5 "Segoe UI",
+    "PingFang SC",
+    "Microsoft Yahei",
+    sans-serif;
+}
+.play-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.play-back a:focus-visible {
+  outline: 2px solid #255bcc;
+  outline-offset: 2px;
+}
+</style>

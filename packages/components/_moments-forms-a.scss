@@ -1,0 +1,820 @@
+// UI-54 · 表单 A（forms-a）：HnDetentDial / HnHoldButton / HnOdometerStepper
+// 交互概念参考 UI Moments 的公开行为说明；结构、样式、脚本与关键帧均为 Vuno 独立实现。
+// 仅使用 .hx-dial-* / .hx-hold-* / .hx-odo-* 前缀；不改全局元素与通用选择器。
+
+/* ── HnDetentDial · 刻度旋钮 ──────────────────────────────────────────── */
+.hx-dial {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 292px;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font: inherit;
+}
+.hx-dial-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+.hx-dial-label {
+  min-width: 0;
+  color: var(--hn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hx-dial-count {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-dial-body {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+.hx-dial-plate {
+  position: relative;
+  flex: none;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-dial-plate:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 4px;
+}
+.hx-dial-dragging .hx-dial-plate {
+  cursor: grabbing;
+}
+.hx-dial-ticks {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.hx-dial-arm {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  bottom: 50%;
+  width: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.hx-dial-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 9px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--hn-edge);
+  opacity: 0.42;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease,
+    height 0.2s ease,
+    width 0.2s ease,
+    margin-left 0.2s ease;
+}
+.hx-dial-arm-major .hx-dial-notch {
+  height: 13px;
+}
+.hx-dial-arm-on .hx-dial-notch {
+  background: var(--hn-accent);
+  opacity: 0.56;
+}
+.hx-dial-arm-now .hx-dial-notch {
+  width: 5px;
+  height: 17px;
+  margin-left: -2.5px;
+  opacity: 1;
+}
+.hx-dial-pointer {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  bottom: 50%;
+  width: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.2, 1.25, 0.35, 1);
+}
+.hx-dial-dragging .hx-dial-pointer {
+  transition-duration: 0.13s;
+  transition-timing-function: ease-out;
+}
+.hx-dial-hand {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 34px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--hn-accent);
+  opacity: 0.85;
+}
+.hx-dial-pin {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--hn-accent);
+  box-shadow: 0 0 0 4px var(--hn-selected);
+  transition: transform 0.18s ease;
+}
+.hx-dial-dragging .hx-dial-pin {
+  transform: scale(1.18);
+}
+.hx-dial-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 8px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--hn-surface);
+  box-shadow:
+    0 0 0 1px var(--hn-line),
+    0 10px 22px -16px rgba(16, 30, 57, 0.55);
+  perspective: 220px;
+  pointer-events: none;
+}
+.hx-dial-value {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--hn-ink);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.hx-dial-flip-up {
+  animation: hx-dial-tumble-up 0.3s cubic-bezier(0.2, 0.85, 0.3, 1.12) both;
+}
+.hx-dial-flip-down {
+  animation: hx-dial-tumble-down 0.3s cubic-bezier(0.2, 0.85, 0.3, 1.12) both;
+}
+@keyframes hx-dial-tumble-up {
+  0% {
+    opacity: 0.15;
+    transform: translateY(9px) rotateX(-72deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-1px) rotateX(9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+@keyframes hx-dial-tumble-down {
+  0% {
+    opacity: 0.15;
+    transform: translateY(-9px) rotateX(72deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(1px) rotateX(-9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+.hx-dial-caption {
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.hx-dial-end {
+  position: absolute;
+  bottom: 4px;
+  max-width: 44%;
+  overflow: hidden;
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hx-dial-end-min {
+  left: 18px;
+  text-align: left;
+}
+.hx-dial-end-max {
+  right: 18px;
+  text-align: right;
+}
+.hx-dial-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-dial-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hn-line);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.14s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    opacity 0.18s ease;
+}
+.hx-dial-btn:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-dial-btn:active:not(.hx-dial-btn-off):not(:disabled) {
+  transform: scale(0.93);
+  background: var(--hn-field);
+}
+.hx-dial-btn-off,
+.hx-dial-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+// uni-button[disabled] 会把文字改成半透明白色；这里用更高优先级保持禁用按钮文字可读。
+.hx-dial-btn.hx-dial-btn-off {
+  color: var(--hn-ink);
+}
+.hx-dial-hint {
+  flex: 1;
+  min-width: 0;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.hx-dial-disabled .hx-dial-plate {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── HnHoldButton · 长按确认 ──────────────────────────────────────────── */
+.hx-hold-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font: inherit;
+}
+.hx-hold {
+  --hx-hold-tone: var(--hn-accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hn-line);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.16s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.hx-hold-danger {
+  --hx-hold-tone: var(--hn-danger);
+  border-color: var(--hn-danger);
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-hold:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 3px;
+}
+.hx-hold-active {
+  border-color: var(--hx-hold-tone);
+  transform: scale(0.985);
+}
+.hx-hold-done {
+  transform: none;
+  border-color: var(--hx-hold-tone);
+  background: var(--hx-hold-tone);
+  color: var(--hn-surface);
+  cursor: default;
+}
+.hx-hold-off,
+.hx-hold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hx-hold.hx-hold-off {
+  color: var(--hn-ink);
+}
+.hx-hold.hx-hold-danger.hx-hold-off {
+  color: var(--hn-danger);
+}
+.hx-hold-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--hx-hold-tone);
+  opacity: 0.16;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.hx-hold-done .hx-hold-fill {
+  opacity: 0;
+}
+.hx-hold-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.hx-hold-mark {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+  opacity: 0.82;
+}
+.hx-hold-mark-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.hx-hold-check {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  box-sizing: border-box;
+  transform: translate(-50%, -55%) rotate(45deg) scale(0);
+  transition: transform 0.18s ease;
+}
+.hx-hold-active .hx-hold-mark-dot {
+  animation: hx-hold-beat 0.9s ease-in-out infinite;
+}
+.hx-hold-done .hx-hold-mark {
+  opacity: 1;
+  border-color: transparent;
+}
+.hx-hold-done .hx-hold-mark-dot {
+  display: none;
+}
+.hx-hold-done .hx-hold-check {
+  transform: translate(-50%, -55%) rotate(45deg) scale(1);
+}
+.hx-hold-text {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hx-hold-done .hx-hold-text {
+  animation: hx-hold-shiver 0.16s linear 2;
+}
+.hx-hold-rail {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  overflow: hidden;
+  background: var(--hn-line);
+  pointer-events: none;
+}
+.hx-hold-rail-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--hx-hold-tone);
+  transition: width 0.06s linear;
+}
+.hx-hold-done .hx-hold-rail {
+  opacity: 0;
+}
+.hx-hold-hint {
+  display: block;
+  min-height: 18px;
+  padding: 0 4px;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.hx-hold-hint-warn {
+  color: var(--hn-warning);
+  font-weight: 600;
+}
+.hx-hold-hint-done {
+  color: var(--hn-success);
+  font-weight: 600;
+}
+@keyframes hx-hold-beat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.85);
+    opacity: 1;
+  }
+}
+@keyframes hx-hold-shiver {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-0.8px) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateX(0.8px) rotate(0.5deg);
+  }
+  75% {
+    transform: translateX(-0.5px) rotate(-0.3deg);
+  }
+}
+
+/* ── HnOdometerStepper · 滚轮步进器 ──────────────────────────────────── */
+.hx-odo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font: inherit;
+}
+.hx-odo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.hx-odo-label {
+  min-width: 0;
+  color: var(--hn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hx-odo-meta {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-odo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.hx-odo-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hn-line);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.12s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    opacity 0.16s ease;
+}
+.hx-odo-btn:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-odo-btn-pressing {
+  transform: scale(0.92);
+  border-color: var(--hn-edge);
+  background: var(--hn-field);
+}
+.hx-odo-btn-edge {
+  opacity: 0.55;
+}
+.hx-odo-btn-off,
+.hx-odo-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.hx-odo-btn.hx-odo-btn-off {
+  color: var(--hn-ink);
+}
+.hx-odo-reel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: var(--hn-field);
+  box-shadow: inset 0 0 0 1px var(--hn-line);
+  outline: none;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hx-odo-reel:focus-visible {
+  outline: 3px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-odo-roll {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.hx-odo-sign {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding-right: 2px;
+  color: var(--hn-ink);
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1;
+}
+.hx-odo-col {
+  position: relative;
+  flex: 0 1 34px;
+  min-width: 0;
+  height: 54px;
+  overflow: hidden;
+}
+.hx-odo-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.38s cubic-bezier(0.22, 1.22, 0.36, 1);
+  will-change: transform;
+}
+.hx-odo-strip-snap {
+  transition: none !important;
+}
+.hx-odo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  line-height: 54px;
+  color: var(--hn-ink);
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.hx-odo-fade {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 12px;
+  z-index: 1;
+  pointer-events: none;
+}
+.hx-odo-fade-top {
+  top: 0;
+  background: linear-gradient(180deg, var(--hn-field), transparent);
+}
+.hx-odo-fade-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, var(--hn-field), transparent);
+}
+.hx-odo-nudge-inc {
+  animation: hx-odo-bump-inc 0.26s ease-out both;
+}
+.hx-odo-nudge-dec {
+  animation: hx-odo-bump-dec 0.26s ease-out both;
+}
+@keyframes hx-odo-bump-inc {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(5px);
+  }
+  68% {
+    transform: translateX(-1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes hx-odo-bump-dec {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-5px);
+  }
+  68% {
+    transform: translateX(1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.hx-odo-disabled .hx-odo-reel {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 按钮重置：覆盖浏览器与 uni-button 的默认外观及 ::after 边框。 */
+.hx-dial-btn::after,
+.hx-odo-btn::after,
+.hx-hold::after {
+  content: none;
+  display: none;
+  border: 0;
+}
+
+@media (hover: hover) {
+  .hx-dial-btn:not(.hx-dial-btn-off):hover:not(:disabled),
+  .hx-odo-btn:not(.hx-odo-btn-off):hover:not(:disabled) {
+    background: var(--hn-field);
+    border-color: var(--hn-edge);
+  }
+  .hx-hold:not(.hx-hold-off):hover:not(:disabled):not(.hx-hold-done) {
+    border-color: var(--hx-hold-tone);
+  }
+}
+
+/* 减少动效：去掉位移 / 翻转 / 抖动，保留即时数值与颜色状态。 */
+@media (prefers-reduced-motion: reduce) {
+  .hx-dial-pointer,
+  .hx-dial-pin,
+  .hx-dial-notch,
+  .hx-dial-btn,
+  .hx-hold,
+  .hx-hold-fill,
+  .hx-hold-check,
+  .hx-hold-rail-fill,
+  .hx-odo-btn,
+  .hx-odo-strip {
+    transition: none !important;
+  }
+  .hx-dial-flip-up,
+  .hx-dial-flip-down,
+  .hx-hold-active .hx-hold-mark-dot,
+  .hx-hold-done .hx-hold-text,
+  .hx-odo-nudge-inc,
+  .hx-odo-nudge-dec {
+    animation: none !important;
+  }
+}

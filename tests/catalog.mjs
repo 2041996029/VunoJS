@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { checkBehavior } from "./behaviors.mjs";
 import { checkExpanded } from "./expanded.mjs";
 import { checkFoundation } from "./foundation.mjs";
+import { checkMomentsExtra } from "./moments-extra.mjs";
 const expected = JSON.parse(readFileSync("tests/expected.json", "utf8"));
 
 export async function checkCatalog(p, kind, width) {
@@ -93,6 +94,7 @@ export async function checkCatalog(p, kind, width) {
       await checkFoundation(p, name, width);
       await checkExpanded(p, name, kind);
       await checkBehavior(p, name);
+      await checkMomentsExtra(p, name, width);
       if (name === "HnButton") {
         await click(".cat-live .hx-primary");
         await $(".cat-live").filter({ hasText: "已点击 1 次" }).waitFor();

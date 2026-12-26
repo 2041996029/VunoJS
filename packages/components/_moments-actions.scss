@@ -1,0 +1,677 @@
+// Vuno Moments · 按钮动作（UI-54）
+// HnLikeButton / HnSendButton / HnDownloadButton 的原创实现：
+// 仅参考 UI Moments 的 like-burst、paper-plane、download-ring 行为概念，
+// 模板、图形、关键帧与类名均独立编写，未复制上游源码、SVG 或样式。
+// 类前缀：hx-like / hx-send / hx-dl；颜色走 --hn-* 变量，深色由 .hx-dark 复用主题映射。
+
+/* ---------- 共用：根节点、按钮底座、读屏状态 ---------- */
+.hx-like,
+.hx-send,
+.hx-dl {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+}
+.hx-like-btn,
+.hx-send-btn,
+.hx-dl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 15px 0 11px;
+  border: 1px solid var(--hn-line);
+  border-radius: 999px;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.16s ease;
+}
+.hx-like-btn::after,
+.hx-send-btn::after,
+.hx-dl-btn::after {
+  border: 0;
+}
+.hx-like-btn:focus-visible,
+.hx-send-btn:focus-visible,
+.hx-dl-btn:focus-visible {
+  outline: 2px solid var(--hn-accent);
+  outline-offset: 2px;
+}
+.hx-like-live,
+.hx-send-live,
+.hx-dl-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- HnLikeButton · 点赞爆发 ---------- */
+.hx-like-btn {
+  gap: 7px;
+  overflow: visible;
+}
+.hx-like-visual {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+.hx-like-heart {
+  position: relative;
+  display: block;
+  width: 21px;
+  height: 19px;
+  color: var(--hn-muted);
+  transform-origin: 50% 60%;
+  transition: color 0.22s ease;
+}
+.hx-like-heart::before,
+.hx-like-heart::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  width: 10.5px;
+  height: 16px;
+  border-radius: 10.5px 10.5px 0 0;
+  background: currentColor;
+}
+.hx-like-heart::before {
+  left: 10.5px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.hx-like-heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+.hx-like-text {
+  white-space: nowrap;
+}
+.hx-like-count {
+  box-sizing: border-box;
+  min-width: 26px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+.hx-like-btn.hx-like-on {
+  border-color: var(--hn-accent);
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-like-btn.hx-like-on .hx-like-heart {
+  color: var(--hn-accent);
+}
+.hx-like-btn.hx-like-on .hx-like-count {
+  background: var(--hn-accent);
+  color: var(--hn-surface);
+}
+.hx-like-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.hx-like-ring {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--hn-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: hx-like-ring-out 0.64s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.hx-like-arm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.hx-like-spark {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  opacity: 0;
+  animation: hx-like-spark-far 0.66s cubic-bezier(0.15, 0.75, 0.3, 1) both;
+}
+.hx-like-spark-near {
+  top: -1.5px;
+  left: -1.5px;
+  width: 3px;
+  height: 3px;
+  background: var(--hn-warning);
+  animation-name: hx-like-spark-near;
+  animation-duration: 0.56s;
+}
+.hx-like-heart.hx-like-pop {
+  animation: hx-like-pop 0.66s cubic-bezier(0.3, 0.9, 0.35, 1.1) both;
+}
+.hx-like-btn.hx-like-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hx-like-btn:not(.hx-like-disabled):active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .hx-like-btn.hx-like-off:not(.hx-like-disabled):hover {
+    border-color: var(--hn-edge);
+    background: var(--hn-field);
+  }
+  .hx-like-btn.hx-like-off:not(.hx-like-disabled):hover .hx-like-heart {
+    color: var(--hn-ink);
+  }
+  .hx-like-btn.hx-like-on:not(.hx-like-disabled):hover {
+    border-color: var(--hn-accent);
+  }
+}
+@keyframes hx-like-pop {
+  0% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(0.74, 0.9);
+  }
+  34% {
+    transform: scale(1.24, 1.18);
+  }
+  56% {
+    transform: scale(0.94, 1.02);
+  }
+  76% {
+    transform: scale(1.06, 0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes hx-like-ring-out {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.38);
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+@keyframes hx-like-spark-far {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.4);
+  }
+  16% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.28);
+  }
+}
+@keyframes hx-like-spark-near {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.5);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  64% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.3);
+  }
+}
+
+/* ---------- HnSendButton · 纸飞机发送 ---------- */
+.hx-send-btn {
+  gap: 8px;
+  padding: 0 17px 0 12px;
+  overflow: visible;
+}
+.hx-send-stage {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.hx-send-glyph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+.hx-send-plane {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  color: var(--hn-accent);
+  transform: rotate(-6deg);
+  transform-origin: 50% 50%;
+}
+.hx-send-plane::before,
+.hx-send-plane::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.hx-send-plane::before {
+  background: currentColor;
+  clip-path: polygon(97% 3%, 1% 43%, 36% 57%, 50% 97%);
+}
+.hx-send-plane::after {
+  background: rgba(10, 22, 44, 0.26);
+  clip-path: polygon(97% 3%, 36% 57%, 50% 97%);
+}
+.hx-send-trail {
+  position: absolute;
+  left: -8px;
+  bottom: 1px;
+  display: flex;
+  gap: 2px;
+}
+.hx-send-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--hn-accent);
+  opacity: 0.25;
+  animation: hx-send-dot 0.9s ease-in-out infinite;
+}
+.hx-send-label {
+  white-space: nowrap;
+}
+.hx-send-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  animation: hx-send-check-in 0.38s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+}
+.hx-send-check {
+  box-sizing: border-box;
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border-right: 2.5px solid var(--hn-success);
+  border-bottom: 2.5px solid var(--hn-success);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.hx-send-btn.hx-send-loading {
+  border-color: var(--hn-accent);
+  color: var(--hn-accent);
+  cursor: progress;
+}
+.hx-send-btn.hx-send-done {
+  border-color: var(--hn-success);
+  background: var(--hn-mint);
+  color: var(--hn-success);
+}
+.hx-send-btn.hx-send-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hx-send-btn:not(.hx-send-loading):not(.hx-send-done):not(.hx-send-disabled):active {
+  transform: scale(0.97);
+}
+.hx-send-icon-fly .hx-send-plane {
+  animation: hx-send-takeoff 0.56s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+.hx-send-icon-return .hx-send-plane {
+  animation: hx-send-arrive 0.44s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+}
+.hx-send-icon-loading .hx-send-plane {
+  animation: hx-send-hover 1.1s ease-in-out infinite;
+}
+@media (hover: hover) {
+  .hx-send-btn:not(.hx-send-loading):not(.hx-send-done):not(.hx-send-disabled):hover {
+    border-color: var(--hn-edge);
+    background: var(--hn-field);
+  }
+  .hx-send-btn.hx-send-done:not(.hx-send-disabled):hover {
+    border-color: var(--hn-success);
+  }
+}
+@keyframes hx-send-takeoff {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-6deg) scale(1);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-4px, 3px) rotate(7deg) scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(30px, -22px) rotate(-18deg) scale(0.52);
+  }
+}
+@keyframes hx-send-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, 6px) rotate(10deg) scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-6deg) scale(1);
+  }
+}
+@keyframes hx-send-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-9deg);
+  }
+}
+@keyframes hx-send-dot {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-2px);
+  }
+}
+@keyframes hx-send-check-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- HnDownloadButton · 下载进度环 ---------- */
+.hx-dl-btn {
+  gap: 10px;
+  min-height: 48px;
+  padding: 3px 18px 3px 4px;
+}
+.hx-dl-ring {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.hx-dl-core {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--hn-field);
+  color: var(--hn-accent);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.hx-dl-label {
+  white-space: nowrap;
+}
+.hx-dl-pct {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-dl-arrow {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  color: var(--hn-accent);
+}
+.hx-dl-arrow::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 7px;
+  width: 2px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.hx-dl-arrow::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 2px 0;
+  transform: rotate(45deg);
+}
+.hx-dl-tray {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  left: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.hx-dl-check {
+  box-sizing: border-box;
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border-right: 2.5px solid var(--hn-success);
+  border-bottom: 2.5px solid var(--hn-success);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  animation: hx-dl-check-in 0.36s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+}
+.hx-dl-bang {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  animation: hx-dl-bang-in 0.38s ease-out both;
+}
+.hx-dl-btn.hx-dl-running {
+  border-color: var(--hn-accent);
+  color: var(--hn-accent);
+  cursor: progress;
+}
+.hx-dl-btn.hx-dl-done {
+  border-color: var(--hn-success);
+  background: var(--hn-mint);
+  color: var(--hn-success);
+}
+.hx-dl-btn.hx-dl-error {
+  border-color: var(--hn-danger);
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-dl-btn.hx-dl-done .hx-dl-core,
+.hx-dl-btn.hx-dl-error .hx-dl-core {
+  background: var(--hn-surface);
+}
+.hx-dl-btn.hx-dl-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hx-dl-btn.hx-dl-idle:not(.hx-dl-disabled):active,
+.hx-dl-btn.hx-dl-error:not(.hx-dl-disabled):active,
+.hx-dl-btn.hx-dl-done:not(.hx-dl-disabled):active {
+  transform: scale(0.97);
+}
+.hx-dl-btn.hx-dl-running .hx-dl-ring {
+  animation: hx-dl-breathe 1.6s ease-in-out infinite;
+}
+@media (hover: hover) {
+  .hx-dl-btn.hx-dl-idle:not(.hx-dl-disabled):hover {
+    border-color: var(--hn-edge);
+    background: var(--hn-field);
+  }
+  .hx-dl-btn.hx-dl-idle:not(.hx-dl-disabled):hover .hx-dl-core {
+    background: var(--hn-surface);
+  }
+}
+@keyframes hx-dl-check-in {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+}
+@keyframes hx-dl-bang-in {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1);
+  }
+  55% {
+    transform: translateX(2px);
+  }
+  78% {
+    transform: translateX(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes hx-dl-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--hn-selected);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--hn-selected);
+  }
+}
+
+/* ---------- 减少动效：保留静态状态，关闭位移、缩放与循环 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hx-like-btn,
+  .hx-like-heart,
+  .hx-like-count,
+  .hx-send-btn,
+  .hx-dl-btn,
+  .hx-dl-core {
+    transition: none !important;
+  }
+  .hx-like-heart.hx-like-pop,
+  .hx-like-ring,
+  .hx-like-spark,
+  .hx-send-icon-fly .hx-send-plane,
+  .hx-send-icon-return .hx-send-plane,
+  .hx-send-icon-loading .hx-send-plane,
+  .hx-send-checkbox,
+  .hx-send-dot,
+  .hx-dl-btn.hx-dl-running .hx-dl-ring,
+  .hx-dl-check,
+  .hx-dl-bang {
+    animation: none !important;
+  }
+  .hx-like-burst {
+    display: none;
+  }
+  .hx-send-dot {
+    opacity: 0.55;
+  }
+  .hx-like-btn:not(.hx-like-disabled):active,
+  .hx-send-btn:not(.hx-send-loading):not(.hx-send-done):not(.hx-send-disabled):active,
+  .hx-dl-btn.hx-dl-idle:not(.hx-dl-disabled):active,
+  .hx-dl-btn.hx-dl-error:not(.hx-dl-disabled):active,
+  .hx-dl-btn.hx-dl-done:not(.hx-dl-disabled):active {
+    transform: none;
+  }
+}

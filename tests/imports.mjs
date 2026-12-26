@@ -6,6 +6,7 @@ const root = resolve("apps/vue");
 import { components } from "../build/registry.mjs";
 const dependencies = {
   HnActionSheet: ["HnPopup"],
+  HnMenu: ["HnIcon"],
   HnPicker: ["HnPopup"],
   HnTreeSelect: ["HnTree"],
   HnProForm: ["HnDynamicForm"],

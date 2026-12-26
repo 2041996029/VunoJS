@@ -1,0 +1,218 @@
+// 命令面板（HnCommandPalette）：搜索、分组列表与快捷键提示。
+// 独立 partial 由 style.scss 汇总，随双包共用的 style.css 一起分发。
+.hx-shade.hx-palette-shade {
+  align-items: flex-start;
+  padding: 11vh 12px 12px;
+  box-sizing: border-box;
+}
+.hx-palette {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: 72vh;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-radius-dialog);
+  box-shadow: var(--hn-dialog-shadow);
+}
+.hx-palette-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--hn-line);
+}
+.hx-palette-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: var(--hn-field);
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-radius-control);
+}
+.hx-palette-field:focus-within {
+  background: var(--hn-surface);
+  border-color: var(--hn-accent);
+  box-shadow: 0 0 0 3px var(--hn-selected);
+}
+.hx-palette-glyph {
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--hn-muted);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.hx-palette-glyph::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hn-muted);
+  transform: rotate(45deg);
+}
+.hx-palette-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 42px;
+}
+.hx-palette-input::placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+}
+// H5 的 uni-input 渲染为宿主 + 内部原生 input：补齐高度、字体与占位色。
+.hx-palette-input .uni-input-wrapper {
+  height: 42px;
+}
+.hx-palette-input .uni-input-input {
+  height: 42px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 42px;
+}
+.hx-palette-input .uni-input-placeholder {
+  color: var(--hn-muted);
+  opacity: 1;
+  font-size: 16px;
+}
+.hx-palette-close {
+  flex: none;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: var(--hn-f-13);
+  color: var(--hn-muted);
+}
+.hx-palette-close:hover {
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-palette-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px 8px;
+}
+.hx-palette-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hx-palette-group {
+  display: block;
+  padding: 10px 10px 4px;
+  color: var(--hn-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hx-palette-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  &::after {
+    border: 0;
+  }
+}
+.hx-palette-option.hx-palette-active {
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-palette-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-palette-kbd {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--hn-line);
+  border-radius: 6px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.hx-palette-active .hx-palette-kbd {
+  border-color: var(--hn-accent);
+  color: var(--hn-accent);
+  background: var(--hn-surface);
+}
+.hx-palette-empty {
+  padding: 32px 12px;
+  text-align: center;
+  color: var(--hn-muted);
+  font-size: var(--hn-f-13);
+}
+.hx-palette-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--hn-line);
+  color: var(--hn-muted);
+  font-size: 12px;
+}
+@media (max-width: 759px) {
+  .hx-shade.hx-palette-shade {
+    padding: 7vh 10px 10px;
+  }
+  .hx-palette {
+    max-height: 80vh;
+    border-radius: var(--hn-radius-panel);
+  }
+}
