@@ -1,0 +1,1 @@
+import{J as a,o as s,c as o,b as t,u as r,aS as c,n,_}from"./index-Cbw-6PbC.js";const m=a({__name:"DemoSteps",props:{dark:{type:Boolean}},setup(e){return(p,d)=>(s(),o("div",{class:n(["hx-root demo-stack",{"hx-dark":e.dark}])},[t(r(c),{items:["填写","确认","完成"],current:1})],2))}}),f=_(m,[["__scopeId","data-v-828dc526"]]);export{f as default};

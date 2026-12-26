@@ -1,0 +1,1 @@
+import{J as r,o as c,c as t,b as e,u as a,aj as o,n,_ as d}from"./index-Cbw-6PbC.js";const _=r({__name:"DemoDivider",props:{dark:{type:Boolean}},setup(s){return(m,p)=>(c(),t("div",{class:n(["hx-root demo-stack",{"hx-dark":s.dark}])},[e(a(o),{label:"今天"}),e(a(o),{gap:8})],2))}}),l=d(_,[["__scopeId","data-v-de9bfccb"]]);export{l as default};

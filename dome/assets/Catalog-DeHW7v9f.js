@@ -1,0 +1,1884 @@
+import{d as v,o as l,a as u,x as c,e as d,u as n,k as $,b as i,t as y,r as k,R as M,A as Z,H as E,a1 as N,a8 as Q,P as te,T,f as H,ab as re,g as P,D as le,a2 as se,s as p,E as oe,ac as ne,O as de,B as ie,q as m,a5 as A,a7 as ue,h as x,ad as B,ae as F,af as O,ag as R,ah as pe,ai as ce,aj as me,ak as ke,_ as ve,l as fe,al as ye,C as ge,Y as be,am as xe,an as G,y as he,ao as _e,ap as qe,aq as He,ar as $e,S as Ve,as as De,j as we,at as Pe,X as Se,M as Be,Q as Ie,au as Ce,N as Y,av as je,aw as K,ax as Te,ay as Re,V as Me,az as Ue,L as Le,aA as ze,aB as Ee,aC as Ne,aD as Ae,i as Fe,aE as W,p as Oe,W as Ge,aF as Ye,K as Ke,aG as We,m as Je,Z as Xe,aH as Ze,aI as Qe,aJ as ea,aK as aa,aL as ta,aM as ra,aN as la,aO as sa,aP as oa,U as na,aQ as da,aR as ia,aS as ua,aT as pa,aU as ca,aV as ma,aW as ka,aX as va,aY as fa,aZ as ya,a_ as ga,a$ as J,b0 as ba,b1 as xa,b2 as ha,b3 as _a,b4 as qa,b5 as Ha,b6 as $a,b7 as Va,b8 as Da,b9 as wa,ba as Pa,bb as Sa,bc as Ba,bd as Ia,be as Ca,bf as ja,bg as Ta,bh as Ra,bi as Ma,bj as Ua,bk as La,bl as za,bm as Ea,bn as Na,bo as Aa,bp as Fa,bq as Oa,br as Ga,bs as Ya,$ as Ka,a0 as Wa,F as C,v as j,c as X}from"./index-CxhfAbGJ.js";const U=[{name:"HnButton",title:"按钮",group:"基础",platform:'Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click；variant="copy" 只负责复制反馈动效，copied 由宿主在剪贴板成功后设置。',error:"保存中仍可重复点击时，绑定 loading，并在提交逻辑中加锁；复制失败时不要提前传入 copied。",props:[{key:"label",required:!0,type:"string"},{key:"primary",required:!1,type:"boolean"},{key:"disabled",required:!1,type:"boolean"},{key:"loading",required:!1,type:"boolean"},{key:"variant",required:!1,type:'"copy"'},{key:"copied",required:!1,type:"boolean"},{key:"copiedLabel",required:!1,type:"string"}],events:[{key:"click",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton primary label="新建项目" @click="count++" />
+    <HnButton disabled label="暂不可用" />
+    <span>已点击 {{ count }} 次</span>
+    <HnButton variant="copy" label="复制链接" :copied="copied" @click="copied = !copied" />
+    <span>{{ copied ? "已复制状态已显示" : "点击查看复制反馈" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const count = ref(0)
+const copied = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTag",title:"状态标签",group:"基础",platform:"微信与浏览器共用主题色，状态需要同时提供文字。",error:"只用颜色区分状态会丢失语义，应传入明确的 label。",props:[{key:"label",required:!0,type:"string"},{key:"kind",required:!1,type:'"info" | "success" | "error"'}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTag label="草稿" />
+    <HnTag kind="success" label="已发布" />
+    <HnTag kind="error" label="发布失败" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnTag } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnInput",title:"输入框",group:"表单",platform:"浏览器和微信输入事件结构不同，v-model 统一返回字符串；提交边界（失焦 / 确认）会先同步 H5 当前文本。",error:"空值仍提交时，在提交前校验 trim 后的值，并把错误传给 error。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"disabled",required:!1,type:"boolean"},{key:"required",required:!1,type:"boolean"},{key:"resetKey",required:!1,type:"string | number"},{key:"error",required:!1,type:"string"},{key:"hint",required:!1,type:"string"},{key:"placeholder",required:!1,type:"string"},{key:"limit",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnInput v-model="name" label="项目名称" placeholder="输入项目名称" :limit="20" required />
+    <span>已输入 {{ name.length }} 个字符</span>
+    <button class="hx-inline" @click="snapshot = name">读取当前值</button><span>提交值：{{ snapshot || "—" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnInput } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const name = ref("")
+const snapshot = ref("")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSelect",title:"下拉选择",group:"表单",platform:"宽屏浏览器使用锚点面板，窄屏使用底部面板。微信使用触摸选择。",error:"公开类型按 multiple 判别 modelValue 与 update 负载：单选用字符串，多选用字符串数组，点选立即回写。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string | string[]"},{key:"multiple",required:!1,type:"boolean"},{key:"options",required:!0,type:"string[]"},{key:"disabled",required:!1,type:"boolean"},{key:"required",required:!1,type:"boolean"},{key:"resetKey",required:!1,type:"string | number"},{key:"error",required:!1,type:"string"},{key:"hint",required:!1,type:"string"},{key:"searchable",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: string | string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSelect v-model="category" label="分类" :options="options" searchable />
+    <HnSelect v-model="many" multiple label="多个分类" :options="options" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSelect } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const many=ref<string[]>([])
+const category = ref("随笔")
+const options = ["随笔", "摄像", "旅行", "摄影"]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDatePicker",title:"日期选择器",group:"表单",platform:"各端统一使用 YYYY-MM-DD。浏览器可按 Esc 取消，微信可点击遮罩取消。",error:"min 晚于 max 会禁用选择。公开类型按 range 判别：单日用字符串，范围用字符串数组。",props:[{key:"modelValue",required:!0,type:"string | string[]"},{key:"label",required:!0,type:"string"},{key:"range",required:!1,type:"boolean"},{key:"disabled",required:!1,type:"boolean"},{key:"required",required:!1,type:"boolean"},{key:"resetKey",required:!1,type:"string | number"},{key:"error",required:!1,type:"string"},{key:"hint",required:!1,type:"string"},{key:"min",required:!1,type:"string"},{key:"max",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: string | string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDatePicker v-model="date" label="发布日期" />
+    <HnDatePicker v-model="period" label="统计周期" range min="2028-02-01" max="2028-03-31" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnDatePicker } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const date = ref("2028-02-29")
+const period = ref<string[]>(["2028-02-16", "2028-02-29"])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 358px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnRadio",title:"单选",group:"表单",platform:"浏览器支持键盘聚焦后激活，微信通过点击切换。",error:"重复选项无法区分，options 中每个字符串应唯一。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"options",required:!0,type:"string[]"},{key:"disabledOptions",required:!1,type:"string[]"},{key:"disabled",required:!1,type:"boolean"},{key:"required",required:!1,type:"boolean"},{key:"resetKey",required:!1,type:"string | number"},{key:"error",required:!1,type:"string"},{key:"hint",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnRadio v-model="priority" label="优先级" :options="levels" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnRadio } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const priority = ref("中")
+const levels = ["低", "中", "高"]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCheckbox",title:"多选",group:"表单",platform:"浏览器和微信都以字符串数组保存选择，不依赖原生表单序列化。",error:"用逗号拼接的字符串不能代替数组。无选择时传空数组。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string[]"},{key:"options",required:!0,type:"string[]"},{key:"disabledOptions",required:!1,type:"string[]"},{key:"disabled",required:!1,type:"boolean"},{key:"required",required:!1,type:"boolean"},{key:"resetKey",required:!1,type:"string | number"},{key:"error",required:!1,type:"string"},{key:"hint",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnCheckbox v-model="tags" label="项目标签" :options="choices" :disabled-options="blocked" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnCheckbox } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const tags = ref(["设计"])
+const choices = ["设计", "开发", "归档"]
+const blocked = ["归档"]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSwitch",title:"开关",group:"表单",platform:'浏览器可通过键盘操作，微信点击切换，两端都返回布尔值；variant="ink" 只改变墨色铺开的视觉，不改变布尔值语义。',error:'字符串 "false" 仍是真值。请用布尔值 false。',props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"boolean"},{key:"disabled",required:!1,type:"boolean"},{key:"variant",required:!1,type:'"ink"'}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSwitch v-model="active" label="更新提醒" />
+    <span>{{ active ? "已开启" : "已关闭" }}</span>
+    <span class="hx-muted">墨滴变体</span>
+    <HnSwitch variant="ink" v-model="inkActive" label="墨滴提醒" />
+    <span>{{ inkActive ? "墨滴已开启" : "墨滴已关闭" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSwitch } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const active = ref(true)
+const inkActive = ref(true)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnForm",title:"表单",group:"表单",platform:"浏览器与微信均通过 submit 事件提交，字段放在默认插槽。",error:"reset 只通知父级，未监听时草稿不会自动还原。",props:[{key:"label",required:!0,type:"string"},{key:"busy",required:!1,type:"boolean"},{key:"invalid",required:!1,type:"boolean"},{key:"cancelable",required:!1,type:"boolean"},{key:"submitLabel",required:!1,type:"string"}],events:[{key:"reset",required:!0,type:"[]"},{key:"cancel",required:!0,type:"[]"},{key:"submit",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnForm label="新建项目" :invalid="!name.trim()" @reset="reset" @submit="save">
+      <HnInput v-model="name" required label="项目名称" />
+    </HnForm>
+    <span>{{ result }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnForm, HnInput } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const name = ref("")
+const result = ref("")
+function save() { result.value = "已提交 " + name.value.trim() }
+function reset() { name.value = ""; result.value = "" }
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDialog",title:"确认对话框",group:"反馈",platform:"浏览器支持焦点恢复与 Esc，微信使用取消按钮或遮罩；locked 且无交互子项时焦点落在面板，确认/取消同轮互斥。",error:"仅禁用确认无法阻止取消。请求期间如需禁止退出，绑定 locked；异步提交由业务配合。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"title",required:!0,type:"string"},{key:"confirmDisabled",required:!1,type:"boolean"},{key:"customActions",required:!1,type:"boolean"},{key:"locked",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"},{key:"confirm",required:!0,type:"[]"},{key:"cancel",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="发布项目" primary @click="open = true" />
+    <HnDialog v-model="open" title="确认发布" @confirm="result = '已发布'" @cancel="result = '已取消'">发布后其他成员可见。</HnDialog>
+    <span>{{ result }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnDialog } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open = ref(false)
+const result = ref("")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPopup",title:"弹出面板",group:"反馈",platform:"底部面板预留安全区，浏览器支持 Esc，微信使用遮罩或按钮关闭。",error:"插槽内按钮不会自动关闭面板，完成后要更新绑定值。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"title",required:!0,type:"string"},{key:"position",required:!1,type:'"center" | "bottom"'},{key:"cancelLabel",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"},{key:"cancel",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="更多操作" @click="open = true" />
+    <HnPopup v-model="open" position="bottom" title="项目操作">
+      <HnButton label="查看项目详情" @click="choose(0)" />
+      <HnButton label="管理成员" @click="choose(1)" />
+    </HnPopup>
+    <span v-if="action">{{ action }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnPopup } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open = ref(false)
+const action = ref('')
+function choose(i:number){action.value=['已选择项目详情','已选择成员管理'][i];open.value=false}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnToast",title:"轻提示",group:"反馈",platform:"浏览器和微信均在页面内显示，不依赖系统提示框。",error:"duration 为 0 时不会自动关闭，需要主动清空消息。",props:[{key:"modelValue",required:!0,type:"string"},{key:"kind",required:!1,type:'"info" | "success" | "error"'},{key:"duration",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="显示提示" @click="message = '已保存草稿'" />
+    <HnToast v-model="message" kind="success" :duration="2000" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnToast } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const message = ref("")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnLoading",title:"加载提示",group:"反馈",platform:"开启 mask 后浏览器会锁定滚动并管理焦点，微信需另外验证触摸行为。",error:"遮罩不能替代请求互斥。请求失败或取消后也要恢复 active。",props:[{key:"active",required:!0,type:"boolean"},{key:"label",required:!1,type:"string"},{key:"mask",required:!1,type:"boolean"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSwitch v-model="busy" label="显示加载提示" />
+    <HnLoading :active="busy" label="正在获取项目" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSwitch, HnLoading } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const busy = ref(true)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTable",title:"数据表格",group:"列表",platform:"760px 起使用表格，小屏使用卡片。选择与查看详情是独立操作。",error:"以页内下标当作 id 会造成跨页误选。每条记录需要稳定的唯一字符串。",props:[{key:"selectable",required:!1,type:"boolean"},{key:"checkedIds",required:!1,type:"string[]"},{key:"label",required:!0,type:"string"},{key:"columns",required:!0,type:"{ key: string; label: string }[]"},{key:"rows",required:!0,type:"({ id: string } & Record<string, string>)[]"}],events:[{key:"select",required:!0,type:"[id: string]"},{key:"update:checkedIds",required:!0,type:"[ids: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTable label="项目列表" :columns="columns" :rows="rows" selectable v-model:checked-ids="ids" @select="current = $event" />
+    <span>已选 {{ ids.length }} 项，查看编号 {{ current }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTable } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const ids = ref<string[]>([])
+const current = ref("未选择")
+const columns = [{key:"name", label:"项目名称"}]
+const rows = [{id:"A1", name:"春日手账"}, {id:"B2", name:"拾光日历"}]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPagination",title:"分页",group:"列表",platform:"各端从第 1 页开始，窄屏分页控件会折行。",error:"total 要传总记录数，传当前页条数会导致下一页不可用。",props:[{key:"modelValue",required:!0,type:"number"},{key:"total",required:!0,type:"number"},{key:"pageSize",required:!0,type:"number"},{key:"sizes",required:!1,type:"number[]"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[page: number]"},{key:"update:pageSize",required:!0,type:"[size: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPagination v-model="page" v-model:page-size="size" :total="38" :sizes="sizes" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPagination } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const page = ref(1)
+const size = ref(5)
+const sizes = [5, 10, 20]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnEmpty",title:"空态与重试",group:"列表",platform:"浏览器和微信都由父级监听 action 处理重试，此处模拟成功后的空列表。",error:"只设置 action 文案不会发起请求。加载失败和暂无数据应分别展示。",props:[{key:"label",required:!0,type:"string"},{key:"action",required:!1,type:"string"},{key:"error",required:!1,type:"boolean"}],events:[{key:"action",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnEmpty v-if="failed" error label="加载失败" action="重新加载" @action="failed = false" />
+    <HnEmpty v-else label="暂无项目" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnEmpty } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const failed = ref(true)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSkeleton",title:"骨架屏",group:"列表",platform:"浏览器和微信都使用静态占位，默认 3 行，最多 20 行。",error:"加载结束后要切换为真实内容、空态或错误提示，避免一直占位。",props:[{key:"rows",required:!1,type:"number"},{key:"label",required:!1,type:"string"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSwitch v-model="busy" label="模拟加载" />
+    <HnSkeleton v-if="busy" :rows="3" label="加载项目" />
+    <span v-else>春日手账</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSwitch, HnSkeleton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const busy = ref(true)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnIcon",title:"图标",group:"基础",platform:"图标为 Vuno 自研原创：210 个图标、8 个分组、21 个旧名称别名（共 231 个可用名称）；24×24 视框、2px 圆角描边经 mask 用 currentColor 着色，全部从零绘制，不依赖任何第三方图标库。默认 20px，size 支持 12 至 96px，stroke-width 支持 1 至 3；完整清单见官网 /icons/。",error:"独立传意时提供 label，装饰性图标自动 aria-hidden；未知名称不渲染。图标清单与分组可导入 iconCatalog、iconGroups、iconNames。微信端仅静态编译，mask 运行时着色待真机复核。",props:[{key:"name",required:!0,type:"IconName"},{key:"size",required:!1,type:"number"},{key:"color",required:!1,type:"string"},{key:"label",required:!1,type:"string"},{key:"strokeWidth",required:!1,type:"number"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <div class="hx-space" style="gap: 14px; align-items: center">
+      <HnIcon name="search" label="搜索" :size="28" :stroke-width="2" />
+      <HnIcon name="home" />
+      <HnIcon name="user" />
+      <HnIcon name="users" />
+      <HnIcon name="settings" />
+      <HnIcon name="menu" />
+      <HnIcon name="layout-grid" />
+      <HnIcon name="list" />
+      <HnIcon name="plus" />
+      <HnIcon name="minus" />
+      <HnIcon name="pencil" />
+      <HnIcon name="trash-2" />
+      <HnIcon name="download" />
+      <HnIcon name="upload" />
+      <HnIcon name="calendar" />
+      <HnIcon name="clock" />
+      <HnIcon name="bell" />
+      <HnIcon name="mail" />
+      <HnIcon name="lock" />
+      <HnIcon name="eye" />
+      <HnIcon name="image" />
+      <HnIcon name="play" />
+      <HnIcon name="pause" />
+      <HnIcon name="heart" />
+      <HnIcon name="star" />
+      <HnIcon name="circle-check" />
+      <HnIcon name="triangle-alert" />
+      <HnIcon name="info" />
+      <HnIcon name="external-link" />
+      <HnIcon name="link" />
+    </div>
+    <span>Vuno 自研原创线性图标：24×24 视框、2px 圆角描边；210 个图标分 8 组，并保留 21 个旧名称别名。</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnIcon } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnMotionIcon",title:"动效图标",group:"基础",platform:"UI-53：把 UI Moments 的 18 个原创加载动效独立重实现为循环图标，与静态 HnIcon 分开（静态表意用 HnIcon，加载/处理中用 HnMotionIcon）。默认 64px，size 支持 24–160px；color 默认继承 currentColor；paused 可暂停；prefers-reduced-motion 下显示静态定格；H5 离屏自动暂停。全部是 view/text 与 CSS 关键帧，无图片、无运行时依赖。",error:"动效图标不能作为唯一的状态提示，请同时保留文字；循环图标不要替代静态表意图标或按钮文字。label 用于独立传意，装饰性自动 aria-hidden。完整 18 个形态见官网 /motion-icons/；微信端仅做静态编译，动画运行时待真机复核。",props:[{key:"name",required:!0,type:"MotionIconName"},{key:"size",required:!1,type:"number"},{key:"color",required:!1,type:"string"},{key:"label",required:!1,type:"string"},{key:"paused",required:!1,type:"boolean"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 22px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><HnMotionIcon name="paper-fold" :size="52" color="var(--hn-accent)" /><span>纸张折叠</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><HnMotionIcon name="tide-ring" :size="52" color="var(--hn-accent)" /><span>潮环</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><HnMotionIcon name="pixel-snake" :size="52" color="var(--hn-accent)" /><span>方阵蛇</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><HnMotionIcon name="orbit-pair" :size="52" color="var(--hn-accent)" /><span>双星绕行</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><HnMotionIcon name="sand-turn" :size="52" color="var(--hn-accent)" /><span>翻转沙漏</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><HnMotionIcon name="draft-card" :size="52" color="var(--hn-accent)" /><span>文稿骨架</span></div>
+    </div>
+    <span>18 个原创动效图标，与 210 个静态 HnIcon 分开；这里展示 6 个，完整画廊见官网「动效图标」。</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnMotionIcon } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTypography",title:"文字",group:"基础",platform:"默认正文，设 lines 启用截断。",error:"展开按钮需要同时指定行数和 expandable。",props:[{key:"kind",required:!1,type:'"title" | "body" | "muted"'},{key:"lines",required:!1,type:"number"},{key:"expandable",required:!1,type:"boolean"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTypography kind="title">每周摘要</HnTypography>
+    <HnTypography :lines="1" expandable>本周有四项交付计划需要确认。请在周五之前核对排期、负责人和上线计划，完成后通知所有项目成员参加评审。</HnTypography>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnTypography } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnLink",title:"链接",group:"基础",platform:"浏览器默认当前页，external 隔离新窗口。微信仅发 click，由宿主处理跳转。",error:"仅支持 HTTP(S)、站内绝对路径和锚点。",props:[{key:"href",required:!0,type:"string"},{key:"label",required:!0,type:"string"},{key:"disabled",required:!1,type:"boolean"},{key:"block",required:!1,type:"boolean"},{key:"external",required:!1,type:"boolean"}],events:[{key:"click",required:!0,type:"[href: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnLink href="https://vunojs.com" label="访问网站" external />
+    <HnLink href="javascript:void(0)" label="无效地址" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnLink } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDivider",title:"分割线",group:"基础",platform:"默认水平，间距 12px。vertical 适合横排容器。",error:"无文字时仅用于装饰。",props:[{key:"vertical",required:!1,type:"boolean"},{key:"label",required:!1,type:"string"},{key:"gap",required:!1,type:"number"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDivider label="今天" />
+    <HnDivider :gap="8" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnDivider } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSpace",title:"间距",group:"基础",platform:"默认横排，可换行，间距 8px。",error:"nowrap 可能导致长内容溢出。",props:[{key:"vertical",required:!1,type:"boolean"},{key:"gap",required:!1,type:"number"},{key:"nowrap",required:!1,type:"boolean"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSpace :gap="12"><span>设计</span><span>开发</span><span>交付</span></HnSpace>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnSpace } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnGrid",title:"栅格",group:"布局",platform:"默认三列，窄屏一列。cells 的 span 和 offset 受列数约束。",error:"每个 cell 需要稳定唯一的 key。",props:[{key:"columns",required:!1,type:"number"},{key:"mobile",required:!1,type:"number"},{key:"gap",required:!1,type:"number"},{key:"cells",required:!1,type:"{ key: string; label: string; span?: number; offset?: number }[]"}],events:[],slots:["cell","default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnGrid :columns="3" :cells="[{key:'a',label:'项目',span:2},{key:'b',label:'状态'}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnGrid } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnContainer",title:"容器",group:"布局",platform:"默认最大宽度 1120px，两侧 16px。",error:"容器不接管页面滚动。",props:[{key:"width",required:!1,type:"number"},{key:"padding",required:!1,type:"number"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnContainer :width="460">居中的阅读区</HnContainer>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnContainer } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCard",title:"卡片",group:"布局",platform:"标题、说明均可省略，操作放入 actions。",error:"不要在嵌套面板重复添加留白。",props:[{key:"title",required:!1,type:"string"},{key:"description",required:!1,type:"string"}],events:[],slots:["actions","default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnCard title="项目周报" description="更新于周一"><template #actions><span>草稿</span></template><span>本周完成组件中心验收。</span></HnCard>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnCard } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSidebar",title:"侧边栏",group:"布局",platform:"默认宽度 240px，窄屏抽屉，浏览器 Esc 关闭抽屉。",error:"需回写 v-model，导航由宿主处理。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"title",required:!1,type:"string"},{key:"width",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[open: boolean]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSidebar v-model="open" title="目录"><span>项目概览</span><span>成员管理</span></HnSidebar>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSidebar } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open=ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnResponsive",title:"响应式布局",group:"布局",platform:"760px 以下使用 narrow 插槽，默认回退普通内容。",error:"切换插槽会销毁子树，请外置需要保留的状态。",props:[{key:"only",required:!1,type:'"wide" | "narrow"'}],events:[],slots:["narrow","default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnResponsive :only="undefined"><template #narrow>紧凑模式</template><span>宽屏模式</span></HnResponsive>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnResponsive } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSplitter",title:"面板分隔",group:"布局",platform:"默认范围 15–85%，复位至 50%。浏览器支持拖动、左右键和 Home、End。微信使用折叠与复位。",error:"比例为数字，0 表示折叠。",props:[{key:"modelValue",required:!0,type:"number"},{key:"initial",required:!1,type:"number"},{key:"min",required:!1,type:"number"},{key:"max",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:["first","default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSplitter v-model="ratio"><template #first>目录 {{ratio}}%</template><span>文档内容</span></HnSplitter>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSplitter } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const ratio=ref(35)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSlider",title:"滑块",group:"表单",platform:"默认范围 0–100，步长 1，松开后才提交。",error:"区间按从小到大传入两个值。",props:[{key:"modelValue",required:!0,type:"number | number[]"},{key:"min",required:!1,type:"number"},{key:"max",required:!1,type:"number"},{key:"step",required:!1,type:"number"},{key:"label",required:!0,type:"string"},{key:"disabled",required:!1,type:"boolean"},{key:"ticks",required:!1,type:"number[]"}],events:[{key:"update:modelValue",required:!0,type:"[value: number | number[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSlider label="预算范围" v-model="value" :step="5" :ticks="[0,50,100]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSlider } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref<number|number[]>([20,70])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnInputNumber",title:"数字输入",group:"表单",platform:"默认步长 1。失焦校验，长按加减连续调整；无效草稿保留上次有效 modelValue，validity 事件与 validate() 暴露草稿状态。",error:"空值请用 null，0 是有效数字；提交前需检查 validity / 调用 validate()，不要把旧 modelValue 当成已提交的草稿。",props:[{key:"modelValue",required:!0,type:"number | null"},{key:"label",required:!0,type:"string"},{key:"step",required:!1,type:"number"},{key:"precision",required:!1,type:"number"},{key:"min",required:!1,type:"number"},{key:"max",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number | null]"},{key:"validity",required:!0,type:"[valid: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnInputNumber label="人数" v-model="value" :min="0" :max="10" />
+    <button class="hx-inline" @click="snapshot = String(value ?? '')">读取当前值</button><span>提交值：{{ snapshot || "—" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnInputNumber } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref<number|null>(0)
+const snapshot=ref('')
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTextarea",title:"多行输入",group:"表单",platform:"默认不限长度，计数按 UTF-16 单元。微信使用宿主自适应高度。",error:"输入法合成期间不要在父级重写内容。",props:[{key:"modelValue",required:!0,type:"string"},{key:"label",required:!0,type:"string"},{key:"limit",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"},{key:"autoHeight",required:!1,type:"boolean"},{key:"placeholder",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[text: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTextarea label="描述" v-model="value" :limit="120" auto-height />
+    <button class="hx-inline" @click="snapshot = value">读取当前值</button><span>提交值：{{ snapshot || "—" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTextarea } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref('')
+const snapshot=ref('')
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnRating",title:"评分",group:"表单",platform:'默认整星。半星模式重复点击同一颗星可选整星，浏览器支持左右键；variant="pebble" 使用石子外观，选中时回弹，仍保持相同评分与清除语义。',error:"只读时不能清除。",props:[{key:"modelValue",required:!0,type:"number"},{key:"label",required:!0,type:"string"},{key:"half",required:!1,type:"boolean"},{key:"readonly",required:!1,type:"boolean"},{key:"clearable",required:!1,type:"boolean"},{key:"variant",required:!1,type:'"pebble"'}],events:[{key:"update:modelValue",required:!0,type:"[n: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnRating label="体验" v-model="value" half clearable />
+    <span class="hx-muted">石子变体</span>
+    <HnRating variant="pebble" label="石子评分" v-model="value2" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnRating } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref(3.5)
+const value2=ref(2)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSegmented",title:"分段控制器",group:"表单",platform:"浏览器支持左右键和首尾键，小屏横向滚动。",error:"选项名必须唯一。",props:[{key:"modelValue",required:!0,type:"string"},{key:"options",required:!0,type:"string[]"},{key:"disabled",required:!1,type:"string[]"},{key:"label",required:!0,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[item: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSegmented label="视图" v-model="value" :options="['列表','看板','日历']" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSegmented } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref("列表")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTimePicker",title:"时间选择",group:"日期",platform:"默认 HH:mm，seconds 开启秒，步长作用于分钟。",error:"边界与值必须使用相同精度，清空返回空字符串。",props:[{key:"modelValue",required:!0,type:"string"},{key:"label",required:!0,type:"string"},{key:"min",required:!1,type:"string"},{key:"max",required:!1,type:"string"},{key:"step",required:!1,type:"number"},{key:"seconds",required:!1,type:"boolean"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[time: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTimePicker label="开始时间" v-model="value" :step="15" min="09:00" max="18:00" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTimePicker } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref("09:30")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 320px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCalendar",title:"日历",group:"日期",platform:"周一为首日，传 YYYY-MM-DD，支持 mark 插槽。",error:"不传时间戳，边界请传合法日期。",props:[{key:"modelValue",required:!0,type:"string"},{key:"min",required:!1,type:"string"},{key:"max",required:!1,type:"string"},{key:"marks",required:!1,type:"string[]"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[date: string]"}],slots:["mark"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnCalendar v-model="value" :marks="['2028-02-29']" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnCalendar } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref("2028-02-29")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnYearMonthPicker",title:"年月选择",group:"日期",platform:"使用本地年月，范围含起止月份。",error:"值必须是 YYYY-MM，月份补零。",props:[{key:"modelValue",required:!0,type:"string"},{key:"min",required:!1,type:"string"},{key:"max",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[month: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnYearMonthPicker v-model="value" min="2027-08" max="2029-09" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnYearMonthPicker } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref("2028-02")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnOtpInput",title:"验证码输入",group:"表单",platform:"逐位输入、整段粘贴、退格回上一格、左右键移动；H5 自动聚焦下一格，微信端可逐格点击。value 始终是完整字符串。",error:"验证码校验与发送频率须由服务端负责；不要记录或回显完整验证码。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"length",required:!1,type:"number"},{key:"numeric",required:!1,type:"boolean"},{key:"disabled",required:!1,type:"boolean"},{key:"required",required:!1,type:"boolean"},{key:"resetKey",required:!1,type:"string | number"},{key:"error",required:!1,type:"string"},{key:"hint",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"},{key:"complete",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnOtpInput v-model="code" :length="4" label="短信验证码" hint="演示：输入任意 4 位数字" @complete="done = true" />
+    <span role="status">{{ code ? "已输入 " + code.length + " / 4 位" : "请输入验证码" }}{{ done ? " · 已完成" : "" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnOtpInput } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const code = ref("")
+const done = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTree",title:"树形控件",group:"数据展示",platform:"展开使用按钮或左右键，默认多选并向已加载叶子级联；结构变化后分支键归一为叶子，叶索引缓存供勾选态复用。",error:"节点键必须全树唯一，加载失败可重试。",props:[{key:"nodes",required:!0,type:"TreeNode[]"},{key:"modelValue",required:!0,type:"string[]"},{key:"load",required:!1,type:"Loader"},{key:"query",required:!1,type:"string"},{key:"single",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[keys: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTree v-model="keys" :nodes="[{key:'a',label:'设计',children:[{key:'b',label:'视觉'},{key:'c',label:'交互'}]}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTree } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const keys=ref(['b'])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnBadge",title:"徽标",group:"数据展示",platform:"默认上限 99，支持 dot。",error:"小圆点需配可读 label。",props:[{key:"value",required:!1,type:"number | string"},{key:"max",required:!1,type:"number"},{key:"dot",required:!1,type:"boolean"},{key:"label",required:!1,type:"string"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnBadge :value="126"><span>未读消息</span></HnBadge>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnBadge } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnAvatar",title:"头像",group:"数据展示",platform:"默认圆形 40px，图片失败显示首字或插槽。",error:"使用可信图片地址。",props:[{key:"src",required:!1,type:"string"},{key:"name",required:!0,type:"string"},{key:"size",required:!1,type:"number"},{key:"square",required:!1,type:"boolean"},{key:"stacked",required:!1,type:"boolean"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnAvatar name="林青" :size="48" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnAvatar } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnList",title:"列表",group:"数据展示",platform:"支持 loading、empty 与 more 插槽。",error:"请求中应传 loading 防止重复操作。",props:[{key:"items",required:!0,type:"{ key: string; title: string; description?: string }[]"},{key:"loading",required:!1,type:"boolean"},{key:"more",required:!1,type:"boolean"}],events:[{key:"more",required:!0,type:"[]"}],slots:["default","loading","empty","more"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnList :items="items" :more="items.length<3" @more="items.push({key:String(items.length),title:'新任务'})" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnList } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const items=ref([{key:'0',title:'验收项目'}])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDescriptions",title:"描述列表",group:"数据展示",platform:"默认两列，移动端一列。",error:"空值使用占位，0 保留显示。",props:[{key:"items",required:!0,type:"{ label: string; value?: string | number | null; span?: number }[]"},{key:"columns",required:!1,type:"number"},{key:"placeholder",required:!1,type:"string"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDescriptions :items="[{label:'负责人',value:'陈明'},{label:'任务数',value:0},{label:'备注',span:2}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnDescriptions } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnStatistic",title:"统计数值",group:"数据展示",platform:"默认精度 0，趋势按百分数输入；非有限数字显示 —，趋势隐藏。",error:"请传有限数字。",props:[{key:"label",required:!0,type:"string"},{key:"value",required:!0,type:"number"},{key:"precision",required:!1,type:"number"},{key:"trend",required:!1,type:"number"},{key:"description",required:!1,type:"string"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnStatistic label="本月访问量" :value="13268" :trend="12.5" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnStatistic } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTimeline",title:"时间线",group:"数据展示",platform:"时间文本由宿主格式化。",error:"请按展示顺序传入节点。",props:[{key:"items",required:!0,type:"{ key: string; title: string; time: string; status?: string }[]"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTimeline :items="[{key:'1',time:'09:00',title:'提交申请'},{key:'2',time:'10:30',title:'完成审核',status:'通过'}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnTimeline } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCollapse",title:"折叠面板",group:"数据展示",platform:"默认多开并保留内容，按钮可用回车切换。",error:"destroy 模式会销毁内部状态。",props:[{key:"modelValue",required:!0,type:"string[]"},{key:"items",required:!0,type:"{ key: string; title: string; content?: string; disabled?: boolean }[]"},{key:"accordion",required:!1,type:"boolean"},{key:"destroy",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[keys: string[]]"}],slots:["title","default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnCollapse v-model="keys" :items="[{key:'a',title:'支持平台',content:'Vue 3、H5、微信小程序'}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnCollapse } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const keys=ref<string[]>([])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnProgress",title:"进度条",group:"数据展示",platform:'支持 circle；不传 value 或非有限数字按忙碌（不确定）显示。variant="tide" 以水位与缓动波纹呈现同一进度值，仍遵守 aria-valuenow 与 threshold。',error:"数值使用 0 至 100。",props:[{key:"value",required:!1,type:"number"},{key:"label",required:!0,type:"string"},{key:"circle",required:!1,type:"boolean"},{key:"threshold",required:!1,type:"number"},{key:"variant",required:!1,type:'"tide"'}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnProgress label="完成进度" :value="75" :threshold="70" />
+    <span class="hx-muted">潮汐变体</span>
+    <HnProgress variant="tide" label="潮汐进度" :value="tide" :threshold="80" />
+    <HnButton label="设为 100%" @click="tide = 100" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnProgress, HnButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const tide=ref(64)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnVirtualList",title:"虚拟列表",group:"数据展示",platform:"默认固定行高 44px；index 变化即定位，重复定位同一值调用 scrollTo(index)。more 触底加载，离开底部或数据更新后可重试，不足一屏时挂载/更新后自动触发。",error:"不支持变高内容。",props:[{key:"items",required:!0,type:"{ key: string; label: string }[]"},{key:"height",required:!1,type:"number"},{key:"rowHeight",required:!1,type:"number"},{key:"index",required:!1,type:"number"},{key:"more",required:!1,type:"boolean"}],events:[{key:"more",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnVirtualList :items="items" :height="176" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnVirtualList } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const items=Array.from({length:1000},(_,i)=>({key:String(i),label:"项目 "+(i+1)}))
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnImage",title:"图片",group:"数据展示",platform:"无地址或加载失败时显示占位，preview 发出预览事件。",error:"宿主负责鉴权和临时地址回收。",props:[{key:"src",required:!0,type:"string"},{key:"alt",required:!0,type:"string"},{key:"ratio",required:!1,type:"number"},{key:"preview",required:!1,type:"boolean"},{key:"lazy",required:!1,type:"boolean"}],events:[{key:"preview",required:!0,type:"[src: string]"}],slots:["placeholder"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnImage :src="cover" alt="湖畔日出" :ratio="2" />
+    <span>图片加载失败时</span>
+    <HnImage src="" alt="缺失的封面" :ratio="4" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnImage } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const cover=ref("data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8dcaff"/><stop offset="1" stop-color="#ffedce"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h600v300H0z"/><circle cx="390" cy="124" r="54" fill="#fff6da"/><path fill="#78a5cc" d="M0 140L90 99 240 150 300 118 470 160 600 110V300H0z"/><path fill="#396b9a" d="M0 180L124 120 360 200 600 132V300H0z"/><path fill="#82bdce" d="M0 192H600V300H0z"/><path fill="#214975" d="M0 165L210 242 0 290ZM600 150L340 260 600 300Z"/></svg>'))
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnWatermark",title:"水印",group:"数据展示",platform:"水印层 aria-hidden、pointer-events:none，覆盖默认插槽；SVG 瓦片随内容、配色与间距重算。微信端仅静态编译验证。",error:"水印是辅助标识，不能替代权限、脱敏或防截屏。",props:[{key:"content",required:!0,type:"string | string[]"},{key:"fontSize",required:!1,type:"number"},{key:"color",required:!1,type:"string"},{key:"rotate",required:!1,type:"number"},{key:"gapX",required:!1,type:"number"},{key:"gapY",required:!1,type:"number"},{key:"opacity",required:!1,type:"number"},{key:"zIndex",required:!1,type:"number"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnWatermark :content="mark">
+      <div class="hx-card" style="padding: 24px; min-height: 120px"><span>交付资料 · 内部预览</span></div>
+    </HnWatermark>
+    <HnButton label="更换水印" @click="mark = '仅限项目组 · 2026-12'" />
+    <span>当前：{{ mark }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnWatermark, HnButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const mark = ref("Vuno JS · 内部资料")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnNotification",title:"通知",group:"反馈",platform:"默认 4500ms，同键保留最后一条。",error:"宿主收到 close 必须移除对应键。",props:[{key:"items",required:!0,type:'{ key: string; title: string; message: string; kind?: "success" | "error" | "info"; duration?: number; }[]'}],events:[{key:"close",required:!0,type:"[key: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="显示通知" @click="showNotice" />
+    <span>通知队列 · {{ items.length }}</span>
+    <HnNotification :items="items" @close="items=items.filter(x=>x.key!==$event)" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnNotification } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const notice = {key:'done', title:'保存完成', message:'草稿已保留', duration:5000}
+const items = ref([notice])
+function showNotice(){ items.value = [{ ...notice }] }
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDrawer",title:"抽屉",group:"反馈",platform:"默认右侧，可用 left 或 bottom。浏览器 Esc 关闭。",error:"请回写开关状态。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"title",required:!0,type:"string"},{key:"side",required:!1,type:'"left" | "right" | "bottom"'}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"},{key:"cancel",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="打开抽屉" @click="start" />
+    <span>负责人 · {{ owner }}</span>
+    <HnDrawer title="筛选项目" v-model="open">
+      <HnRadio label="负责人" :options="people" v-model="draft" />
+      <HnButton primary label="应用筛选" @click="apply" />
+    </HnDrawer>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnDrawer, HnRadio } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open = ref(false)
+const people = ['全部成员', '林晓', '陈雨']
+const owner = ref(people[0])
+const draft = ref(owner.value)
+function start(){ draft.value=owner.value; open.value=true }
+function apply(){ owner.value=draft.value; open.value=false }
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPopconfirm",title:"气泡确认",group:"反馈",platform:"确认函数等待 Promise，失败可重试。",error:"危险操作需在服务端复验。",props:[{key:"label",required:!0,type:"string"},{key:"message",required:!0,type:"string"},{key:"danger",required:!1,type:"boolean"},{key:"confirm",required:!1,type:"() => Promise<void>"}],events:[{key:"confirmed",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPopconfirm label="删除草稿" message="确认删除？" danger @confirmed="removed=true" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPopconfirm } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const removed=ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnAlert",title:"提示条",group:"反馈",platform:"默认常驻，closable 可关闭。",error:"错误级别传 error。",props:[{key:"title",required:!0,type:"string"},{key:"message",required:!1,type:"string"},{key:"kind",required:!1,type:'"error" | "success" | "info"'},{key:"closable",required:!1,type:"boolean"}],events:[{key:"close",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnAlert title="同步提醒" message="离线时只保留本地草稿。" closable />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnAlert } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnResult",title:"结果页",group:"反馈",platform:"宿主处理 action 和 secondary。",error:"状态需要匹配真实结果。",props:[{key:"title",required:!0,type:"string"},{key:"description",required:!1,type:"string"},{key:"status",required:!0,type:'"success" | "error" | "forbidden"'},{key:"action",required:!0,type:"string"},{key:"secondary",required:!1,type:"string"}],events:[{key:"action",required:!0,type:"[]"},{key:"secondary",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnResult title="无法读取" status="error" action="重试" @action="tries++" />
+    <span>尝试 {{tries}} 次</span>
+    <HnDivider :gap="4" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnResult, HnDivider } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const tries=ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTooltip",title:"文字提示",group:"反馈",platform:"浏览器悬停或聚焦，触屏点击。",error:"不要将关键提示只放在气泡中。",props:[{key:"label",required:!0,type:"string"},{key:"content",required:!0,type:"string"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTooltip label="保留时长" content="默认保留最近七天的操作记录。" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnTooltip } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPopover",title:"气泡卡片",group:"反馈",platform:"默认点击触发，浏览器可选 hover。",error:"不要把气泡用作模态确认。",props:[{key:"label",required:!0,type:"string"},{key:"hover",required:!1,type:"boolean"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPopover label="查看详情">本周计划完成三次交付。</HnPopover>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnPopover } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTour",title:"引导",group:"反馈",platform:"target 为元素 ID，打开期间随滚动/缩放重算高亮；微信或缺少目标时显示步骤卡。打开时重置进度，不随 steps 引用变化。",error:"不要将引导作为必经流程。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"steps",required:!0,type:"{ title: string; message: string; target?: string }[]"}],events:[{key:"update:modelValue",required:!0,type:"[open: boolean]"},{key:"finish",required:!0,type:"[complete: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="开始引导" @click="open=true" />
+    <HnTour v-model="open" :steps="[{title:'创建项目',message:'填写名称'},{title:'完成',message:'保存草稿'}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnTour } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open=ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnMenu",title:"菜单",group:"导航",platform:"默认纵向，group 分组可折叠；items[].icon 可选，传入 HnIcon 图标名并以 16px 显示。",error:"选中键由宿主控制；collapsed 时只显示首字，不显示图标。",props:[{key:"modelValue",required:!0,type:"string"},{key:"items",required:!0,type:"{ key: string; label: string; group?: string; disabled?: boolean; icon?: IconName }[]"},{key:"horizontal",required:!1,type:"boolean"},{key:"collapsed",required:!1,type:"boolean"},{key:"label",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[key: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnMenu v-model="active" :items="items" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnMenu } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const items=[{key:"a",label:"项目",icon:"folder" as const},{key:"b",label:"成员",icon:"users" as const}];const active=ref("a")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 320px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTabs",title:"标签页",group:"导航",platform:'默认仅挂载当前项，keep 保留访问过的内容；modelValue 无匹配项时首项仍可 Tab 聚焦。variant="leaf" 为激活标签提供折页指示，不影响 tab 语义与键盘操作。',error:"不同组件实例提供唯一 id。",props:[{key:"modelValue",required:!0,type:"string"},{key:"items",required:!0,type:"{ key: string; label: string; closable?: boolean }[]"},{key:"keep",required:!1,type:"boolean"},{key:"id",required:!0,type:"string"},{key:"variant",required:!1,type:'"leaf"'}],events:[{key:"update:modelValue",required:!0,type:"[key: string]"},{key:"close",required:!0,type:"[key: string]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTabs id="leaf-sample" variant="leaf" v-model="leaf" :items="leafItems" />
+    <HnTabs id="sample" v-model="active" :items="items" keep />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTabs } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const items=[{key:"a",label:"项目"},{key:"b",label:"成员"}];const active=ref("a");const leafItems=[{key:"a",label:"全部"},{key:"b",label:"进行中"},{key:"c",label:"已完成"}];const leaf=ref("a")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnBreadcrumb",title:"面包屑",group:"导航",platform:"默认超过五层折叠，末项为当前页；items 或 max 变化时恢复折叠。",error:"宿主监听 select 处理导航。",props:[{key:"items",required:!0,type:"string[]"},{key:"max",required:!1,type:"number"}],events:[{key:"select",required:!0,type:"[index: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnBreadcrumb :items="['首页','项目','成员','详情']" :max="3" @select="index=$event" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnBreadcrumb } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const index=ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSteps",title:"步骤条",group:"导航",platform:"从 0 开始，默认只读。",error:"clickable 只允许回到之前步骤或当前步骤。",props:[{key:"items",required:!0,type:"string[]"},{key:"current",required:!0,type:"number"},{key:"error",required:!1,type:"boolean"},{key:"vertical",required:!1,type:"boolean"},{key:"clickable",required:!1,type:"boolean"}],events:[{key:"select",required:!0,type:"[index: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSteps :items="['填写','确认','完成']" :current="1" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnSteps } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnAnchor",title:"锚点",group:"导航",platform:"浏览器按 ID 定位，微信监听 select 并由页面滚动。",error:"目标缺失触发 missing。",props:[{key:"items",required:!0,type:"{ id: string; label: string }[]"},{key:"current",required:!1,type:"string"}],events:[{key:"select",required:!0,type:"[id: string]"},{key:"missing",required:!0,type:"[id: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnAnchor :items="[{id:'overview',label:'概览'}]" />
+    <div id="overview">项目概览</div>
+    <HnDivider :gap="4" />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnAnchor, HnDivider } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDropdown",title:"下拉菜单",group:"导航",platform:"浏览器方向键切换，Esc 关闭。",error:"传稳定键，禁用操作用 disabled。",props:[{key:"label",required:!0,type:"string"},{key:"items",required:!0,type:"{ key: string; label: string; disabled?: boolean; danger?: boolean }[]"}],events:[{key:"select",required:!0,type:"[key: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDropdown label="选择页面" :items="items" @select="active=$event" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnDropdown } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const items=[{key:"a",label:"项目"},{key:"b",label:"成员"}];const active=ref("")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnBackTop",title:"回到顶部",group:"导航",platform:"默认阈值 320，微信传 scrollTop 并处理 back。",error:"target 传容器 ID。",props:[{key:"threshold",required:!1,type:"number"},{key:"target",required:!1,type:"string"},{key:"scrollTop",required:!1,type:"number"},{key:"instant",required:!1,type:"boolean"}],events:[{key:"back",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <span>滚动后点击右下角按钮</span>
+    <HnBackTop :threshold="0" instant />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnBackTop } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPageHeader",title:"页头",group:"导航",platform:"actions 插槽可放操作。",error:"返回动作由宿主实现。",props:[{key:"title",required:!0,type:"string"},{key:"description",required:!1,type:"string"},{key:"back",required:!1,type:"boolean"}],events:[{key:"back",required:!0,type:"[]"}],slots:["actions"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPageHeader title="项目管理" description="本周交付" back @back="count++" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPageHeader } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const count=ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCommandPalette",title:"命令面板",group:"导航",platform:"打开后聚焦搜索框；↑↓ 循环移动，Enter 执行当前项，Esc 或点遮罩关闭。全局快捷键（如 Ctrl/⌘ K）由宿主绑定。",error:"快捷键需宿主自行注册并避让输入框；命令 key 必须唯一，选择后回写 v-model。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"items",required:!0,type:"{ key: string; label: string; group?: string; hint?: string; keywords?: string }[]"},{key:"placeholder",required:!1,type:"string"},{key:"emptyText",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"},{key:"select",required:!0,type:"[key: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="打开命令面板" @click="open = true" />
+    <span>已选择：{{ last || "无" }}</span>
+    <HnCommandPalette v-model="open" :items="commands" @select="last = $event" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnCommandPalette } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open = ref(false)
+const last = ref("")
+const commands = [
+  { key: "new-order", label: "新建订单", group: "操作", hint: "N" },
+  { key: "export", label: "导出当前报表", group: "操作", hint: "E", keywords: "baobiao export" },
+  { key: "orders", label: "打开订单中心", group: "导航", hint: "G O", keywords: "dingdan" },
+  { key: "customers", label: "打开客户列表", group: "导航", hint: "G C", keywords: "kehu customer" },
+  { key: "settings", label: "打开系统设置", group: "设置", hint: "G S", keywords: "shezhi" },
+]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCascader",title:"级联选择",group:"高级表单",data:[{name:"chinaRegions",path:"china-regions"}],platform:"以键数组返回完整路径，支持懒加载；内置 chinaRegions 中国省市数据，默认定位到中国 / 浙江省 / 杭州市。",error:"搜索只包含已加载节点；清空、返回上级或外部替换模型后，旧的慢加载结果会被丢弃。",props:[{key:"nodes",required:!0,type:"TreeNode[]"},{key:"modelValue",required:!0,type:"string[]"},{key:"load",required:!1,type:"Loader"},{key:"label",required:!0,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[path: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnCascader v-model="path" :nodes="chinaRegions" label="地址" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnCascader, chinaRegions } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const path=ref<string[]>(["CN","CN-33","CN-3301"])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTreeSelect",title:"树形选择",group:"高级表单",platform:"默认单选，多选按叶子键级联。",error:"单选同样以数组回写。",props:[{key:"nodes",required:!0,type:"TreeNode[]"},{key:"modelValue",required:!0,type:"string[]"},{key:"multiple",required:!1,type:"boolean"},{key:"label",required:!0,type:"string"},{key:"load",required:!1,type:"Loader"}],events:[{key:"update:modelValue",required:!0,type:"[keys: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTreeSelect v-model="keys" :nodes="nodes" multiple label="范围" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTreeSelect } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const nodes=[{key:'east',label:'华东',children:[{key:'sh',label:'上海'}]},{key:'south',label:'华南',children:[{key:'gz',label:'广州'},{key:'gx',label:'广西'}]}];const keys=ref<string[]>([])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSearchSelect",title:"搜索选择",group:"高级表单",platform:"默认防抖 250ms，保留最新响应。",error:"样例使用内存数据，真实请求通过第二参数登记取消。",props:[{key:"modelValue",required:!0,type:"string"},{key:"label",required:!0,type:"string"},{key:"search",required:!0,type:"(query: string, cancel: (fn: () => void) => void) => Promise<string[]>"},{key:"delay",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSearchSelect v-model="value" :search="search" label="城市" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSearchSelect } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value=ref('');const search=async(q:string)=>['长沙','上海','北京','长春','长治'].filter(x=>x.includes(q))
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDynamicForm",title:"动态表单",group:"高级表单",platform:"支持文本字段、条件和分组，editable 可上移、移除、触发添加。",error:"动态增删由宿主回写 fields。",props:[{key:"fields",required:!0,type:"FieldSpec[]"},{key:"modelValue",required:!0,type:"RecordValues"},{key:"editable",required:!1,type:"boolean"},{key:"disabled",required:!1,type:"boolean"},{key:"showErrors",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[data: RecordValues]"},{key:"update:fields",required:!0,type:"[fields: FieldSpec[]]"},{key:"add",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDynamicForm v-model="values" :fields="fields" show-errors />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnDynamicForm } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const fields=[{key:'name',label:'项目名称',required:true},{key:'owner',label:'负责人'}];const values=ref<Record<string,string>>({})
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTransfer",title:"穿梭框",group:"高级表单",platform:"支持筛选，移动当前筛选内已选项。",error:"项目文本必须唯一。",props:[{key:"items",required:!0,type:"string[]"},{key:"modelValue",required:!0,type:"string[]"},{key:"disabled",required:!1,type:"string[]"}],events:[{key:"update:modelValue",required:!0,type:"[keys: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTransfer v-model="keys" :items="['设计','研发','测试','测控']" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTransfer } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const keys=ref(['设计'])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnProTable",title:"高级表格",group:"高级业务",platform:"默认每页十条，跨页保留选择，查询重置选择；dataSourceKey 或页容量变化清空选择并回到第 1 页，ref.refresh() 刷新当前页。",error:"未传 dataSourceKey 时按 request 引用识别数据源，内联函数会触发重载；示例使用内存数据，批量操作需宿主授权。",props:[{key:"label",required:!0,type:"string"},{key:"columns",required:!0,type:"{ key: string; label: string }[]"},{key:"request",required:!0,type:"( params: { page: number; size: number; query: string }, cancel: (fn: () => void) => void, ) => Promise<{ rows: Row[]; total: number }>"},{key:"pageSize",required:!1,type:"number"},{key:"dataSourceKey",required:!1,type:"string | number"}],events:[{key:"batch",required:!0,type:"[keys: string[]]"},{key:"select",required:!0,type:"[key: string]"}],slots:["actions"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnProTable label="项目" :columns="[{key:'name',label:'项目名称'}]" :request="request" />
+    <span>查询：{{ last || "—" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnProTable } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const last=ref('')
+const all=[{id:'a',name:'周报'},{id:'b',name:'月报'},{id:'c',name:'项目计划'}]
+const request=async({query}:{query:string})=>{last.value=query;const rows=all.filter(x=>x.name.includes(query));return {rows,total:rows.length}}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnProForm",title:"高级表单",group:"高级业务",platform:"读取和保存由宿主提供，保存后回读；显式 recordKey 变化才重载，同键回调替换只作废旧操作并保留草稿（refresh() 主动重读）；未给 recordKey 时回调身份变化仍触发重载。",error:"校验/超时/卸载后旧回调不会再写入；保存/查询前会同步 H5 当前输入文本。已发出的请求仍需宿主幂等与版本校验。模拟数据刷新后丢失。",props:[{key:"fields",required:!0,type:"FieldSpec[]"},{key:"read",required:!0,type:"() => Promise<RecordValues>"},{key:"save",required:!0,type:"(data: RecordValues) => Promise<void>"},{key:"validate",required:!1,type:"(data: RecordValues) => Promise<string>"},{key:"recordKey",required:!1,type:"string | number"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnProForm :fields="fields" :read="read" :save="save" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnProForm } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const fields=[{key:'name',label:'项目名称',required:true},{key:'owner',label:'负责人'}];let data:Record<string,string>={name:'周报'};const read=async()=>({...data});const save=async(v:Record<string,string>)=>{data={...v}}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnUpload",title:"上传管理",group:"高级业务",platform:"串行队列，默认超时 60 秒，使用本地失败样本演示重试。",error:"未上传真实文件，服务端必须复验权限、类型和大小。",props:[{key:"choose",required:!0,type:"() => Promise<LocalFile[]>"},{key:"request",required:!0,type:"( file: LocalFile, progress: (n: number) => void, cancel: (fn: () => void) => void, ) => Promise<void>"},{key:"accept",required:!1,type:"string[]"},{key:"maxSize",required:!1,type:"number"}],events:[{key:"preview",required:!0,type:"[file: LocalFile]"},{key:"success",required:!0,type:"[file: LocalFile]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnUpload :choose="choose" :request="request" :max-size="1024" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnUpload } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const choose=async()=>[{name:'模拟文件.txt',size:12,type:'text/plain'}];const request=async()=>{throw new Error('演示失败')}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnAuth",title:"权限控制",group:"高级业务",platform:"默认要求全部权限，any 表示任一。",error:"仅控制界面，服务端仍需鉴权。",props:[{key:"grants",required:!0,type:"string[]"},{key:"requires",required:!0,type:"string[]"},{key:"any",required:!1,type:"boolean"},{key:"disable",required:!1,type:"boolean"}],events:[],slots:["default","disabled","fallback"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnAuth :grants="['read']" :requires="['edit']"><span>编辑</span><template #fallback>仅可查看</template></HnAuth>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnAuth } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSearchForm",title:"搜索表单",group:"高级业务",platform:"默认显示两个字段，支持自定义序列化；查询/保存边界会读取当前输入，避免 uni H5 的 input 节流丢最后一个字符。",error:"查询由宿主执行；重置清空草稿与查询值，不自动重新查询。",props:[{key:"fields",required:!0,type:"FieldSpec[]"},{key:"initial",required:!1,type:"RecordValues"},{key:"limit",required:!1,type:"number"},{key:"serialize",required:!1,type:"(data: RecordValues) => RecordValues"}],events:[{key:"search",required:!0,type:"[data: RecordValues]"},{key:"reset",required:!0,type:"[data: RecordValues]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSearchForm :fields="fields" @search="query=$event" />
+    <span>查询：{{ query.name || "—" }} · {{ query.owner || "—" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSearchForm } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const fields=[{key:'name',label:'项目名称',required:true},{key:'owner',label:'负责人'}];const query=ref<Record<string,string>>({})
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; max-width: 480px; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnTabBar",title:"底部导航",group:"移动端",platform:"默认固定到底部并预留安全区，inline 用于文档预览。",error:"避免和微信原生 tabBar 重叠。",props:[{key:"items",required:!0,type:"{ key: string; label: string; badge?: number }[]"},{key:"modelValue",required:!0,type:"string"},{key:"inline",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[key: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnTabBar v-model="active" inline :items="[{key:'a',label:'首页'},{key:'b',label:'消息',badge:3},{key:'c',label:'我的'}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnTabBar } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const active=ref('a')
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnActionSheet",title:"操作面板",group:"移动端",platform:"底部弹出，选项按 label 返回。",error:"危险操作应二次确认。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"title",required:!0,type:"string"},{key:"items",required:!0,type:"{ label: string; danger?: boolean; disabled?: boolean }[]"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"},{key:"select",required:!0,type:"[label: string]"},{key:"cancel",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnButton label="展开操作" @click="open=true" />
+    <HnActionSheet v-model="open" title="项目操作" :items="[{label:'分享'},{label:'删除',danger:true}]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnButton, HnActionSheet } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const open=ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSwiper",title:"轮播",group:"移动端",platform:"默认手动切换；interval 毫秒开启播放（最低 1000ms），非循环到末页自动暂停，数据或索引变化后恢复。",error:"索引从 0 开始。",props:[{key:"items",required:!0,type:"string[]"},{key:"modelValue",required:!0,type:"number"},{key:"loop",required:!1,type:"boolean"},{key:"interval",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[index: number]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSwiper v-model="index" :items="['春季计划','夏季计划','秋季计划']" loop />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSwiper } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const index=ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPullRefresh",title:"下拉刷新",group:"移动端",platform:"默认下拉 64px，可点击刷新。",error:"绑定实际容器 scrollTop 避免滚动冲突。",props:[{key:"refresh",required:!0,type:"(cancel: (f: () => void) => void) => Promise<void>"},{key:"scrollTop",required:!1,type:"number"},{key:"threshold",required:!1,type:"number"}],events:[],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPullRefresh :refresh="refresh" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPullRefresh } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const refresh=async()=>{await new Promise(resolve=>setTimeout(resolve,300))}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSwipeCell",title:"滑动操作",group:"移动端",platform:"横滑或点击操作，危险右按钮需再次确认。",error:"同组共用一个活动键。",props:[{key:"modelValue",required:!0,type:"string"},{key:"itemKey",required:!0,type:"string"},{key:"left",required:!1,type:"string"},{key:"right",required:!1,type:"string"},{key:"danger",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[key: string]"},{key:"action",required:!0,type:"[side: string]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSwipeCell v-model="active" item-key="a" left="归档" right="删除" danger>收件箱</HnSwipeCell>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSwipeCell } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const active=ref('')
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnNavBar",title:"导航栏",group:"移动端",platform:"默认随内容滚动，fixed 预留顶部占位。",error:"宿主导航栏开启时请勿重复使用。",props:[{key:"title",required:!0,type:"string"},{key:"fixed",required:!1,type:"boolean"},{key:"back",required:!1,type:"boolean"}],events:[{key:"back",required:!0,type:"[]"}],slots:["actions"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnNavBar title="项目" back @back="count++" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnNavBar } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const count=ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnNoticeBar",title:"公告栏",group:"移动端",platform:"默认静态，开启滚动后可暂停；关闭后收到新 message 会重新显示。",error:"关键信息还需提供固定入口。",props:[{key:"message",required:!0,type:"string"},{key:"scroll",required:!1,type:"boolean"},{key:"closable",required:!1,type:"boolean"}],events:[{key:"close",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnNoticeBar message="周五下午进行版本演示，请提前准备。" scroll closable />
+  </div>
+</template>
+<script setup lang="ts">
+import { HnNoticeBar } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnLoadMore",title:"加载更多",group:"移动端",platform:"支持加载、结束、重试状态。",error:"请求中切换到 loading。",props:[{key:"status",required:!0,type:'"ready" | "loading" | "end" | "error"'}],events:[{key:"load",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnLoadMore :status="end?'end':'ready'" @load="end=true" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnLoadMore } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const end=ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPicker",title:"滚轮选择",group:"移动端",platform:"滚动选择列，点选或按步进调整，确认才写回；打开期间列结构变化会重建草稿并重新校验列数/选项。",error:"每列标签唯一，禁用项不可提交。",props:[{key:"modelValue",required:!0,type:"string[]"},{key:"label",required:!0,type:"string"},{key:"columns",required:!0,type:"{ label: string; disabled?: boolean }[][]"},{key:"step",required:!1,type:"number"}],events:[{key:"update:modelValue",required:!0,type:"[values: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPicker v-model="values" label="时段" :columns="[[{label:'上午'},{label:'下午'}],[{label:'整点'},{label:'半点'}]]" />
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPicker } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const values=ref(['上午','整点'])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDetentDial",title:"刻度旋钮",group:"互动",platform:"默认 min=0、max=100、step=10，共 11 档，刻度沿 270° 圆弧排布并在底部留缺口。沿圆盘拖动时指针按相对圆心的角度吸附到最近刻度（中心读数区与底部缺口不触发跳档）；方向键逐档，PageUp/PageDown 跳两档，Home/End 到两端，底部 ± 按钮也可逐档并在端点自动禁用。role=slider 同步 aria-valuemin/max/now/valuetext/label 与 aria-disabled；数值增加/减少时中心读数分别从下/向上翻转进入。H5 使用 Pointer Events 与指针捕获；prefers-reduced-motion 下翻转与指针过渡关闭。微信端仅静态编译，可点击 ± 按钮降级，拖动与键盘为 H5 行为，未真机验证。",error:"v-model 必须是数字；外部值落在两档之间时只吸附显示最近档，挂载时不回写，首次操作才 emit。min 大于 max 时收为单档；step 非正时按区间十等分；step 大于区间时只保留两端；不能整除时补上 max 作为末档；档位超过 1000 个时自动放大步长。禁用时不响应拖动、按键与按钮点击。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"number"},{key:"min",required:!1,type:"number"},{key:"max",required:!1,type:"number"},{key:"step",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDetentDial label="输出档位" v-model="level" :min="0" :max="100" :step="10" />
+    <span role="status">v-model：{{ level }} · {{ level >= 80 ? "高输出" : level >= 40 ? "标准输出" : "低输出" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnDetentDial } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const level = ref(40)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnHoldButton",title:"长按确认",group:"互动",platform:"按住鼠标、触摸或键盘 Space/Enter 达 holdMs（默认 900ms，示例为 1000ms 与 900ms）后触发一次 confirm；按住期间进度填充与底部进度条同步推进，完成时文字微颤并显示「已确认」，约 1.4 秒后自动复位。提前松开、移出按钮范围、失焦、窗口失焦或页面隐藏都会复位进度并提示已取消；轻点（或读屏/脚本触发的点击）只提示「请长按确认」。状态文本通过 aria-describedby 关联按钮并带 role=status/aria-live；danger 使用危险配色。组件只发 confirm，不删除或修改任何数据。",error:"confirm 只代表长按手势完成，不代表后台成功；宿主应在 confirm 中自行处理异步结果、失败提示与重复提交。holdMs 小于 150ms 按 150ms、大于 60000ms 按 60000ms 处理，非正或非数字回退 900ms。禁用时按钮不可聚焦、不响应指针与键盘；完成态保留期间不会再次触发 confirm，复位后需重新按住。",props:[{key:"label",required:!0,type:"string"},{key:"holdLabel",required:!1,type:"string"},{key:"holdMs",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"},{key:"danger",required:!1,type:"boolean"}],events:[{key:"confirm",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnHoldButton label="清空草稿" hold-label="继续按住以清空" danger :hold-ms="1000" @confirm="done = done + 1" />
+    <HnHoldButton label="发布变更" hold-label="继续按住以发布" :hold-ms="900" @confirm="done = done + 1" />
+    <span role="status">确认信号：{{ done }} 次 · 组件只发 confirm，由宿主决定后续操作</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnHoldButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const done = ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnOdometerStepper",title:"滚轮步进",group:"互动",platform:"整数计数器，按 max 与 min 的位数展示（至少两位）。数值增减时各位数字沿变化方向滚动，跨 9→0 或 0→9 继续同向进位/退位。role=spinbutton 支持 ArrowUp/Down（及左右）一步、PageUp/PageDown 跳约 10% 档位、Home/End 到两端；+/- 按钮轻点一步，鼠标或触屏按住约 0.36 秒后连续步进并逐步加速（150ms 起，最短约 55ms）。到边界时数值不变，数字窗口轻回弹且按钮变淡；按钮仍可点击以得到边界反馈。H5 使用 Pointer Events 与 CSS Transition；prefers-reduced-motion 下关闭滚动与回弹，数值即时更新。微信端保留点击按钮与可编译的 spinbutton 结构，长按加速为 H5 行为，未真机验证。",error:"min、max、step 与传入值都会吸附到最近的整数档位：step 四舍五入后小于 1 时按 1，非数字回退 1；min 大于 max 自动交换；不能整除时补上 max 作为末档；步长大于区间时只保留两端。长按、边界回弹与数字滚动的定时器会在松开、移出、窗口失焦、页面隐藏、disabled 变化与卸载时清理。禁用时按钮与 spinbutton 均退出 Tab 顺序且不响应操作。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"number"},{key:"min",required:!1,type:"number"},{key:"max",required:!1,type:"number"},{key:"step",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnOdometerStepper label="并发上限" v-model="slots" :min="0" :max="99" :step="1" />
+    <span role="status">v-model：{{ slots }} 个并发槽位 · {{ slots === 0 ? "已暂停" : slots >= 80 ? "高负载" : slots >= 10 ? "运行中" : "低负载" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnOdometerStepper } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const slots = ref(8)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnNotchSlider",title:"档位滑块",group:"互动",platform:"默认 min=0、max=100、step=20；示例改为 0–4 五档（XS–XL）。轨道上有真实刻度与数值标签，拖动、点击轨道或标签即吸附到最近档位；方向键逐档，PageUp/PageDown 跳两档，Home/End 到首尾档。role=slider 同步 aria-valuenow / aria-valuetext。H5 用指针拖动；微信端仅静态编译，无指针坐标时点击逐档推进，未做真机验证。",error:"modelValue 落在档位之间时只吸附显示最近档，挂载时不回写，首次操作才 emit。min 不小于 max 时只保留一档；step 非正时按 5 等分；档位超过 200 个会退化为 21 个等距档位；超过 8 个档位时数值标签等距抽稀（约 7 个），避免重叠。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"number"},{key:"min",required:!1,type:"number"},{key:"max",required:!1,type:"number"},{key:"step",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnNotchSlider label="桌面显示尺寸档位（按屏幕宽度选择合适的一档）" v-model="size" :min="0" :max="4" :step="1" />
+    <span>当前档位：{{ sizes[size] ?? "—" }} · 第 {{ size + 1 }} / {{ sizes.length }} 档</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnNotchSlider } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const size = ref(2)
+const sizes = ["XS", "S", "M", "L", "XL"]
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnStrokeChecklist",title:"划线清单",group:"互动",platform:"每项是独立可聚焦的 role=checkbox，点击、Enter 或 Space 切换；勾选时对勾弹出、手绘感划线自左向右划过，未勾选项保持原文可读。v-model 每次回传新数组，按 item.key 记录；顶部显示完成数与进度条。",error:"disabled 时各项退出 Tab 顺序、不响应点击与按键。请用稳定的 key（不要用项文案）；modelValue 中不属于 items 的旧键会原样保留，但不计入完成数。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string[]"},{key:"items",required:!0,type:"{ key: string; label: string }[]"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnStrokeChecklist label="上线前自查" v-model="done" :items="tasks" />
+    <span>已勾选 {{ done.length }} / {{ tasks.length }} 项：{{ done.length ? done.map(nameOf).join("、") : "尚未开始" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnStrokeChecklist } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const tasks = [
+  { key: "copy", label: "核对公告文案与错别字" },
+  { key: "a11y", label: "键盘走查与读屏标签" },
+  { key: "narrow", label: "320px 窄屏复查" },
+  { key: "theme", label: "深色主题对比度" },
+]
+const done = ref(["a11y"])
+const nameOf = (key: string) => tasks.find((task) => task.key === key)?.label ?? key
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPlanPicker",title:"方案卡片",group:"互动",platform:"radiogroup 内的卡片是 role=radio，卡片显示名称、描述、价格与徽标。roving tabindex 只保留一个 Tab 停靠点；左右/上下方向键循环切换并选中，Home/End 跳首尾，Enter/Space 选中当前卡片。选中卡片以描边、底色和勾选圆点三重提示，到达时轻微回弹。H5 窄于 480px 时改为单列。",error:"受控单选：点击已选项不重复发事件；options 为空时显示「暂无可选方案」。禁用时卡片退出 Tab 顺序并忽略点击与按键。option.value 必须唯一；options 由宿主传入，组件不修改。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"options",required:!0,type:"{ value: string; label: string; description?: string; price?: string; badge?: string }[]"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPlanPicker label="选择订阅方案" v-model="plan" :options="plans" />
+    <span>已选方案：{{ labelOf(plan) }} · 当前值 {{ plan }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPlanPicker } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const plans = [
+  { value: "starter", label: "轻享版", description: "1 位成员 · 3 个项目 · 社区支持", price: "¥0", badge: "免费" },
+  { value: "team", label: "协作版", description: "10 位成员 · 不限项目", price: "¥36 / 月", badge: "推荐" },
+  { value: "studio", label: "工作室版", description: "30 位成员 · 审批流 · 专属顾问", price: "¥98 / 月" },
+]
+const plan = ref("team")
+const labelOf = (value: string) => plans.find((p) => p.value === value)?.label ?? value
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnChipInput",title:"标签输入",group:"互动",platform:"Vue / uni H5 使用真实 input：Enter 或逗号（半角/全角）添加，trim 后非空、去重、不超 max；空输入按退格删除最后一个；点 × 删除后焦点回到输入框；中文输入法合成期间 Enter 不会误提交。计数与上限提示随列表更新，重复/超限时抖动并显示文字。标签列表与动画由 v-model 驱动，不做业务合法性校验。",error:"重复或已满时不会加入，也不会清空已输入的文字（方便改完再提交）；超限部分留在草稿里。max 非法或小于 1 时回退到 5。小程序端用 confirm 提交、目前没有键盘退格（用 × 删除），H5 键盘行为已按普通 Vue 与 uni H5 设计。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string[]"},{key:"placeholder",required:!1,type:"string"},{key:"max",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: string[]]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnChipInput label="技能标签" v-model="tags" :max="5" placeholder="输入后按 Enter 或逗号" />
+    <span role="status">已添加 {{ tags.length }} / 5 个标签：{{ tags.length ? tags.join("、") : "暂无" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnChipInput } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const tags = ref<string[]>(["设计", "动效"])
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnStrengthMeter",title:"密码强度",group:"互动",platform:'真实 password/text 输入，输入事件驱动；autocomplete="new-password"。四段强度条随等级填充并变色，同时显示「弱 / 一般 / 良好 / 强」文字与 role=meter 的 aria-valuenow/aria-valuetext；右侧眼睛按钮切换明文（aria-pressed、aria-label 同步，切换时眼睛眨一下），点击时输入框保持焦点。strength 事件回传 0–4 级，挂载后回传初始等级。',error:"强度只是按长度（≥8 / ≥12 位）与字符类别（小写、大写、数字、符号）做的启发式估算，不查泄露库、不评估字典词，不能用于安全审计。示例密码是演示数据，请勿填入真实密码；组件不保存、不提交、不校验密码。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"placeholder",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"},{key:"strength",required:!0,type:"[level: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnStrengthMeter label="设置登录密码" v-model="password" @strength="onStrength" />
+    <span role="status">已输入 {{ password.length }} 位 · 当前强度：{{ names[strength] }}（仅按长度与字符类别估算）</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnStrengthMeter } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const password = ref("Huanian@2026")
+const strength = ref(4)
+const names = ["未输入", "弱", "一般", "良好", "强"]
+function onStrength(level: number) {
+  strength.value = level
+}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnCodeShake",title:"验证码错误摇晃",group:"互动",platform:"一个透明原生 input 覆盖四个显示格：顺序输入自动前进、退格回退、整段粘贴与方向键沿用原生行为；默认 4 位数字（numeric=false 接受字母数字），输满 emit complete。error 为 true 时整组抖动、aria-invalid 生效、显示 message 或默认「验证码不正确，请重试」，并把焦点放回输入框、全选旧值便于直接重输；输入改变后调用方负责清除 error。暴露 focus() 供「重新输入」后聚焦（非 H5 为空实现）。",error:"组件不做校验、不宣称成功：示例只把 2468 当本地演示码，真实校验必须由服务端完成。无需在输入时清空 modelValue；错误态下继续输入由宿主把 error 置回 false。长度按 1–8 位处理（默认 4）；小程序端仅静态编译，焦点/选区与透明覆盖层的运行时表现待真机复核。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"length",required:!1,type:"number"},{key:"numeric",required:!1,type:"boolean"},{key:"error",required:!1,type:"boolean"},{key:"message",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"},{key:"hint",required:!1,type:"string"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"},{key:"complete",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnCodeShake ref="shakeRef" label="四位验证码" :model-value="code" :error="wrong" hint="演示验证码：2468（仅前端演示）" @update:model-value="onEdit" @complete="check" />
+    <span role="status">已输入：{{ code || "—" }} · {{ checked === "ok" ? "本地演示：校验通过" : checked === "bad" ? "验证码错误，已抖动提示" : code.length === 4 ? "已输完，待校验" : "请输入 4 位数字" }}</span>
+    <button class="hx-inline" @click="retry">重新输入</button>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnCodeShake } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const code = ref("")
+const wrong = ref(false)
+const checked = ref("")
+const shakeRef = ref()
+function onEdit(value: string) {
+  code.value = value
+  wrong.value = false
+  checked.value = ""
+}
+function check(value: string) {
+  if (value === "2468") {
+    wrong.value = false
+    checked.value = "ok"
+  } else {
+    wrong.value = true
+    checked.value = "bad"
+  }
+}
+function retry() {
+  code.value = ""
+  wrong.value = false
+  checked.value = ""
+  shakeRef.value?.focus?.()
+}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnBellSwitch",title:"通知铃",group:"互动",platform:"整行是一个原生按钮（role=switch、aria-checked、aria-label），点击或 Space / Enter 切换，触控目标 44px 以上，禁用时不响应。开启时铃铛摆动、声波闪烁并弹出提醒角标；关闭时铃铛上出现斜线、角标收起，状态文案同步显示“已开启 / 已关闭”。",error:"只通过 update:modelValue 请求宿主更新，不自行改写 modelValue；请用 v-model 回写。prefers-reduced-motion 下停止摆动、隐藏声波，保留斜线、角标与文字状态，不依赖颜色传意。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"boolean"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnBellSwitch label="消息通知" v-model="value" />
+    <span role="status">通知铃：{{ value ? "已开启" : "已关闭" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnBellSwitch } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnRockerSwitch",title:"翘板开关",group:"互动",platform:"墙壁式翘板：开启时翘板绕 Y 轴倾斜、左侧按下并压暗，关闭时反向让右侧压暗；两半分别写着“开 / 关”，配合状态文案，不只靠颜色。原生 button + role=switch，点击与 Space / Enter 均可切换，禁用不响应。",error:"3D 透视、rotateY 与阴影属视觉增强，微信端仅静态编译验证，语义与点击不受影响。减少动效时取消倾斜过渡，仍用按下的深色面与“开 / 关”字样区分状态。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"boolean"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnRockerSwitch label="书桌灯电源" v-model="value" />
+    <span role="status">书桌灯电源：{{ value ? "已开启" : "已关闭" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnRockerSwitch } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnBloomSwitch",title:"花朵开关",group:"互动",platform:"六片花瓣从花苞按序绽放、花盘旋转并点亮花心，再次按下倒序收拢；开启后花心、花瓣与底部小叶都清晰可见。原生 button + role=switch，点击或 Space / Enter 切换，禁用不响应。",error:"花瓣延时依赖内联 transition-delay 与 CSS 关键帧；prefers-reduced-motion 下跳过动画，直接呈现完全盛开或收拢的静态形态。请保持 label 简短以便窄屏换行阅读。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"boolean"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnBloomSwitch label="花开来信" v-model="value" />
+    <span role="status">花开来信：{{ value ? "已开启" : "已关闭" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnBloomSwitch } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPullCordSwitch",title:"拉绳灯",group:"互动",platform:"点按或聚焦后按 Space / Enter 切换；H5 中按住开关向下拉 ≥12px 后松手切换，绳子回弹，拉动时同步跟手。开启时灯泡亮起、灯罩投下暖光；禁用时不响应。",error:"指针下拉仅 H5 生效，微信端保留点击路径；拖动时按钮会阻止页面滚动，不足 12px 的松手按点按处理，松手后的补发 click 已抑制，不会一次拉绳切换两次。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"boolean"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPullCordSwitch label="床头拉绳灯" v-model="value" />
+    <span role="status">床头拉绳灯：{{ value ? "已开启" : "已关闭" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPullCordSwitch } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnFlipCoin",title:"抛硬币",group:"互动",platform:'点击按钮或聚焦后按 Space / Enter 抛掷：硬币抛起、旋转约 0.9 秒后随机落定为正面或反面，result 事件给出 "heads" | "tails"，同时写入 role=status、aria-live 的结果文本；动画期间重复触发会被忽略。label 默认“抛硬币”，可用 headsLabel / tailsLabel 自定义两面名称（默认“正面 / 反面”）。',error:"仅作随机演示，不代表货币价值、抽奖或真实奖励。prefers-reduced-motion 下跳过动画、点击后立即给出结果；动画未结束前不会 emit，组件卸载会清理计时器，不补发事件。禁用时不响应。",props:[{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"},{key:"headsLabel",required:!1,type:"string"},{key:"tailsLabel",required:!1,type:"string"}],events:[{key:"result",required:!0,type:'[value: "heads" | "tails"]'}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnFlipCoin @result="result = $event" />
+    <span>硬币结果：{{ result === "heads" ? "正面" : result === "tails" ? "反面" : "尚未抛掷" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnFlipCoin } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const result = ref("")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnLikeButton",title:"点赞爆发",group:"互动",platform:"Vue / uni H5 原生 button + aria-pressed：点击切换，emit update:modelValue 由宿主回写 v-model。选中时标签变为「已赞」、心形由弱化色变为强调色并先压扁再回弹，同时播放爆发环、八颗火花与小点；计数显示 count + 已赞 1，并配 role=status 播报。键盘 Space / Enter 可用；disabled 不响应；prefers-reduced-motion 下只保留静态选中态与文字。",error:"组件不持久化点赞，也不改宿主传入的 count：显示值 = count + 已赞 1，真实点赞状态与总数请由宿主保存并在成功后回写。必须接住 update:modelValue；count 为非有限值或负数时按 0 显示。不要只看颜色判断状态——文字「已赞 / 点赞」与 aria-pressed 会同步变化。",props:[{key:"modelValue",required:!0,type:"boolean"},{key:"count",required:!1,type:"number"},{key:"label",required:!1,type:"string"},{key:"activeLabel",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnLikeButton v-model="liked" :count="128" />
+    <span>当前：{{ liked ? "已赞" : "未赞" }} · 显示 {{ 128 + (liked ? 1 : 0) }} 人（基础 128 + 自己 1）</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnLikeButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const liked = ref(false)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSendButton",title:"纸飞机发送",group:"互动",platform:"Vue / uni H5 原生 button。点击且未 sent、未 loading、未 disabled 时，先播放纸飞机后撤蓄力再飞出的本地动效并 emit send；loading 显示「处理中…」与轨迹小点且不再触发；sent 显示对勾与「已发送」；sent 重置后纸飞机从左侧回场，可再次触发。键盘 Space / Enter 可用；prefers-reduced-motion 下只保留状态文字与静态图形。",error:"组件不会自行假定发送成功，也不会在点击后改写 sent / loading：示例用 900ms 定时器模拟宿主回执，真实项目请在接口成功后再置 sent，失败时把 loading 置回 false 以便重试。sent 与 loading 同时为 true 时以 sent 为准；loading 或 sent 期间按钮用 aria-disabled / aria-busy 提示且不发事件。",props:[{key:"label",required:!1,type:"string"},{key:"sent",required:!1,type:"boolean"},{key:"disabled",required:!1,type:"boolean"},{key:"loading",required:!1,type:"boolean"},{key:"sentLabel",required:!1,type:"string"},{key:"loadingLabel",required:!1,type:"string"}],events:[{key:"send",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSendButton :sent="sent" :loading="loading" @send="onSend" />
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <HnButton label="重置" :disabled="!sent && !loading" @click="reset" />
+    </div>
+    <span>宿主状态：{{ sent ? "已发送（模拟回执）" : loading ? "发送中，等待模拟回执…" : "待发送" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSendButton, HnButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const sent = ref(false)
+const loading = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+const onSend = () => {
+  if (loading.value || sent.value) return
+  loading.value = true
+  if (timer) clearTimeout(timer)
+  timer = setTimeout(() => {
+    timer = undefined
+    if (!loading.value) return
+    loading.value = false
+    sent.value = true
+  }, 900)
+}
+const reset = () => {
+  if (timer) clearTimeout(timer)
+  timer = undefined
+  loading.value = false
+  sent.value = false
+}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDownloadButton",title:"下载进度环",group:"互动",platform:"Vue / uni H5 原生 button。环形进度用 conic-gradient 绘制：running 时按 value（0–100，越界夹取并四舍五入）填充强调色，环心显示百分比并配 aria-busy；done 显示对勾与「已完成」，error 显示「!」与失败文案；idle、done、error 状态点击都会 emit click，running 时 aria-disabled 且不触发。配 role=status 播报状态切换；键盘 Space / Enter 可用；prefers-reduced-motion 下去掉环呼吸、对勾弹出与错误摇晃。",error:"组件不做真实下载，也不会自行推进进度或变成完成：示例以 140ms 定时器模拟进度，真实项目请把下载任务的进度写入 value，按结果设置 state。running 期间点击不会 emit click，需要取消请在宿主侧另设操作入口；done / error 再点击会 emit click，由宿主决定重下或重试；value 非有限值时按 0% 显示。",props:[{key:"label",required:!1,type:"string"},{key:"value",required:!1,type:"number"},{key:"state",required:!1,type:'"idle" | "running" | "done" | "error"'},{key:"disabled",required:!1,type:"boolean"},{key:"runningLabel",required:!1,type:"string"},{key:"doneLabel",required:!1,type:"string"},{key:"errorLabel",required:!1,type:"string"}],events:[{key:"click",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDownloadButton :state="dl" :value="progress" @click="start" />
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <HnButton label="模拟失败" :disabled="dl !== 'running'" @click="fail" />
+      <HnButton label="重置" :disabled="dl === 'idle'" @click="reset" />
+    </div>
+    <span>宿主状态：{{ dl === "idle" ? "待下载" : dl === "running" ? "下载中" : dl === "done" ? "已完成" : "下载失败" }} · {{ progress }}%</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnDownloadButton, HnButton } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const dl = ref<"idle" | "running" | "done" | "error">("idle")
+const progress = ref(0)
+let timer: ReturnType<typeof setInterval> | undefined
+const start = () => {
+  if (dl.value === "running") return
+  if (timer) clearInterval(timer)
+  timer = undefined
+  progress.value = 0
+  dl.value = "running"
+  timer = setInterval(() => {
+    progress.value = Math.min(100, progress.value + 10)
+    if (progress.value >= 100) {
+      if (timer) clearInterval(timer)
+      timer = undefined
+      dl.value = "done"
+    }
+  }, 140)
+}
+const fail = () => {
+  if (dl.value !== "running") return
+  if (timer) clearInterval(timer)
+  timer = undefined
+  dl.value = "error"
+}
+const reset = () => {
+  if (timer) clearInterval(timer)
+  timer = undefined
+  progress.value = 0
+  dl.value = "idle"
+}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSwipeConfirm",title:"滑动确认",group:"互动",platform:"按住手柄向右拖到末端（约 97% 行程）松手即触发 confirm 并显示已确认，提前松手会弹回；默认 1600ms 后自动复位，reset-delay=0 时保持已确认，可用 Esc 或组件实例暴露的 reset() 复位。键盘：ArrowRight/Up 步进 10%，ArrowLeft/Down 回退，Home 回起点，End / Enter / 空格直接确认，Esc 复位。H5 在 onMounted 用原生 pointerdown/keydown 监听真实 DOM（绕开 uni-h5-vue 的标准化模板事件，原生 keydown 支持长按重复），window pointermove/pointerup/pointercancel 在松手、取消或卸载时清理；非 H5 保留模板 touch/keydown 兜底。",error:"组件只发出 confirm 事件，不代表删除、支付或发布成功；真实异步操作、防重复提交与结果反馈须由宿主处理，成功后调用 reset。disabled 或确认状态下不响应输入，disabled 会把已确认状态复位。",props:[{key:"label",required:!1,type:"string"},{key:"confirmedLabel",required:!1,type:"string"},{key:"hint",required:!1,type:"string"},{key:"resetDelay",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"confirm",required:!0,type:"[]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSwipeConfirm label="滑动确认" confirmed-label="已确认" :reset-delay="1600" @confirm="count++" />
+    <span role="status">确认次数：{{ count }} · 仅触发 confirm 事件，不执行真实提交</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSwipeConfirm } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const count = ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnElasticString",title:"弹弦",group:"互动",platform:"拖动弦线任意一点（上下拉动，横向拖动可换拨点），松手后以阻尼余弦振动约 2 秒并自动停下；H5 用 requestAnimationFrame，缺少 rAF 时退回定时器。H5 在 onMounted 用原生 pointerdown/keydown 监听舞台（绕开 uni-h5-vue 的标准化模板事件），window pointermove/pointerup/pointercancel 在松手 / 取消 / 卸载时清理，rAF、定时器与 resize 监听在停止 / 卸载时清理；非 H5 保留模板 touch/keydown 兜底。键盘聚焦后 ← → 选点，Home / End 到两端，空格 / 回车拨弦；另有“复位”按钮。prefers-reduced-motion 下松手立即回弹，不启动振动。",error:"仅 H5 能实测弦的像素宽度；非 H5 触控按估算宽度选点（可编译降级），键盘与复位不受影响。pluck 事件带 (index, amplitude) 供宿主读取，不代表任何真实声音或外部副作用；不要在组件卸载后依赖它。",props:[{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"pluck",required:!0,type:"[index: number, amplitude: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnElasticString label="弹弦" @pluck="count++" />
+    <span role="status">已拨动 {{ count }} 次 · 松手后弹簧会逐渐停下</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnElasticString } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const count = ref(0)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnDominoRow",title:"多米诺",group:"互动",platform:"整组骨牌是一个原生 button，带 aria-pressed 与「已立起 / 已倒下」状态文本，鼠标、触控、键盘 Space / Enter 均可切换。倒下时从左到右依次延迟 70ms，再按一次从右往左立起；纯 CSS transition + transition-delay，无计时器。count 可设 1–12（默认 7），change 事件回传倒下状态。",error:"减少动效时 transition 与延迟都被显式关闭，直接切到终态；disabled 时按钮不可点击且保持当前状态，不触发 change。count 超出 1–12 会被夹取。它只表达倒下 / 立起状态，不代替真实业务流程。",props:[{key:"count",required:!1,type:"number"},{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"change",required:!0,type:"[down: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnDominoRow label="七块骨牌" @change="log = $event ? '已倒下' : '已立起'" />
+    <span role="status">最新结果：{{ log }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnDominoRow } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const log = ref("已立起")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnScrubWave",title:"波形拖动",group:"互动",platform:"受控 v-model，取值为 0–100 整数。播放头前的波形条逐条点亮；点击或拖动波形任意位置即设置进度。H5 在 onMounted 用原生 pointerdown/keydown + window pointermove/up/cancel，以波形区真实宽度换算；非 H5 保留模板 touch/keydown 兜底。键盘：← → 步进 1，PageUp / PageDown 10，Home / End 到 0 / 100。role=slider 提供 aria-valuemin/max/now 与「时间 + 百分比」的 aria-valuetext；duration 默认 30 秒，仅用于读时显示，不播放音频。",error:"组件不播放、不暂停音频，也不会自行走时；进度必须由 v-model 回写，否则松开后回到父级传入值。bars 夹在 8–64（默认 32），窄屏自动收缩；要显示真实时长请把 duration 设为音频时长。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"number"},{key:"bars",required:!1,type:"number"},{key:"duration",required:!1,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnScrubWave label="波形拖动" v-model="value" :bars="32" :duration="30" />
+    <span role="status">当前位置：{{ value }}% · 约 {{ Math.round(value * 0.3) }} 秒 / 30 秒</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnScrubWave } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value = ref(35)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnSnapGrid",title:"吸附网格",group:"互动",platform:"modelValue 为从 0 起的格子索引（行优先），默认 3×3。H5 用指针把方块拖出后松手，按最近格吸附并回写；拖动时目标格高亮，越界有软阻尼。键盘聚焦方块后方向键逐格移动（到边不换行），Home 回到左上、End 去右下；role=status 朗读行/列。",error:"cols / rows 限制在 1–6，非法值回退 3；越界的 modelValue 只 clamp 显示、不回写。受控组件：只有宿主回写 v-model，落点才会保留。微信端没有指针拖动，仅静态编译与键盘退化路径，未做真机验证。",props:[{key:"modelValue",required:!1,type:"number"},{key:"cols",required:!1,type:"number"},{key:"rows",required:!1,type:"number"},{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnSnapGrid label="拖动方块，松手吸附最近格" v-model="cell" :cols="3" :rows="3" />
+    <span role="status">当前落点：第 {{ Math.floor(cell / 3) + 1 }} 行 · 第 {{ (cell % 3) + 1 }} 列 · 索引 {{ cell }}</span>
+    <button class="hx-inline" @click="cell = 0">回到左上角</button>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnSnapGrid } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const cell = ref(4)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnRadialMenu",title:"扇形菜单",group:"互动",platform:"主按钮是 56px 的 +，展开时两道横杠旋成 ×；4 个操作沿 198°–342° 拱形弹出，收回时逐项缩回。aria-expanded / aria-haspopup=menu 与 role=menu / menuitem 对应；展开后焦点进第一项，方向键 / Home / End / Tab 移动，Escape、点外部或选完后收起，Escape 与选择会把焦点送回主按钮。",error:"items 建议 2–4 项短标签；超过 6 项不会横向溢出但圆盘可能重叠。items 为空时主按钮禁用；选择只 emit select(key)，业务动作由宿主处理。微信端不处理指针外部关闭与方向键焦点，依赖原生按钮激活与 aria 属性，未真机验证。",props:[{key:"label",required:!1,type:"string"},{key:"items",required:!0,type:"{ key: string; label: string }[]"}],events:[{key:"select",required:!0,type:"[key: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnRadialMenu label="快捷操作" :items="actions" @select="pick" />
+    <span role="status">最近选择：{{ picked || "尚未选择" }}（{{ picks }} 次）</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnRadialMenu } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const actions = [
+  { key: "like", label: "喜欢" },
+  { key: "save", label: "收藏" },
+  { key: "share", label: "分享" },
+  { key: "delete", label: "删除" },
+]
+const picked = ref("")
+const picks = ref(0)
+function pick(key: string) {
+  picks.value += 1
+  const item = actions.find((action) => action.key === key)
+  picked.value = item ? item.label : key
+}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnStepTrack",title:"步骤条",group:"互动",platform:"modelValue 为从 0 起的步骤下标。轨道随当前步骤延伸；当前节点带放大描边与 aria-current=step，到达时弹起；已过节点打勾。可点任意节点跳到该步，或用「上一步 / 下一步」；进度条 role=progressbar 带 aria-valuenow / aria-valuetext，计数与当前步骤另有 role=status。",error:"steps 为空时显示「暂无步骤」并禁用导航；越界或非数字的 modelValue 只 clamp 显示、不回写。disabled 时节点与按钮都不可操作。长步骤名在窄屏自动换行，建议每项不超过 8 个字。",props:[{key:"label",required:!1,type:"string"},{key:"steps",required:!0,type:"string[]"},{key:"modelValue",required:!0,type:"number"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: number]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnStepTrack label="发布流程" :steps="steps" v-model="step" />
+    <span role="status">当前步骤：{{ steps[step] }}（第 {{ step + 1 }} / {{ steps.length }} 步）</span>
+    <button class="hx-inline" @click="step = 0">回到第一步</button>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnStepTrack } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const steps = ["选择方案", "填写信息", "确认细节", "完成"]
+const step = ref(1)
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnBreathOrb",title:"呼吸球",group:"互动",platform:"整周期 duration 默认 8 秒：4 秒吸气、4 秒呼气；圆球与光晕随吸气放大、呼气收回，中环与外环用 0.24s / 0.42s 延迟略微滞后。相位文本与 role=status 同步显示「吸气 / 呼气 / 已暂停」。点按圆球或外部按钮切换暂停；JS 定时器按 duration 重排，暂停时保留剩余时长，卸载时清理。phase 事件回传 inhale / exhale / paused。",error:"duration 限制 2–30 秒，非法值回退 8。系统 prefers-reduced-motion 时圆球静态、显示已暂停并停止计时。这只是节律放松练习，不构成医疗建议或疗效承诺；若感到不适请停止。",props:[{key:"paused",required:!1,type:"boolean"},{key:"duration",required:!1,type:"number"},{key:"label",required:!1,type:"string"}],events:[{key:"update:paused",required:!0,type:"[value: boolean]"},{key:"phase",required:!0,type:'[value: "inhale" | "exhale" | "paused"]'}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnBreathOrb v-model:paused="paused" @phase="phase = $event" />
+    <span role="status">当前相位：{{ phase === "paused" ? "已暂停" : phase === "exhale" ? "呼气" : "吸气" }}</span>
+    <button class="hx-inline" @click="paused = !paused">{{ paused ? "继续练习" : "暂停练习" }}</button>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnBreathOrb } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const paused = ref(false)
+const phase = ref("inhale")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnPullRing",title:"下拉刷新进度环",group:"互动",platform:"默认阈值 72px：下拉时列表跟手下移、进度环按比例画满，越过后箭头翻转并提示「松开即可刷新」，松手 emit refresh 并由宿主更新 :loading；loading 时环旋转、按钮禁用并显示刷新中。H5 用 pointer（鼠标 / 笔）与 touch 事件，微信端走 touch 事件与刷新按钮。键盘聚焦「刷新」按钮后 Enter / Space 触发；减少动效时关闭过渡与旋转。",error:"组件不拉取数据、不改列表，是否成功由宿主决定；宿主不传 :loading 时松手后只短暂提示「已请求刷新」。在插槽内的按钮 / 链接上起手不会触发下拉；阈值限制 32–180。H5 触屏向下拖列表会阻止页面滚动，向上或横向滑动不拦截。",props:[{key:"label",required:!1,type:"string"},{key:"threshold",required:!1,type:"number"},{key:"loading",required:!1,type:"boolean"}],events:[{key:"refresh",required:!0,type:"[]"}],slots:["default"],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnPullRing :loading="loading" @refresh="refresh">
+      <div class="hx-pullring-row">
+        <div class="hx-pullring-dot">01</div>
+        <div class="hx-pullring-rowtext">
+          <span class="hx-pullring-rowtitle">设计评审 · 周四 14:00</span>
+          <span class="hx-pullring-rowmeta">会议室 A · 5 人 · 待确认</span>
+        </div>
+      </div>
+      <div class="hx-pullring-row">
+        <div class="hx-pullring-dot">02</div>
+        <div class="hx-pullring-rowtext">
+          <span class="hx-pullring-rowtitle">发布清单 · 待确认 3 项</span>
+          <span class="hx-pullring-rowmeta">负责人：林晓 · 今天 18:00 前</span>
+        </div>
+      </div>
+      <div class="hx-pullring-row">
+        <div class="hx-pullring-dot">03</div>
+        <div class="hx-pullring-rowtext">
+          <span class="hx-pullring-rowtitle">周报草稿 · 已保存 09:20</span>
+          <span class="hx-pullring-rowmeta">覆盖 12 月 20 日 – 12 月 26 日</span>
+        </div>
+      </div>
+    </HnPullRing>
+    <span role="status">已触发刷新 {{ refreshes }} 次{{ loading ? " · 刷新中…" : "" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnPullRing } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const loading = ref(false)
+const refreshes = ref(0)
+function refresh() {
+  if (loading.value) return
+  loading.value = true
+  refreshes.value += 1
+  setTimeout(() => {
+    loading.value = false
+  }, 900)
+}
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnMagnetGrid",title:"磁吸点阵",group:"互动",platform:"H5 用 Pointer Events 与 requestAnimationFrame 跟随指针；鼠标移出立即回弹，触屏抬指后短暂停留再回弹。点击与辅助技术激活从中心波动，方向键移动虚拟指针（Home 归位）。rows/cols 钳制在 2–10，CSS 网格随宽度收缩，320px 不溢出；减少动效时点阵保持静止。",error:"rows 与 cols 传非数字或越界值时回退或钳制到 2–10；禁用时忽略指针与键盘。虚拟指针只在获得焦点时可用，指针离开、Esc 或失焦后回到静止态；组件不向外发状态事件，示例以内部状态文本反馈。",props:[{key:"rows",required:!1,type:"number"},{key:"cols",required:!1,type:"number"},{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnMagnetGrid label="磁吸点阵" :rows="5" :cols="7" />
+    <span>移动指针或点击点阵吸引圆点，离开后回弹；聚焦后可用方向键移动虚拟指针，Esc 释放，空格或回车从中心波动。</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnMagnetGrid } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnJellyCube",title:"果冻方块",group:"互动",platform:"H5 用 Pointer Events 与指针捕获：拖动时沿位移方向拉伸、垂直方向压扁，松手用弹性缓动与挤压关键帧回弹；再次抓住回弹中的方块会从当前位置继续拖。方向键连续推动最多偏移 44px，松手后回位。状态文本实时显示拖动中 / 按键推动中 / 回弹中。",error:"位置只在组件内部，不会提交或保存；减少动效时拖动直接跟随、松手立即归位，方向键改为直接移动并停留，需按 Home 或回车归位。禁用时忽略指针与键盘操作。",props:[{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnJellyCube label="果冻方块" />
+    <span>按住方块拖动，或聚焦后按方向键推动；松手带弹性回弹到中央，Home 立即归位，回车或空格向上弹一下。</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnJellyCube } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnHueOrbit",title:"色轮",group:"互动",platform:"真实色相选择器：饱和度固定 70%、亮度固定 55%，点击或拖动环形色块、或按方向键调色相（方向键 1°，Shift+方向键 10°，PageUp/PageDown 15°，Home/End 到 0°/359°），输出小写 #rrggbb。仅当 hex 实际变化时才触发 update:modelValue；外部传入 #rgb/#rrggbb 会同步旋钮与中心色块，非法或空值回退到 270° 默认色相。",error:"只选色相，不修改饱和度与亮度；若父级没有回写新值，旋钮与色块仍显示本次选择，但不会自动纠正父级数据。灰色外部值没有色相，旋钮停在 270°；外部改成非规范 hex 时只做显示归一化，不会自动 emit。",props:[{key:"label",required:!0,type:"string"},{key:"modelValue",required:!0,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"update:modelValue",required:!0,type:"[value: string]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnHueOrbit label="主题色" v-model="value" />
+    <span>当前颜色：{{ value }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnHueOrbit } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const value = ref("#7c5cff")
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnMergeDrops",title:"融合水滴",group:"互动",platform:"一颗大水滴与两颗小水滴（54px / 44px 触控目标）：H5 用 Pointer Events 拖动任意水滴并钳制在画板内；小水滴进入大水滴的融合距离后即合并（大水滴随融合数量放大），靠近但未接触时两滴之间会显示一条随距离变浓的水桥。键盘可聚焦水滴后用方向键移动、回车吸附；「全部融合」与「还原水滴」按钮在各端都可用。merge 事件在「是否已有融合」翻转时触发。",error:"只做三滴的融合演示，不持久化位置或结果；融合后小水滴不再可聚焦，焦点会移到大水滴，还原后恢复。减少动效时去掉缩放与水桥过渡，融合即时生效。拖拽使用指针捕获，若指针被系统取消则不会触发融合。",props:[{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[{key:"merge",required:!0,type:"[merged: boolean]"}],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnMergeDrops label="融合水滴" @merge="onMerge" />
+    <span>最近一次 merge 事件：{{ merged ? "已融合" : "已分开" }}</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { ref } from "vue"
+import { HnMergeDrops } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+
+const merged = ref(false)
+function onMerge(v: boolean) { merged.value = v }
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`},{name:"HnRipplePad",title:"涟漪画板",group:"互动",platform:"H5 用 Pointer Events：按下出现种子圆点并随按住时长放大，松手按按压时长决定涟漪大小（约 1 秒达到最大），每次荡开三圈并自动淡出；最多同时保留 12 圈，超出丢弃最早的一圈。原生 button 支持空格或回车从中心触发；清空会释放所有定时器并重置状态文本。",error:"涟漪只是视觉反馈，不对应真实数据或销毁操作；禁用时按钮不可聚焦也不响应。减少动效时不扩散，只在落点显示约 260ms 的静态圆环；快速连点可能提前淘汰最早的涟漪环，但状态栏的累计道数仍保留到清空。",props:[{key:"label",required:!1,type:"string"},{key:"disabled",required:!1,type:"boolean"}],events:[],slots:[],code:`<template>
+  <div class="hx-root demo-stack" :class="{ 'hx-dark': dark }">
+    <HnRipplePad label="涟漪画板" />
+    <span>在画板上轻点或按住后松手，涟漪会从落点扩散并自动消失；「清空涟漪」可随时重置。聚焦画板后按空格或回车从中心触发。</span>
+  </div>
+</template>
+<script setup lang="ts">
+import { HnRipplePad } from "@vunojs/vue"
+defineProps<{ dark?: boolean }>()
+<\/script>
+<style scoped>
+.demo-stack { display: flex; flex-direction: column; gap: 12px; background: var(--hn-surface); }
+</style>`}],Ja=v({__name:"DemoButton",props:{dark:{type:Boolean}},setup(o){const e=k(0),t=k(!1);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{primary:"",label:"新建项目",onClick:a[0]||(a[0]=s=>e.value++)}),d(n($),{disabled:"",label:"暂不可用"}),i("span",null,"已点击 "+y(e.value)+" 次",1),d(n($),{variant:"copy",label:"复制链接",copied:t.value,onClick:a[1]||(a[1]=s=>t.value=!t.value)},null,8,["copied"]),i("span",null,y(t.value?"已复制状态已显示":"点击查看复制反馈"),1)],2))}}),f=(o,e)=>{const t=o.__vccOpts||o;for(const[r,a]of e)t[r]=a;return t},Xa=f(Ja,[["__scopeId","data-v-d26602e4"]]),Za=v({__name:"DemoTag",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(M),{label:"草稿"}),d(n(M),{kind:"success",label:"已发布"}),d(n(M),{kind:"error",label:"发布失败"})],2))}}),Qa=f(Za,[["__scopeId","data-v-5133944c"]]),et=v({__name:"DemoInput",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=k("");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Z),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),label:"项目名称",placeholder:"输入项目名称",limit:20,required:""},null,8,["modelValue"]),i("span",null,"已输入 "+y(e.value.length)+" 个字符",1),i("button",{class:"hx-inline",onClick:a[1]||(a[1]=s=>t.value=e.value)},"读取当前值"),i("span",null,"提交值："+y(t.value||"—"),1)],2))}}),at=f(et,[["__scopeId","data-v-02813647"]]),tt=v({__name:"DemoSelect",props:{dark:{type:Boolean}},setup(o){const e=k([]),t=k("随笔"),r=["随笔","摄像","旅行","摄影"];return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(E),{modelValue:t.value,"onUpdate:modelValue":s[0]||(s[0]=g=>t.value=g),label:"分类",options:r,searchable:""},null,8,["modelValue"]),d(n(E),{modelValue:e.value,"onUpdate:modelValue":s[1]||(s[1]=g=>e.value=g),multiple:"",label:"多个分类",options:r},null,8,["modelValue"])],2))}}),rt=f(tt,[["__scopeId","data-v-97328b62"]]),lt=v({__name:"DemoDatePicker",props:{dark:{type:Boolean}},setup(o){const e=k("2028-02-29"),t=k(["2028-02-16","2028-02-29"]);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(N),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),label:"发布日期"},null,8,["modelValue"]),d(n(N),{modelValue:t.value,"onUpdate:modelValue":a[1]||(a[1]=s=>t.value=s),label:"统计周期",range:"",min:"2028-02-01",max:"2028-03-31"},null,8,["modelValue"])],2))}}),st=f(lt,[["__scopeId","data-v-be800e11"]]),ot=v({__name:"DemoRadio",props:{dark:{type:Boolean}},setup(o){const e=k("中"),t=["低","中","高"];return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Q),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),label:"优先级",options:t},null,8,["modelValue"])],2))}}),nt=f(ot,[["__scopeId","data-v-d7cdb983"]]),dt=v({__name:"DemoCheckbox",props:{dark:{type:Boolean}},setup(o){const e=k(["设计"]),t=["设计","开发","归档"],r=["归档"];return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(te),{modelValue:e.value,"onUpdate:modelValue":s[0]||(s[0]=g=>e.value=g),label:"项目标签",options:t,"disabled-options":r},null,8,["modelValue"])],2))}}),it=f(dt,[["__scopeId","data-v-1b1f2df6"]]),ut=v({__name:"DemoSwitch",props:{dark:{type:Boolean}},setup(o){const e=k(!0),t=k(!0);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(T),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),label:"更新提醒"},null,8,["modelValue"]),i("span",null,y(e.value?"已开启":"已关闭"),1),a[2]||(a[2]=i("span",{class:"hx-muted"},"墨滴变体",-1)),d(n(T),{variant:"ink",modelValue:t.value,"onUpdate:modelValue":a[1]||(a[1]=s=>t.value=s),label:"墨滴提醒"},null,8,["modelValue"]),i("span",null,y(t.value?"墨滴已开启":"墨滴已关闭"),1)],2))}}),pt=f(ut,[["__scopeId","data-v-14192495"]]),ct=v({__name:"DemoForm",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=k("");function r(){t.value="已提交 "+e.value.trim()}function a(){e.value="",t.value=""}return(s,g)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(re),{label:"新建项目",invalid:!e.value.trim(),onReset:a,onSubmit:r},{default:H(()=>[d(n(Z),{modelValue:e.value,"onUpdate:modelValue":g[0]||(g[0]=_=>e.value=_),required:"",label:"项目名称"},null,8,["modelValue"])]),_:1},8,["invalid"]),i("span",null,y(t.value),1)],2))}}),mt=f(ct,[["__scopeId","data-v-dc221e6d"]]),kt=v({__name:"DemoDialog",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=k("");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"发布项目",primary:"",onClick:a[0]||(a[0]=s=>e.value=!0)}),d(n(le),{modelValue:e.value,"onUpdate:modelValue":a[1]||(a[1]=s=>e.value=s),title:"确认发布",onConfirm:a[2]||(a[2]=s=>t.value="已发布"),onCancel:a[3]||(a[3]=s=>t.value="已取消")},{default:H(()=>[...a[4]||(a[4]=[P("发布后其他成员可见。",-1)])]),_:1},8,["modelValue"]),i("span",null,y(t.value),1)],2))}}),vt=f(kt,[["__scopeId","data-v-9d4c17be"]]),ft={key:0},yt=v({__name:"DemoPopup",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=k("");function r(a){t.value=["已选择项目详情","已选择成员管理"][a],e.value=!1}return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"更多操作",onClick:s[0]||(s[0]=g=>e.value=!0)}),d(n(se),{modelValue:e.value,"onUpdate:modelValue":s[3]||(s[3]=g=>e.value=g),position:"bottom",title:"项目操作"},{default:H(()=>[d(n($),{label:"查看项目详情",onClick:s[1]||(s[1]=g=>r(0))}),d(n($),{label:"管理成员",onClick:s[2]||(s[2]=g=>r(1))})]),_:1},8,["modelValue"]),t.value?(l(),u("span",ft,y(t.value),1)):p("v-if",!0)],2))}}),gt=f(yt,[["__scopeId","data-v-cbd13821"]]),bt=v({__name:"DemoToast",props:{dark:{type:Boolean}},setup(o){const e=k("");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"显示提示",onClick:r[0]||(r[0]=a=>e.value="已保存草稿")}),d(n(oe),{modelValue:e.value,"onUpdate:modelValue":r[1]||(r[1]=a=>e.value=a),kind:"success",duration:2e3},null,8,["modelValue"])],2))}}),xt=f(bt,[["__scopeId","data-v-8bbf1076"]]),ht=v({__name:"DemoLoading",props:{dark:{type:Boolean}},setup(o){const e=k(!0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(T),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),label:"显示加载提示"},null,8,["modelValue"]),d(n(ne),{active:e.value,label:"正在获取项目"},null,8,["active"])],2))}}),_t=f(ht,[["__scopeId","data-v-b34210bd"]]),qt=v({__name:"DemoTable",props:{dark:{type:Boolean}},setup(o){const e=k([]),t=k("未选择"),r=[{key:"name",label:"项目名称"}],a=[{id:"A1",name:"春日手账"},{id:"B2",name:"拾光日历"}];return(s,g)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(de),{label:"项目列表",columns:r,rows:a,selectable:"","checked-ids":e.value,"onUpdate:checkedIds":g[0]||(g[0]=_=>e.value=_),onSelect:g[1]||(g[1]=_=>t.value=_)},null,8,["checked-ids"]),i("span",null,"已选 "+y(e.value.length)+" 项，查看编号 "+y(t.value),1)],2))}}),Ht=f(qt,[["__scopeId","data-v-fc989a46"]]),$t=v({__name:"DemoPagination",props:{dark:{type:Boolean}},setup(o){const e=k(1),t=k(5),r=[5,10,20];return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ie),{modelValue:e.value,"onUpdate:modelValue":s[0]||(s[0]=g=>e.value=g),"page-size":t.value,"onUpdate:pageSize":s[1]||(s[1]=g=>t.value=g),total:38,sizes:r},null,8,["modelValue","page-size"])],2))}}),Vt=f($t,[["__scopeId","data-v-2f237765"]]),Dt=v({__name:"DemoEmpty",props:{dark:{type:Boolean}},setup(o){const e=k(!0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[e.value?(l(),m(n(A),{key:0,error:"",label:"加载失败",action:"重新加载",onAction:r[0]||(r[0]=a=>e.value=!1)})):(l(),m(n(A),{key:1,label:"暂无项目"}))],2))}}),wt=f(Dt,[["__scopeId","data-v-befac937"]]),Pt={key:1},St=v({__name:"DemoSkeleton",props:{dark:{type:Boolean}},setup(o){const e=k(!0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(T),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),label:"模拟加载"},null,8,["modelValue"]),e.value?(l(),m(n(ue),{key:0,rows:3,label:"加载项目"})):(l(),u("span",Pt,"春日手账"))],2))}}),Bt=f(St,[["__scopeId","data-v-e59e9745"]]),It={class:"hx-space",style:{gap:"14px","align-items":"center"}},Ct=v({__name:"DemoIcon",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[i("div",It,[d(n(x),{name:"search",label:"搜索",size:28,"stroke-width":2}),d(n(x),{name:"home"}),d(n(x),{name:"user"}),d(n(x),{name:"users"}),d(n(x),{name:"settings"}),d(n(x),{name:"menu"}),d(n(x),{name:"layout-grid"}),d(n(x),{name:"list"}),d(n(x),{name:"plus"}),d(n(x),{name:"minus"}),d(n(x),{name:"pencil"}),d(n(x),{name:"trash-2"}),d(n(x),{name:"download"}),d(n(x),{name:"upload"}),d(n(x),{name:"calendar"}),d(n(x),{name:"clock"}),d(n(x),{name:"bell"}),d(n(x),{name:"mail"}),d(n(x),{name:"lock"}),d(n(x),{name:"eye"}),d(n(x),{name:"image"}),d(n(x),{name:"play"}),d(n(x),{name:"pause"}),d(n(x),{name:"heart"}),d(n(x),{name:"star"}),d(n(x),{name:"circle-check"}),d(n(x),{name:"triangle-alert"}),d(n(x),{name:"info"}),d(n(x),{name:"external-link"}),d(n(x),{name:"link"})]),t[0]||(t[0]=i("span",null,"Vuno 自研原创线性图标：24×24 视框、2px 圆角描边；210 个图标分 8 组，并保留 21 个旧名称别名。",-1))],2))}}),jt=f(Ct,[["__scopeId","data-v-c2b1e76d"]]),Tt={style:{display:"flex","flex-wrap":"wrap","align-items":"flex-end",gap:"18px 22px"}},Rt={style:{display:"flex","flex-direction":"column","align-items":"center",gap:"8px"}},Mt={style:{display:"flex","flex-direction":"column","align-items":"center",gap:"8px"}},Ut={style:{display:"flex","flex-direction":"column","align-items":"center",gap:"8px"}},Lt={style:{display:"flex","flex-direction":"column","align-items":"center",gap:"8px"}},zt={style:{display:"flex","flex-direction":"column","align-items":"center",gap:"8px"}},Et={style:{display:"flex","flex-direction":"column","align-items":"center",gap:"8px"}},Nt=v({__name:"DemoMotionIcon",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[i("div",Tt,[i("div",Rt,[d(n(B),{name:"paper-fold",size:52,color:"var(--hn-accent)"}),t[0]||(t[0]=i("span",null,"纸张折叠",-1))]),i("div",Mt,[d(n(B),{name:"tide-ring",size:52,color:"var(--hn-accent)"}),t[1]||(t[1]=i("span",null,"潮环",-1))]),i("div",Ut,[d(n(B),{name:"pixel-snake",size:52,color:"var(--hn-accent)"}),t[2]||(t[2]=i("span",null,"方阵蛇",-1))]),i("div",Lt,[d(n(B),{name:"orbit-pair",size:52,color:"var(--hn-accent)"}),t[3]||(t[3]=i("span",null,"双星绕行",-1))]),i("div",zt,[d(n(B),{name:"sand-turn",size:52,color:"var(--hn-accent)"}),t[4]||(t[4]=i("span",null,"翻转沙漏",-1))]),i("div",Et,[d(n(B),{name:"draft-card",size:52,color:"var(--hn-accent)"}),t[5]||(t[5]=i("span",null,"文稿骨架",-1))])]),t[6]||(t[6]=i("span",null,"18 个原创动效图标，与 210 个静态 HnIcon 分开；这里展示 6 个，完整画廊见官网「动效图标」。",-1))],2))}}),At=f(Nt,[["__scopeId","data-v-b3c141b2"]]),Ft=v({__name:"DemoTypography",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(F),{kind:"title"},{default:H(()=>[...t[0]||(t[0]=[P("每周摘要",-1)])]),_:1}),d(n(F),{lines:1,expandable:""},{default:H(()=>[...t[1]||(t[1]=[P("本周有四项交付计划需要确认。请在周五之前核对排期、负责人和上线计划，完成后通知所有项目成员参加评审。",-1)])]),_:1})],2))}}),Ot=f(Ft,[["__scopeId","data-v-9e0b475a"]]),Gt=v({__name:"DemoLink",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(O),{href:"https://vunojs.com",label:"访问网站",external:""}),d(n(O),{href:"javascript:void(0)",label:"无效地址"})],2))}}),Yt=f(Gt,[["__scopeId","data-v-be83c88e"]]),Kt=v({__name:"DemoDivider",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(R),{label:"今天"}),d(n(R),{gap:8})],2))}}),Wt=f(Kt,[["__scopeId","data-v-924e99b7"]]),Jt=v({__name:"DemoSpace",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(pe),{gap:12},{default:H(()=>[...t[0]||(t[0]=[i("span",null,"设计",-1),i("span",null,"开发",-1),i("span",null,"交付",-1)])]),_:1})],2))}}),Xt=f(Jt,[["__scopeId","data-v-823df35c"]]),Zt=v({__name:"DemoGrid",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ce),{columns:3,cells:[{key:"a",label:"项目",span:2},{key:"b",label:"状态"}]})],2))}}),Qt=f(Zt,[["__scopeId","data-v-7a8bace0"]]),er=v({__name:"DemoContainer",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(me),{width:460},{default:H(()=>[...t[0]||(t[0]=[P("居中的阅读区",-1)])]),_:1})],2))}}),ar=f(er,[["__scopeId","data-v-2f8613b2"]]),tr=v({__name:"DemoCard",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ke),{title:"项目周报",description:"更新于周一"},{actions:H(()=>[...t[0]||(t[0]=[i("span",null,"草稿",-1)])]),default:H(()=>[t[1]||(t[1]=i("span",null,"本周完成组件中心验收。",-1))]),_:1})],2))}}),rr=f(tr,[["__scopeId","data-v-6ce9ca06"]]),lr=v({__name:"DemoSidebar",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ve),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),title:"目录"},{default:H(()=>[...r[1]||(r[1]=[i("span",null,"项目概览",-1),i("span",null,"成员管理",-1)])]),_:1},8,["modelValue"])],2))}}),sr=f(lr,[["__scopeId","data-v-3071a023"]]),or=v({__name:"DemoResponsive",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(fe),{only:void 0},{narrow:H(()=>[...t[0]||(t[0]=[P("紧凑模式",-1)])]),default:H(()=>[t[1]||(t[1]=i("span",null,"宽屏模式",-1))]),_:1})],2))}}),nr=f(or,[["__scopeId","data-v-4f036130"]]),dr=v({__name:"DemoSplitter",props:{dark:{type:Boolean}},setup(o){const e=k(35);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ye),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a)},{first:H(()=>[P("目录 "+y(e.value)+"%",1)]),default:H(()=>[r[1]||(r[1]=i("span",null,"文档内容",-1))]),_:1},8,["modelValue"])],2))}}),ir=f(dr,[["__scopeId","data-v-7cd064f3"]]),ur=v({__name:"DemoSlider",props:{dark:{type:Boolean}},setup(o){const e=k([20,70]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ge),{label:"预算范围",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),step:5,ticks:[0,50,100]},null,8,["modelValue"])],2))}}),pr=f(ur,[["__scopeId","data-v-e17c22f6"]]),cr=v({__name:"DemoInputNumber",props:{dark:{type:Boolean}},setup(o){const e=k(0),t=k("");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(be),{label:"人数",modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),min:0,max:10},null,8,["modelValue"]),i("button",{class:"hx-inline",onClick:a[1]||(a[1]=s=>t.value=String(e.value??""))},"读取当前值"),i("span",null,"提交值："+y(t.value||"—"),1)],2))}}),mr=f(cr,[["__scopeId","data-v-1ba6333b"]]),kr=v({__name:"DemoTextarea",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=k("");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(xe),{label:"描述",modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),limit:120,"auto-height":""},null,8,["modelValue"]),i("button",{class:"hx-inline",onClick:a[1]||(a[1]=s=>t.value=e.value)},"读取当前值"),i("span",null,"提交值："+y(t.value||"—"),1)],2))}}),vr=f(kr,[["__scopeId","data-v-dca7c9d1"]]),fr=v({__name:"DemoRating",props:{dark:{type:Boolean}},setup(o){const e=k(3.5),t=k(2);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(G),{label:"体验",modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),half:"",clearable:""},null,8,["modelValue"]),a[2]||(a[2]=i("span",{class:"hx-muted"},"石子变体",-1)),d(n(G),{variant:"pebble",label:"石子评分",modelValue:t.value,"onUpdate:modelValue":a[1]||(a[1]=s=>t.value=s)},null,8,["modelValue"])],2))}}),yr=f(fr,[["__scopeId","data-v-0262a16f"]]),gr=v({__name:"DemoSegmented",props:{dark:{type:Boolean}},setup(o){const e=k("列表");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(he),{label:"视图",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),options:["列表","看板","日历"]},null,8,["modelValue"])],2))}}),br=f(gr,[["__scopeId","data-v-f15a8827"]]),xr=v({__name:"DemoTimePicker",props:{dark:{type:Boolean}},setup(o){const e=k("09:30");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(_e),{label:"开始时间",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),step:15,min:"09:00",max:"18:00"},null,8,["modelValue"])],2))}}),hr=f(xr,[["__scopeId","data-v-fdeab4ca"]]),_r=v({__name:"DemoCalendar",props:{dark:{type:Boolean}},setup(o){const e=k("2028-02-29");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(qe),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),marks:["2028-02-29"]},null,8,["modelValue"])],2))}}),qr=f(_r,[["__scopeId","data-v-2fa4528b"]]),Hr=v({__name:"DemoYearMonthPicker",props:{dark:{type:Boolean}},setup(o){const e=k("2028-02");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(He),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),min:"2027-08",max:"2029-09"},null,8,["modelValue"])],2))}}),$r=f(Hr,[["__scopeId","data-v-83d3ed31"]]),Vr={role:"status"},Dr=v({__name:"DemoOtpInput",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=k(!1);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($e),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),length:4,label:"短信验证码",hint:"演示：输入任意 4 位数字",onComplete:a[1]||(a[1]=s=>t.value=!0)},null,8,["modelValue"]),i("span",Vr,y(e.value?"已输入 "+e.value.length+" / 4 位":"请输入验证码")+y(t.value?" · 已完成":""),1)],2))}}),wr=f(Dr,[["__scopeId","data-v-bb6b7eb1"]]),Pr=v({__name:"DemoTree",props:{dark:{type:Boolean}},setup(o){const e=k(["b"]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ve),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),nodes:[{key:"a",label:"设计",children:[{key:"b",label:"视觉"},{key:"c",label:"交互"}]}]},null,8,["modelValue"])],2))}}),Sr=f(Pr,[["__scopeId","data-v-926351af"]]),Br=v({__name:"DemoBadge",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(De),{value:126},{default:H(()=>[...t[0]||(t[0]=[i("span",null,"未读消息",-1)])]),_:1})],2))}}),Ir=f(Br,[["__scopeId","data-v-6806e333"]]),Cr=v({__name:"DemoAvatar",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(we),{name:"林青",size:48})],2))}}),jr=f(Cr,[["__scopeId","data-v-b6ea9bdf"]]),Tr=v({__name:"DemoList",props:{dark:{type:Boolean}},setup(o){const e=k([{key:"0",title:"验收项目"}]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Pe),{items:e.value,more:e.value.length<3,onMore:r[0]||(r[0]=a=>e.value.push({key:String(e.value.length),title:"新任务"}))},null,8,["items","more"])],2))}}),Rr=f(Tr,[["__scopeId","data-v-4efcd9f5"]]),Mr=v({__name:"DemoDescriptions",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Se),{items:[{label:"负责人",value:"陈明"},{label:"任务数",value:0},{label:"备注",span:2}]})],2))}}),Ur=f(Mr,[["__scopeId","data-v-ffd122f2"]]),Lr=v({__name:"DemoStatistic",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Be),{label:"本月访问量",value:13268,trend:12.5})],2))}}),zr=f(Lr,[["__scopeId","data-v-24618dec"]]),Er=v({__name:"DemoTimeline",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ie),{items:[{key:"1",time:"09:00",title:"提交申请"},{key:"2",time:"10:30",title:"完成审核",status:"通过"}]})],2))}}),Nr=f(Er,[["__scopeId","data-v-a7b23614"]]),Ar=v({__name:"DemoCollapse",props:{dark:{type:Boolean}},setup(o){const e=k([]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ce),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),items:[{key:"a",title:"支持平台",content:"Vue 3、H5、微信小程序"}]},null,8,["modelValue"])],2))}}),Fr=f(Ar,[["__scopeId","data-v-dab5a9e2"]]),Or=v({__name:"DemoProgress",props:{dark:{type:Boolean}},setup(o){const e=k(64);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Y),{label:"完成进度",value:75,threshold:70}),r[1]||(r[1]=i("span",{class:"hx-muted"},"潮汐变体",-1)),d(n(Y),{variant:"tide",label:"潮汐进度",value:e.value,threshold:80},null,8,["value"]),d(n($),{label:"设为 100%",onClick:r[0]||(r[0]=a=>e.value=100)})],2))}}),Gr=f(Or,[["__scopeId","data-v-61ff039c"]]),Yr=v({__name:"DemoVirtualList",props:{dark:{type:Boolean}},setup(o){const e=Array.from({length:1e3},(t,r)=>({key:String(r),label:"项目 "+(r+1)}));return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(je),{items:n(e),height:176},null,8,["items"])],2))}}),Kr=f(Yr,[["__scopeId","data-v-5a6bb266"]]),Wr=v({__name:"DemoImage",props:{dark:{type:Boolean}},setup(o){const e=k("data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8dcaff"/><stop offset="1" stop-color="#ffedce"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h600v300H0z"/><circle cx="390" cy="124" r="54" fill="#fff6da"/><path fill="#78a5cc" d="M0 140L90 99 240 150 300 118 470 160 600 110V300H0z"/><path fill="#396b9a" d="M0 180L124 120 360 200 600 132V300H0z"/><path fill="#82bdce" d="M0 192H600V300H0z"/><path fill="#214975" d="M0 165L210 242 0 290ZM600 150L340 260 600 300Z"/></svg>'));return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(K),{src:e.value,alt:"湖畔日出",ratio:2},null,8,["src"]),r[0]||(r[0]=i("span",null,"图片加载失败时",-1)),d(n(K),{src:"",alt:"缺失的封面",ratio:4})],2))}}),Jr=f(Wr,[["__scopeId","data-v-2c852e96"]]),Xr=v({__name:"DemoWatermark",props:{dark:{type:Boolean}},setup(o){const e=k("Vuno JS · 内部资料");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Te),{content:e.value},{default:H(()=>[...r[1]||(r[1]=[i("div",{class:"hx-card",style:{padding:"24px","min-height":"120px"}},[i("span",null,"交付资料 · 内部预览")],-1)])]),_:1},8,["content"]),d(n($),{label:"更换水印",onClick:r[0]||(r[0]=a=>e.value="仅限项目组 · 2026-12")}),i("span",null,"当前："+y(e.value),1)],2))}}),Zr=f(Xr,[["__scopeId","data-v-928a2b26"]]),Qr=v({__name:"DemoNotification",props:{dark:{type:Boolean}},setup(o){const e={key:"done",title:"保存完成",message:"草稿已保留",duration:5e3},t=k([e]);function r(){t.value=[{...e}]}return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"显示通知",onClick:r}),i("span",null,"通知队列 · "+y(t.value.length),1),d(n(Re),{items:t.value,onClose:s[0]||(s[0]=g=>t.value=t.value.filter(_=>_.key!==g))},null,8,["items"])],2))}}),el=f(Qr,[["__scopeId","data-v-ee4c8bd4"]]),al=v({__name:"DemoDrawer",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=["全部成员","林晓","陈雨"],r=k(t[0]),a=k(r.value);function s(){a.value=r.value,e.value=!0}function g(){r.value=a.value,e.value=!1}return(_,q)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"打开抽屉",onClick:s}),i("span",null,"负责人 · "+y(r.value),1),d(n(Me),{title:"筛选项目",modelValue:e.value,"onUpdate:modelValue":q[1]||(q[1]=V=>e.value=V)},{default:H(()=>[d(n(Q),{label:"负责人",options:t,modelValue:a.value,"onUpdate:modelValue":q[0]||(q[0]=V=>a.value=V)},null,8,["modelValue"]),d(n($),{primary:"",label:"应用筛选",onClick:g})]),_:1},8,["modelValue"])],2))}}),tl=f(al,[["__scopeId","data-v-e551c158"]]),rl=v({__name:"DemoPopconfirm",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ue),{label:"删除草稿",message:"确认删除？",danger:"",onConfirmed:r[0]||(r[0]=a=>e.value=!0)})],2))}}),ll=f(rl,[["__scopeId","data-v-85a17e08"]]),sl=v({__name:"DemoAlert",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Le),{title:"同步提醒",message:"离线时只保留本地草稿。",closable:""})],2))}}),ol=f(sl,[["__scopeId","data-v-b1e0bc73"]]),nl=v({__name:"DemoResult",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ze),{title:"无法读取",status:"error",action:"重试",onAction:r[0]||(r[0]=a=>e.value++)}),i("span",null,"尝试 "+y(e.value)+" 次",1),d(n(R),{gap:4})],2))}}),dl=f(nl,[["__scopeId","data-v-168ba457"]]),il=v({__name:"DemoTooltip",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ee),{label:"保留时长",content:"默认保留最近七天的操作记录。"})],2))}}),ul=f(il,[["__scopeId","data-v-dc2215ba"]]),pl=v({__name:"DemoPopover",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ne),{label:"查看详情"},{default:H(()=>[...t[0]||(t[0]=[P("本周计划完成三次交付。",-1)])]),_:1})],2))}}),cl=f(pl,[["__scopeId","data-v-2f399e02"]]),ml=v({__name:"DemoTour",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"开始引导",onClick:r[0]||(r[0]=a=>e.value=!0)}),d(n(Ae),{modelValue:e.value,"onUpdate:modelValue":r[1]||(r[1]=a=>e.value=a),steps:[{title:"创建项目",message:"填写名称"},{title:"完成",message:"保存草稿"}]},null,8,["modelValue"])],2))}}),kl=f(ml,[["__scopeId","data-v-fab8f288"]]),vl=v({__name:"DemoMenu",props:{dark:{type:Boolean}},setup(o){const e=[{key:"a",label:"项目",icon:"folder"},{key:"b",label:"成员",icon:"users"}],t=k("a");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Fe),{modelValue:t.value,"onUpdate:modelValue":a[0]||(a[0]=s=>t.value=s),items:e},null,8,["modelValue"])],2))}}),fl=f(vl,[["__scopeId","data-v-1fa25b47"]]),yl=v({__name:"DemoTabs",props:{dark:{type:Boolean}},setup(o){const e=[{key:"a",label:"项目"},{key:"b",label:"成员"}],t=k("a"),r=[{key:"a",label:"全部"},{key:"b",label:"进行中"},{key:"c",label:"已完成"}],a=k("a");return(s,g)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(W),{id:"leaf-sample",variant:"leaf",modelValue:a.value,"onUpdate:modelValue":g[0]||(g[0]=_=>a.value=_),items:r},null,8,["modelValue"]),d(n(W),{id:"sample",modelValue:t.value,"onUpdate:modelValue":g[1]||(g[1]=_=>t.value=_),items:e,keep:""},null,8,["modelValue"])],2))}}),gl=f(yl,[["__scopeId","data-v-f5812883"]]),bl=v({__name:"DemoBreadcrumb",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Oe),{items:["首页","项目","成员","详情"],max:3,onSelect:r[0]||(r[0]=a=>e.value=a)})],2))}}),xl=f(bl,[["__scopeId","data-v-fb0e7ff4"]]),hl=v({__name:"DemoSteps",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ge),{items:["填写","确认","完成"],current:1})],2))}}),_l=f(hl,[["__scopeId","data-v-90be22ff"]]),ql=v({__name:"DemoAnchor",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ye),{items:[{id:"overview",label:"概览"}]}),t[0]||(t[0]=i("div",{id:"overview"},"项目概览",-1)),d(n(R),{gap:4})],2))}}),Hl=f(ql,[["__scopeId","data-v-d156fef1"]]),$l=v({__name:"DemoDropdown",props:{dark:{type:Boolean}},setup(o){const e=[{key:"a",label:"项目"},{key:"b",label:"成员"}],t=k("");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ke),{label:"选择页面",items:e,onSelect:a[0]||(a[0]=s=>t.value=s)})],2))}}),Vl=f($l,[["__scopeId","data-v-4c188f6d"]]),Dl=v({__name:"DemoBackTop",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[t[0]||(t[0]=i("span",null,"滚动后点击右下角按钮",-1)),d(n(We),{threshold:0,instant:""})],2))}}),wl=f(Dl,[["__scopeId","data-v-8feff32f"]]),Pl=v({__name:"DemoPageHeader",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Je),{title:"项目管理",description:"本周交付",back:"",onBack:r[0]||(r[0]=a=>e.value++)})],2))}}),Sl=f(Pl,[["__scopeId","data-v-efb7e716"]]),Bl=v({__name:"DemoCommandPalette",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=k(""),r=[{key:"new-order",label:"新建订单",group:"操作",hint:"N"},{key:"export",label:"导出当前报表",group:"操作",hint:"E",keywords:"baobiao export"},{key:"orders",label:"打开订单中心",group:"导航",hint:"G O",keywords:"dingdan"},{key:"customers",label:"打开客户列表",group:"导航",hint:"G C",keywords:"kehu customer"},{key:"settings",label:"打开系统设置",group:"设置",hint:"G S",keywords:"shezhi"}];return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"打开命令面板",onClick:s[0]||(s[0]=g=>e.value=!0)}),i("span",null,"已选择："+y(t.value||"无"),1),d(n(Xe),{modelValue:e.value,"onUpdate:modelValue":s[1]||(s[1]=g=>e.value=g),items:r,onSelect:s[2]||(s[2]=g=>t.value=g)},null,8,["modelValue"])],2))}}),Il=f(Bl,[["__scopeId","data-v-a1bed8f1"]]),Cl=v({__name:"DemoCascader",props:{dark:{type:Boolean}},setup(o){const e=k(["CN","CN-33","CN-3301"]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Qe),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),nodes:n(Ze),label:"地址"},null,8,["modelValue","nodes"])],2))}}),jl=f(Cl,[["__scopeId","data-v-5e785b09"]]),Tl=v({__name:"DemoTreeSelect",props:{dark:{type:Boolean}},setup(o){const e=[{key:"east",label:"华东",children:[{key:"sh",label:"上海"}]},{key:"south",label:"华南",children:[{key:"gz",label:"广州"},{key:"gx",label:"广西"}]}],t=k([]);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ea),{modelValue:t.value,"onUpdate:modelValue":a[0]||(a[0]=s=>t.value=s),nodes:e,multiple:"",label:"范围"},null,8,["modelValue"])],2))}}),Rl=f(Tl,[["__scopeId","data-v-51e97792"]]),Ml=v({__name:"DemoSearchSelect",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=async r=>["长沙","上海","北京","长春","长治"].filter(a=>a.includes(r));return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(aa),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),search:t,label:"城市"},null,8,["modelValue"])],2))}}),Ul=f(Ml,[["__scopeId","data-v-13d808d2"]]),Ll=v({__name:"DemoDynamicForm",props:{dark:{type:Boolean}},setup(o){const e=[{key:"name",label:"项目名称",required:!0},{key:"owner",label:"负责人"}],t=k({});return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ta),{modelValue:t.value,"onUpdate:modelValue":a[0]||(a[0]=s=>t.value=s),fields:e,"show-errors":""},null,8,["modelValue"])],2))}}),zl=f(Ll,[["__scopeId","data-v-d0105666"]]),El=v({__name:"DemoTransfer",props:{dark:{type:Boolean}},setup(o){const e=k(["设计"]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ra),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),items:["设计","研发","测试","测控"]},null,8,["modelValue"])],2))}}),Nl=f(El,[["__scopeId","data-v-cdd49571"]]),Al=v({__name:"DemoProTable",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=[{id:"a",name:"周报"},{id:"b",name:"月报"},{id:"c",name:"项目计划"}],r=async({query:a})=>{e.value=a;const s=t.filter(g=>g.name.includes(a));return{rows:s,total:s.length}};return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(la),{label:"项目",columns:[{key:"name",label:"项目名称"}],request:r}),i("span",null,"查询："+y(e.value||"—"),1)],2))}}),Fl=f(Al,[["__scopeId","data-v-dc311713"]]),Ol=v({__name:"DemoProForm",props:{dark:{type:Boolean}},setup(o){const e=[{key:"name",label:"项目名称",required:!0},{key:"owner",label:"负责人"}];let t={name:"周报"};const r=async()=>({...t}),a=async s=>{t={...s}};return(s,g)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(sa),{fields:e,read:r,save:a})],2))}}),Gl=f(Ol,[["__scopeId","data-v-ce0c743b"]]),Yl=v({__name:"DemoUpload",props:{dark:{type:Boolean}},setup(o){const e=async()=>[{name:"模拟文件.txt",size:12,type:"text/plain"}],t=async()=>{throw new Error("演示失败")};return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(oa),{choose:e,request:t,"max-size":1024})],2))}}),Kl=f(Yl,[["__scopeId","data-v-39741c2e"]]),Wl=v({__name:"DemoAuth",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(na),{grants:["read"],requires:["edit"]},{fallback:H(()=>[...t[0]||(t[0]=[P("仅可查看",-1)])]),default:H(()=>[t[1]||(t[1]=i("span",null,"编辑",-1))]),_:1})],2))}}),Jl=f(Wl,[["__scopeId","data-v-29364d42"]]),Xl=v({__name:"DemoSearchForm",props:{dark:{type:Boolean}},setup(o){const e=[{key:"name",label:"项目名称",required:!0},{key:"owner",label:"负责人"}],t=k({});return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(da),{fields:e,onSearch:a[0]||(a[0]=s=>t.value=s)}),i("span",null,"查询："+y(t.value.name||"—")+" · "+y(t.value.owner||"—"),1)],2))}}),Zl=f(Xl,[["__scopeId","data-v-e6b0e1e2"]]),Ql=v({__name:"DemoTabBar",props:{dark:{type:Boolean}},setup(o){const e=k("a");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ia),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),inline:"",items:[{key:"a",label:"首页"},{key:"b",label:"消息",badge:3},{key:"c",label:"我的"}]},null,8,["modelValue"])],2))}}),es=f(Ql,[["__scopeId","data-v-14fca961"]]),as=v({__name:"DemoActionSheet",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($),{label:"展开操作",onClick:r[0]||(r[0]=a=>e.value=!0)}),d(n(ua),{modelValue:e.value,"onUpdate:modelValue":r[1]||(r[1]=a=>e.value=a),title:"项目操作",items:[{label:"分享"},{label:"删除",danger:!0}]},null,8,["modelValue"])],2))}}),ts=f(as,[["__scopeId","data-v-72dfa8c0"]]),rs=v({__name:"DemoSwiper",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(pa),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),items:["春季计划","夏季计划","秋季计划"],loop:""},null,8,["modelValue"])],2))}}),ls=f(rs,[["__scopeId","data-v-a6e5752d"]]),ss=v({__name:"DemoPullRefresh",props:{dark:{type:Boolean}},setup(o){const e=async()=>{await new Promise(t=>setTimeout(t,300))};return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ca),{refresh:e})],2))}}),os=f(ss,[["__scopeId","data-v-0db0cf2e"]]),ns=v({__name:"DemoSwipeCell",props:{dark:{type:Boolean}},setup(o){const e=k("");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ma),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),"item-key":"a",left:"归档",right:"删除",danger:""},{default:H(()=>[...r[1]||(r[1]=[P("收件箱",-1)])]),_:1},8,["modelValue"])],2))}}),ds=f(ns,[["__scopeId","data-v-8b1878fc"]]),is=v({__name:"DemoNavBar",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ka),{title:"项目",back:"",onBack:r[0]||(r[0]=a=>e.value++)})],2))}}),us=f(is,[["__scopeId","data-v-d3d17384"]]),ps=v({__name:"DemoNoticeBar",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(va),{message:"周五下午进行版本演示，请提前准备。",scroll:"",closable:""})],2))}}),cs=f(ps,[["__scopeId","data-v-31cd3ad1"]]),ms=v({__name:"DemoLoadMore",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(fa),{status:e.value?"end":"ready",onLoad:r[0]||(r[0]=a=>e.value=!0)},null,8,["status"])],2))}}),ks=f(ms,[["__scopeId","data-v-20d58a62"]]),vs=v({__name:"DemoPicker",props:{dark:{type:Boolean}},setup(o){const e=k(["上午","整点"]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ya),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),label:"时段",columns:[[{label:"上午"},{label:"下午"}],[{label:"整点"},{label:"半点"}]]},null,8,["modelValue"])],2))}}),fs=f(vs,[["__scopeId","data-v-26c07a16"]]),ys={role:"status"},gs=v({__name:"DemoDetentDial",props:{dark:{type:Boolean}},setup(o){const e=k(40);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ga),{label:"输出档位",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),min:0,max:100,step:10},null,8,["modelValue"]),i("span",ys,"v-model："+y(e.value)+" · "+y(e.value>=80?"高输出":e.value>=40?"标准输出":"低输出"),1)],2))}}),bs=f(gs,[["__scopeId","data-v-f13afdaa"]]),xs={role:"status"},hs=v({__name:"DemoHoldButton",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(J),{label:"清空草稿","hold-label":"继续按住以清空",danger:"","hold-ms":1e3,onConfirm:r[0]||(r[0]=a=>e.value=e.value+1)}),d(n(J),{label:"发布变更","hold-label":"继续按住以发布","hold-ms":900,onConfirm:r[1]||(r[1]=a=>e.value=e.value+1)}),i("span",xs,"确认信号："+y(e.value)+" 次 · 组件只发 confirm，由宿主决定后续操作",1)],2))}}),_s=f(hs,[["__scopeId","data-v-5469758c"]]),qs={role:"status"},Hs=v({__name:"DemoOdometerStepper",props:{dark:{type:Boolean}},setup(o){const e=k(8);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ba),{label:"并发上限",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),min:0,max:99,step:1},null,8,["modelValue"]),i("span",qs,"v-model："+y(e.value)+" 个并发槽位 · "+y(e.value===0?"已暂停":e.value>=80?"高负载":e.value>=10?"运行中":"低负载"),1)],2))}}),$s=f(Hs,[["__scopeId","data-v-ddfc438c"]]),Vs=v({__name:"DemoNotchSlider",props:{dark:{type:Boolean}},setup(o){const e=k(2),t=["XS","S","M","L","XL"];return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(xa),{label:"桌面显示尺寸档位（按屏幕宽度选择合适的一档）",modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=s=>e.value=s),min:0,max:4,step:1},null,8,["modelValue"]),i("span",null,"当前档位："+y(t[e.value]??"—")+" · 第 "+y(e.value+1)+" / "+y(t.length)+" 档",1)],2))}}),Ds=f(Vs,[["__scopeId","data-v-db8fd361"]]),ws=v({__name:"DemoStrokeChecklist",props:{dark:{type:Boolean}},setup(o){const e=[{key:"copy",label:"核对公告文案与错别字"},{key:"a11y",label:"键盘走查与读屏标签"},{key:"narrow",label:"320px 窄屏复查"},{key:"theme",label:"深色主题对比度"}],t=k(["a11y"]),r=a=>{var s;return((s=e.find(g=>g.key===a))==null?void 0:s.label)??a};return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ha),{label:"上线前自查",modelValue:t.value,"onUpdate:modelValue":s[0]||(s[0]=g=>t.value=g),items:e},null,8,["modelValue"]),i("span",null,"已勾选 "+y(t.value.length)+" / "+y(e.length)+" 项："+y(t.value.length?t.value.map(r).join("、"):"尚未开始"),1)],2))}}),Ps=f(ws,[["__scopeId","data-v-34b35159"]]),Ss=v({__name:"DemoPlanPicker",props:{dark:{type:Boolean}},setup(o){const e=[{value:"starter",label:"轻享版",description:"1 位成员 · 3 个项目 · 社区支持",price:"¥0",badge:"免费"},{value:"team",label:"协作版",description:"10 位成员 · 不限项目",price:"¥36 / 月",badge:"推荐"},{value:"studio",label:"工作室版",description:"30 位成员 · 审批流 · 专属顾问",price:"¥98 / 月"}],t=k("team"),r=a=>{var s;return((s=e.find(g=>g.value===a))==null?void 0:s.label)??a};return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(_a),{label:"选择订阅方案",modelValue:t.value,"onUpdate:modelValue":s[0]||(s[0]=g=>t.value=g),options:e},null,8,["modelValue"]),i("span",null,"已选方案："+y(r(t.value))+" · 当前值 "+y(t.value),1)],2))}}),Bs=f(Ss,[["__scopeId","data-v-08784eed"]]),Is={role:"status"},Cs=v({__name:"DemoChipInput",props:{dark:{type:Boolean}},setup(o){const e=k(["设计","动效"]);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(qa),{label:"技能标签",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),max:5,placeholder:"输入后按 Enter 或逗号"},null,8,["modelValue"]),i("span",Is,"已添加 "+y(e.value.length)+" / 5 个标签："+y(e.value.length?e.value.join("、"):"暂无"),1)],2))}}),js=f(Cs,[["__scopeId","data-v-e3ac8eca"]]),Ts={role:"status"},Rs=v({__name:"DemoStrengthMeter",props:{dark:{type:Boolean}},setup(o){const e=k("Huanian@2026"),t=k(4),r=["未输入","弱","一般","良好","强"];function a(s){t.value=s}return(s,g)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ha),{label:"设置登录密码",modelValue:e.value,"onUpdate:modelValue":g[0]||(g[0]=_=>e.value=_),onStrength:a},null,8,["modelValue"]),i("span",Ts,"已输入 "+y(e.value.length)+" 位 · 当前强度："+y(r[t.value])+"（仅按长度与字符类别估算）",1)],2))}}),Ms=f(Rs,[["__scopeId","data-v-8997478d"]]),Us={role:"status"},Ls=v({__name:"DemoCodeShake",props:{dark:{type:Boolean}},setup(o){const e=k(""),t=k(!1),r=k(""),a=k();function s(q){e.value=q,t.value=!1,r.value=""}function g(q){q==="2468"?(t.value=!1,r.value="ok"):(t.value=!0,r.value="bad")}function _(){var q,V;e.value="",t.value=!1,r.value="",(V=(q=a.value)==null?void 0:q.focus)==null||V.call(q)}return(q,V)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n($a),{ref_key:"shakeRef",ref:a,label:"四位验证码","model-value":e.value,error:t.value,hint:"演示验证码：2468（仅前端演示）","onUpdate:modelValue":s,onComplete:g},null,8,["model-value","error"]),i("span",Us,"已输入："+y(e.value||"—")+" · "+y(r.value==="ok"?"本地演示：校验通过":r.value==="bad"?"验证码错误，已抖动提示":e.value.length===4?"已输完，待校验":"请输入 4 位数字"),1),i("button",{class:"hx-inline",onClick:_},"重新输入")],2))}}),zs=f(Ls,[["__scopeId","data-v-c2c32964"]]),Es={role:"status"},Ns=v({__name:"DemoBellSwitch",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Va),{label:"消息通知",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a)},null,8,["modelValue"]),i("span",Es,"通知铃："+y(e.value?"已开启":"已关闭"),1)],2))}}),As=f(Ns,[["__scopeId","data-v-438eecf6"]]),Fs={role:"status"},Os=v({__name:"DemoRockerSwitch",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Da),{label:"书桌灯电源",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a)},null,8,["modelValue"]),i("span",Fs,"书桌灯电源："+y(e.value?"已开启":"已关闭"),1)],2))}}),Gs=f(Os,[["__scopeId","data-v-3dab49b3"]]),Ys={role:"status"},Ks=v({__name:"DemoBloomSwitch",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(wa),{label:"花开来信",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a)},null,8,["modelValue"]),i("span",Ys,"花开来信："+y(e.value?"已开启":"已关闭"),1)],2))}}),Ws=f(Ks,[["__scopeId","data-v-4f67acf3"]]),Js={role:"status"},Xs=v({__name:"DemoPullCordSwitch",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Pa),{label:"床头拉绳灯",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a)},null,8,["modelValue"]),i("span",Js,"床头拉绳灯："+y(e.value?"已开启":"已关闭"),1)],2))}}),Zs=f(Xs,[["__scopeId","data-v-fec6494e"]]),Qs=v({__name:"DemoFlipCoin",props:{dark:{type:Boolean}},setup(o){const e=k("");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Sa),{onResult:r[0]||(r[0]=a=>e.value=a)}),i("span",null,"硬币结果："+y(e.value==="heads"?"正面":e.value==="tails"?"反面":"尚未抛掷"),1)],2))}}),eo=f(Qs,[["__scopeId","data-v-5417bd8c"]]),ao=v({__name:"DemoLikeButton",props:{dark:{type:Boolean}},setup(o){const e=k(!1);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ba),{modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),count:128},null,8,["modelValue"]),i("span",null,"当前："+y(e.value?"已赞":"未赞")+" · 显示 "+y(128+(e.value?1:0))+" 人（基础 128 + 自己 1）",1)],2))}}),to=f(ao,[["__scopeId","data-v-8a4d1e77"]]),ro={style:{display:"flex","flex-wrap":"wrap",gap:"8px"}},lo=v({__name:"DemoSendButton",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=k(!1);let r;const a=()=>{t.value||e.value||(t.value=!0,r&&clearTimeout(r),r=setTimeout(()=>{r=void 0,t.value&&(t.value=!1,e.value=!0)},900))},s=()=>{r&&clearTimeout(r),r=void 0,t.value=!1,e.value=!1};return(g,_)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ia),{sent:e.value,loading:t.value,onSend:a},null,8,["sent","loading"]),i("div",ro,[d(n($),{label:"重置",disabled:!e.value&&!t.value,onClick:s},null,8,["disabled"])]),i("span",null,"宿主状态："+y(e.value?"已发送（模拟回执）":t.value?"发送中，等待模拟回执…":"待发送"),1)],2))}}),so=f(lo,[["__scopeId","data-v-0661d190"]]),oo={style:{display:"flex","flex-wrap":"wrap",gap:"8px"}},no=v({__name:"DemoDownloadButton",props:{dark:{type:Boolean}},setup(o){const e=k("idle"),t=k(0);let r;const a=()=>{e.value!=="running"&&(r&&clearInterval(r),r=void 0,t.value=0,e.value="running",r=setInterval(()=>{t.value=Math.min(100,t.value+10),t.value>=100&&(r&&clearInterval(r),r=void 0,e.value="done")},140))},s=()=>{e.value==="running"&&(r&&clearInterval(r),r=void 0,e.value="error")},g=()=>{r&&clearInterval(r),r=void 0,t.value=0,e.value="idle"};return(_,q)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ca),{state:e.value,value:t.value,onClick:a},null,8,["state","value"]),i("div",oo,[d(n($),{label:"模拟失败",disabled:e.value!=="running",onClick:s},null,8,["disabled"]),d(n($),{label:"重置",disabled:e.value==="idle",onClick:g},null,8,["disabled"])]),i("span",null,"宿主状态："+y(e.value==="idle"?"待下载":e.value==="running"?"下载中":e.value==="done"?"已完成":"下载失败")+" · "+y(t.value)+"%",1)],2))}}),io=f(no,[["__scopeId","data-v-0cecce84"]]),uo={role:"status"},po=v({__name:"DemoSwipeConfirm",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(ja),{label:"滑动确认","confirmed-label":"已确认","reset-delay":1600,onConfirm:r[0]||(r[0]=a=>e.value++)}),i("span",uo,"确认次数："+y(e.value)+" · 仅触发 confirm 事件，不执行真实提交",1)],2))}}),co=f(po,[["__scopeId","data-v-4abe45ce"]]),mo={role:"status"},ko=v({__name:"DemoElasticString",props:{dark:{type:Boolean}},setup(o){const e=k(0);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ta),{label:"弹弦",onPluck:r[0]||(r[0]=a=>e.value++)}),i("span",mo,"已拨动 "+y(e.value)+" 次 · 松手后弹簧会逐渐停下",1)],2))}}),vo=f(ko,[["__scopeId","data-v-3bfe4e69"]]),fo={role:"status"},yo=v({__name:"DemoDominoRow",props:{dark:{type:Boolean}},setup(o){const e=k("已立起");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ra),{label:"七块骨牌",onChange:r[0]||(r[0]=a=>e.value=a?"已倒下":"已立起")}),i("span",fo,"最新结果："+y(e.value),1)],2))}}),go=f(yo,[["__scopeId","data-v-1a098b7f"]]),bo={role:"status"},xo=v({__name:"DemoScrubWave",props:{dark:{type:Boolean}},setup(o){const e=k(35);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ma),{label:"波形拖动",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),bars:32,duration:30},null,8,["modelValue"]),i("span",bo,"当前位置："+y(e.value)+"% · 约 "+y(Math.round(e.value*.3))+" 秒 / 30 秒",1)],2))}}),ho=f(xo,[["__scopeId","data-v-f149e629"]]),_o={role:"status"},qo=v({__name:"DemoSnapGrid",props:{dark:{type:Boolean}},setup(o){const e=k(4);return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ua),{label:"拖动方块，松手吸附最近格",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a),cols:3,rows:3},null,8,["modelValue"]),i("span",_o,"当前落点：第 "+y(Math.floor(e.value/3)+1)+" 行 · 第 "+y(e.value%3+1)+" 列 · 索引 "+y(e.value),1),i("button",{class:"hx-inline",onClick:r[1]||(r[1]=a=>e.value=0)},"回到左上角")],2))}}),Ho=f(qo,[["__scopeId","data-v-87ca4742"]]),$o={role:"status"},Vo=v({__name:"DemoRadialMenu",props:{dark:{type:Boolean}},setup(o){const e=[{key:"like",label:"喜欢"},{key:"save",label:"收藏"},{key:"share",label:"分享"},{key:"delete",label:"删除"}],t=k(""),r=k(0);function a(s){r.value+=1;const g=e.find(_=>_.key===s);t.value=g?g.label:s}return(s,g)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(La),{label:"快捷操作",items:e,onSelect:a}),i("span",$o,"最近选择："+y(t.value||"尚未选择")+"（"+y(r.value)+" 次）",1)],2))}}),Do=f(Vo,[["__scopeId","data-v-be50290b"]]),wo={role:"status"},Po=v({__name:"DemoStepTrack",props:{dark:{type:Boolean}},setup(o){const e=["选择方案","填写信息","确认细节","完成"],t=k(1);return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(za),{label:"发布流程",steps:e,modelValue:t.value,"onUpdate:modelValue":a[0]||(a[0]=s=>t.value=s)},null,8,["modelValue"]),i("span",wo,"当前步骤："+y(e[t.value])+"（第 "+y(t.value+1)+" / "+y(e.length)+" 步）",1),i("button",{class:"hx-inline",onClick:a[1]||(a[1]=s=>t.value=0)},"回到第一步")],2))}}),So=f(Po,[["__scopeId","data-v-d83ef822"]]),Bo={role:"status"},Io=v({__name:"DemoBreathOrb",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=k("inhale");return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ea),{paused:e.value,"onUpdate:paused":a[0]||(a[0]=s=>e.value=s),onPhase:a[1]||(a[1]=s=>t.value=s)},null,8,["paused"]),i("span",Bo,"当前相位："+y(t.value==="paused"?"已暂停":t.value==="exhale"?"呼气":"吸气"),1),i("button",{class:"hx-inline",onClick:a[2]||(a[2]=s=>e.value=!e.value)},y(e.value?"继续练习":"暂停练习"),1)],2))}}),Co=f(Io,[["__scopeId","data-v-0130d3a5"]]),jo={role:"status"},To=v({__name:"DemoPullRing",props:{dark:{type:Boolean}},setup(o){const e=k(!1),t=k(0);function r(){e.value||(e.value=!0,t.value+=1,setTimeout(()=>{e.value=!1},900))}return(a,s)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Na),{loading:e.value,onRefresh:r},{default:H(()=>[...s[0]||(s[0]=[i("div",{class:"hx-pullring-row"},[i("div",{class:"hx-pullring-dot"},"01"),i("div",{class:"hx-pullring-rowtext"},[i("span",{class:"hx-pullring-rowtitle"},"设计评审 · 周四 14:00"),i("span",{class:"hx-pullring-rowmeta"},"会议室 A · 5 人 · 待确认")])],-1),i("div",{class:"hx-pullring-row"},[i("div",{class:"hx-pullring-dot"},"02"),i("div",{class:"hx-pullring-rowtext"},[i("span",{class:"hx-pullring-rowtitle"},"发布清单 · 待确认 3 项"),i("span",{class:"hx-pullring-rowmeta"},"负责人：林晓 · 今天 18:00 前")])],-1),i("div",{class:"hx-pullring-row"},[i("div",{class:"hx-pullring-dot"},"03"),i("div",{class:"hx-pullring-rowtext"},[i("span",{class:"hx-pullring-rowtitle"},"周报草稿 · 已保存 09:20"),i("span",{class:"hx-pullring-rowmeta"},"覆盖 12 月 20 日 – 12 月 26 日")])],-1)])]),_:1},8,["loading"]),i("span",jo,"已触发刷新 "+y(t.value)+" 次"+y(e.value?" · 刷新中…":""),1)],2))}}),Ro=f(To,[["__scopeId","data-v-d7c5a170"]]),Mo=v({__name:"DemoMagnetGrid",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Aa),{label:"磁吸点阵",rows:5,cols:7}),t[0]||(t[0]=i("span",null,"移动指针或点击点阵吸引圆点，离开后回弹；聚焦后可用方向键移动虚拟指针，Esc 释放，空格或回车从中心波动。",-1))],2))}}),Uo=f(Mo,[["__scopeId","data-v-6840cb69"]]),Lo=v({__name:"DemoJellyCube",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Fa),{label:"果冻方块"}),t[0]||(t[0]=i("span",null,"按住方块拖动，或聚焦后按方向键推动；松手带弹性回弹到中央，Home 立即归位，回车或空格向上弹一下。",-1))],2))}}),zo=f(Lo,[["__scopeId","data-v-4753a5e4"]]),Eo=v({__name:"DemoHueOrbit",props:{dark:{type:Boolean}},setup(o){const e=k("#7c5cff");return(t,r)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Oa),{label:"主题色",modelValue:e.value,"onUpdate:modelValue":r[0]||(r[0]=a=>e.value=a)},null,8,["modelValue"]),i("span",null,"当前颜色："+y(e.value),1)],2))}}),No=f(Eo,[["__scopeId","data-v-cd447a25"]]),Ao=v({__name:"DemoMergeDrops",props:{dark:{type:Boolean}},setup(o){const e=k(!1);function t(r){e.value=r}return(r,a)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ga),{label:"融合水滴",onMerge:t}),i("span",null,"最近一次 merge 事件："+y(e.value?"已融合":"已分开"),1)],2))}}),Fo=f(Ao,[["__scopeId","data-v-84401101"]]),Oo=v({__name:"DemoRipplePad",props:{dark:{type:Boolean}},setup(o){return(e,t)=>(l(),u("div",{class:c(["hx-root demo-stack",{"hx-dark":o.dark}])},[d(n(Ya),{label:"涟漪画板"}),t[0]||(t[0]=i("span",null,"在画板上轻点或按住后松手，涟漪会从落点扩散并自动消失；「清空涟漪」可随时重置。聚焦画板后按空格或回车从中心触发。",-1))],2))}}),Go=f(Oo,[["__scopeId","data-v-f43aa7c4"]]),Yo={class:"cat-shell"},Ko={class:"cat-header",role:"banner"},Wo={class:"cat-layout"},Jo={class:"cat-nav hx-card",role:"navigation","aria-label":"组件目录"},Xo={class:"hx-line"},Zo={class:"hx-muted"},Qo=["aria-expanded"],en={key:0,class:"cat-missing"},an={class:"cat-section"},tn=["aria-pressed","onClick"],rn={class:"cat-en"},ln={class:"cat-main",role:"main"},sn={class:"cat-title",role:"heading","aria-level":"1"},on={class:"cat-name"},nn={class:"hx-card cat-live"},dn={class:"hx-card cat-reference"},un={class:"cat-tabs"},pn=["aria-pressed"],cn=["aria-pressed"],mn=["disabled"],kn={key:0},vn={key:0,class:"cat-message",role:"status"},fn={class:"cat-code","user-select":"",selectable:""},yn={key:1,class:"cat-contract"},gn={class:"cat-key"},bn={class:"cat-type"},xn={class:"hx-muted"},hn={key:0,class:"hx-muted"},_n={class:"cat-key"},qn={class:"cat-type"},Hn={class:"hx-card cat-tips"},Dn=v({__name:"Catalog",setup(o){function e(){location.hash="/"}function t(){window.scrollTo(0,0)}async function r(w){await navigator.clipboard.writeText(w)}const a=k(0),s=k(!1),g=k(!1),_=k(""),q=k(!1),V=k(!1),I=k(""),D=X(()=>U[a.value]),L=U.map(({title:w,name:b,group:h},S)=>({title:w,name:b,group:h,index:S})),z=X(()=>{const w=_.value.trim().toLowerCase();return[...new Set(L.map(b=>b.group))].map(b=>({title:b,items:L.filter(h=>h.group===b&&(h.name+h.title+h.group).toLowerCase().includes(w))})).filter(b=>b.items.length)});function ee(w){t(),a.value=w,q.value=!1,I.value=""}async function ae(){if(V.value)return;const w=a.value;V.value=!0;try{await r(D.value.code),w===a.value&&(I.value="示例代码已复制")}catch{w===a.value&&(I.value="复制失败，请长按或选中下方代码手动复制")}finally{V.value=!1}}return(w,b)=>(l(),u("div",{class:c(["hx-root catalog",{"hn-dark":s.value,"hx-dark":s.value}])},[i("div",Yo,[i("div",Ko,[i("button",{class:"hx-btn cat-back",onClick:e},"返回项目"),b[6]||(b[6]=i("span",{class:"cat-brand"},"Vuno JS",-1)),i("button",{class:"hx-btn cat-theme",onClick:b[0]||(b[0]=h=>s.value=!s.value)},y(s.value?"浅色模式":"深色模式"),1)]),i("div",Wo,[i("div",Jo,[i("div",Xo,[b[7]||(b[7]=i("span",{class:"hx-heading"},"组件中心",-1)),i("span",Zo,y(n(U).length)+" 个组件",1)]),i("button",{class:"hx-btn cat-menu","aria-expanded":q.value,onClick:b[1]||(b[1]=h=>q.value=!q.value)},[P(y(q.value?"收起目录":"切换组件"),1),b[8]||(b[8]=i("span",{class:"hx-chevron","aria-hidden":"true"},null,-1))],8,Qo),i("div",{class:c(["cat-directory",{"cat-show":q.value}])},[Ka(i("input",{class:"cat-search hx-control","onUpdate:modelValue":b[2]||(b[2]=h=>_.value=h),placeholder:"搜索组件名称","aria-label":"搜索组件名称"},null,512),[[Wa,_.value]]),z.value.length?p("v-if",!0):(l(),u("div",en,[b[9]||(b[9]=P("没有匹配的组件",-1)),i("button",{class:"hx-btn cat-reset",onClick:b[3]||(b[3]=h=>_.value="")}," 清空搜索 ")])),(l(!0),u(C,null,j(z.value,h=>(l(),u("div",{key:h.title},[i("div",an,y(h.title),1),(l(!0),u(C,null,j(h.items,S=>(l(),u("button",{key:S.name,class:c(["hx-btn cat-item",{"cat-current":S.index===a.value}]),"aria-pressed":S.index===a.value,onClick:$n=>ee(S.index)},[i("span",null,y(S.title),1),i("span",rn,y(S.name.slice(2)),1)],10,tn))),128))]))),128))],2)]),i("div",ln,[i("div",sn,[i("span",null,y(D.value.title),1),i("span",on,y(D.value.name),1)]),i("div",nn,[b[10]||(b[10]=i("div",{class:"cat-kicker"},"交互演示",-1)),a.value===0?(l(),m(Xa,{key:0,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===1?(l(),m(Qa,{key:1,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===2?(l(),m(at,{key:2,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===3?(l(),m(rt,{key:3,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===4?(l(),m(st,{key:4,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===5?(l(),m(nt,{key:5,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===6?(l(),m(it,{key:6,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===7?(l(),m(pt,{key:7,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===8?(l(),m(mt,{key:8,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===9?(l(),m(vt,{key:9,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===10?(l(),m(gt,{key:10,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===11?(l(),m(xt,{key:11,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===12?(l(),m(_t,{key:12,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===13?(l(),m(Ht,{key:13,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===14?(l(),m(Vt,{key:14,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===15?(l(),m(wt,{key:15,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===16?(l(),m(Bt,{key:16,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===17?(l(),m(jt,{key:17,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===18?(l(),m(At,{key:18,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===19?(l(),m(Ot,{key:19,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===20?(l(),m(Yt,{key:20,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===21?(l(),m(Wt,{key:21,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===22?(l(),m(Xt,{key:22,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===23?(l(),m(Qt,{key:23,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===24?(l(),m(ar,{key:24,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===25?(l(),m(rr,{key:25,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===26?(l(),m(sr,{key:26,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===27?(l(),m(nr,{key:27,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===28?(l(),m(ir,{key:28,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===29?(l(),m(pr,{key:29,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===30?(l(),m(mr,{key:30,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===31?(l(),m(vr,{key:31,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===32?(l(),m(yr,{key:32,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===33?(l(),m(br,{key:33,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===34?(l(),m(hr,{key:34,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===35?(l(),m(qr,{key:35,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===36?(l(),m($r,{key:36,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===37?(l(),m(wr,{key:37,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===38?(l(),m(Sr,{key:38,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===39?(l(),m(Ir,{key:39,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===40?(l(),m(jr,{key:40,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===41?(l(),m(Rr,{key:41,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===42?(l(),m(Ur,{key:42,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===43?(l(),m(zr,{key:43,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===44?(l(),m(Nr,{key:44,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===45?(l(),m(Fr,{key:45,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===46?(l(),m(Gr,{key:46,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===47?(l(),m(Kr,{key:47,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===48?(l(),m(Jr,{key:48,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===49?(l(),m(Zr,{key:49,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===50?(l(),m(el,{key:50,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===51?(l(),m(tl,{key:51,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===52?(l(),m(ll,{key:52,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===53?(l(),m(ol,{key:53,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===54?(l(),m(dl,{key:54,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===55?(l(),m(ul,{key:55,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===56?(l(),m(cl,{key:56,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===57?(l(),m(kl,{key:57,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===58?(l(),m(fl,{key:58,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===59?(l(),m(gl,{key:59,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===60?(l(),m(xl,{key:60,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===61?(l(),m(_l,{key:61,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===62?(l(),m(Hl,{key:62,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===63?(l(),m(Vl,{key:63,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===64?(l(),m(wl,{key:64,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===65?(l(),m(Sl,{key:65,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===66?(l(),m(Il,{key:66,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===67?(l(),m(jl,{key:67,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===68?(l(),m(Rl,{key:68,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===69?(l(),m(Ul,{key:69,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===70?(l(),m(zl,{key:70,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===71?(l(),m(Nl,{key:71,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===72?(l(),m(Fl,{key:72,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===73?(l(),m(Gl,{key:73,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===74?(l(),m(Kl,{key:74,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===75?(l(),m(Jl,{key:75,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===76?(l(),m(Zl,{key:76,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===77?(l(),m(es,{key:77,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===78?(l(),m(ts,{key:78,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===79?(l(),m(ls,{key:79,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===80?(l(),m(os,{key:80,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===81?(l(),m(ds,{key:81,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===82?(l(),m(us,{key:82,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===83?(l(),m(cs,{key:83,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===84?(l(),m(ks,{key:84,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===85?(l(),m(fs,{key:85,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===86?(l(),m(bs,{key:86,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===87?(l(),m(_s,{key:87,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===88?(l(),m($s,{key:88,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===89?(l(),m(Ds,{key:89,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===90?(l(),m(Ps,{key:90,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===91?(l(),m(Bs,{key:91,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===92?(l(),m(js,{key:92,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===93?(l(),m(Ms,{key:93,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===94?(l(),m(zs,{key:94,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===95?(l(),m(As,{key:95,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===96?(l(),m(Gs,{key:96,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===97?(l(),m(Ws,{key:97,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===98?(l(),m(Zs,{key:98,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===99?(l(),m(eo,{key:99,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===100?(l(),m(to,{key:100,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===101?(l(),m(so,{key:101,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===102?(l(),m(io,{key:102,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===103?(l(),m(co,{key:103,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===104?(l(),m(vo,{key:104,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===105?(l(),m(go,{key:105,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===106?(l(),m(ho,{key:106,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===107?(l(),m(Ho,{key:107,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===108?(l(),m(Do,{key:108,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===109?(l(),m(So,{key:109,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===110?(l(),m(Co,{key:110,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===111?(l(),m(Ro,{key:111,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===112?(l(),m(Uo,{key:112,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===113?(l(),m(zo,{key:113,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===114?(l(),m(No,{key:114,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===115?(l(),m(Fo,{key:115,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0),a.value===116?(l(),m(Go,{key:116,dark:s.value,class:"catalog-sample"},null,8,["dark"])):p("v-if",!0)]),i("div",dn,[i("div",un,[i("button",{class:c(["hx-btn cat-source",{"cat-current":!g.value}]),"aria-pressed":!g.value,onClick:b[4]||(b[4]=h=>g.value=!1)}," 示例代码 ",10,pn),i("button",{class:c(["hx-btn cat-api",{"cat-current":g.value}]),"aria-pressed":g.value,onClick:b[5]||(b[5]=h=>g.value=!0)}," 接口说明 ",10,cn),g.value?p("v-if",!0):(l(),u("button",{key:0,class:"hx-btn hx-primary cat-copy",disabled:V.value,onClick:ae}," 复制代码 ",8,mn))]),g.value?(l(),u("div",yn,[b[12]||(b[12]=i("div",{class:"cat-subhead"},"属性",-1)),(l(!0),u(C,null,j(D.value.props,h=>(l(),u("div",{class:"cat-row",key:h.key},[i("span",gn,y(h.key),1),i("span",bn,y(h.type),1),i("span",xn,y(h.required?"必填":"可选"),1)]))),128)),b[13]||(b[13]=i("div",{class:"cat-subhead"},"事件",-1)),D.value.events.length?p("v-if",!0):(l(),u("span",hn,"无自定义事件")),(l(!0),u(C,null,j(D.value.events,h=>(l(),u("div",{class:"cat-row",key:h.key},[i("span",_n,y(h.key),1),i("span",qn,y(h.type==="[]"?"无参数":h.type),1)]))),128)),b[14]||(b[14]=i("div",{class:"cat-subhead"},"插槽",-1)),i("span",null,y(D.value.slots.length?D.value.slots.join("、"):"无插槽"),1)])):(l(),u("div",kn,[b[11]||(b[11]=i("div",{class:"cat-note"},"先在应用入口引入 @vunojs/vue/style.css",-1)),I.value?(l(),u("div",vn,y(I.value),1)):p("v-if",!0),i("span",fn,y(D.value.code),1)]))]),i("div",Hn,[b[15]||(b[15]=i("div",{class:"cat-subhead"},"平台说明",-1)),i("div",null,y(D.value.platform),1),b[16]||(b[16]=i("div",{class:"cat-subhead"},"常见错误",-1)),i("div",null,y(D.value.error),1)])])])])],2))}});export{Dn as default};

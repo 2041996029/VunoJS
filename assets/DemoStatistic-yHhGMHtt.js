@@ -1,0 +1,1 @@
+import{J as e,o as t,c as s,b as o,u as c,aR as r,n,_}from"./index-Cbw-6PbC.js";const d=e({__name:"DemoStatistic",props:{dark:{type:Boolean}},setup(a){return(l,m)=>(t(),s("div",{class:n(["hx-root demo-stack",{"hx-dark":a.dark}])},[o(c(r),{label:"本月访问量",value:13268,trend:12.5})],2))}}),p=_(d,[["__scopeId","data-v-7c474fce"]]);export{p as default};
