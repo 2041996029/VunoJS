@@ -12,7 +12,7 @@
 - [Moments](https://2041996029.github.io/VunoJS/moments/): UI Moments 144 个示例在 Vuno 中的全部复刻：36 个原创控件 + 18 个原创加载动效 + 90 个精选（36 Fluent UI + 54 Astryx）。按来源筛选，查看每个示例的 Vuno 落点与实时交互演示。
 - [设计](https://2041996029.github.io/VunoJS/design/): Vuno JS 设计系统与主题指南：hx-root 作用域、深色模式、主题 CSS 变量、760px 响应式断点与可访问性约定。
 - [模板](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板与在线演示：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器，全部本地模拟，不连接真实后端。
-- [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.1.0 正式版的组件、输入、可访问性、账本与官网更新记录。
+- [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.1.1 正式版的组件、输入、可访问性、账本与官网更新记录。
 
 ## 组件（117）
 - [按钮 HnButton](https://2041996029.github.io/VunoJS/components/button/): 按钮 HnButton：Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click；variant="copy" 只负责复制反馈动效，copied 由宿主在剪贴板成功后设置。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -28,7 +28,7 @@
 - [弹出面板 HnPopup](https://2041996029.github.io/VunoJS/components/popup/): 弹出面板 HnPopup：底部面板预留安全区，浏览器支持 Esc，微信使用遮罩或按钮关闭。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [轻提示 HnToast](https://2041996029.github.io/VunoJS/components/toast/): 轻提示 HnToast：浏览器和微信均在页面内显示，不依赖系统提示框。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [加载提示 HnLoading](https://2041996029.github.io/VunoJS/components/loading/): 加载提示 HnLoading：开启 mask 后浏览器会锁定滚动并管理焦点，微信需另外验证触摸行为。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
-- [数据表格 HnTable](https://2041996029.github.io/VunoJS/components/table/): 数据表格 HnTable：760px 起使用表格，小屏使用卡片。选择与查看详情是独立操作。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
+- [数据表格 HnTable](https://2041996029.github.io/VunoJS/components/table/): 数据表格 HnTable：760px 起使用表格，小屏使用卡片。cell 插槽可格式化单元格（金额以字符串传入，0 值也由宿主显式格式化），actions 插槽可自行处理行操作或调用 select(row) 触发 select 事件；未传插槽时保留默认文本与「查看详情」按钮。选择与行操作相互独立。 查看在线演…
 - [分页 HnPagination](https://2041996029.github.io/VunoJS/components/pagination/): 分页 HnPagination：各端从第 1 页开始，窄屏分页控件会折行。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [空态与重试 HnEmpty](https://2041996029.github.io/VunoJS/components/empty/): 空态与重试 HnEmpty：浏览器和微信都由父级监听 action 处理重试，此处模拟成功后的空列表。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [骨架屏 HnSkeleton](https://2041996029.github.io/VunoJS/components/skeleton/): 骨架屏 HnSkeleton：浏览器和微信都使用静态占位，默认 3 行，最多 20 行。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -146,7 +146,7 @@
 ## 常见问题
 
 ### Vuno JS 是免费的吗？
-Vuno JS 以 MIT 许可发布，源码和 v1.1.0 正式版可在 GitHub 查看。npm 注册表尚未发布，安装包通过 GitHub Release 或本地构建获取。
+Vuno JS 以 MIT 许可发布，源码和 v1.1.1 正式版可在 GitHub 查看。npm 注册表尚未发布，安装包通过 GitHub Release 或本地构建获取。
 
 ### 支持哪些平台？
 组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs/vue 与 @vunojs/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
@@ -155,7 +155,7 @@ Vuno JS 以 MIT 许可发布，源码和 v1.1.0 正式版可在 GitHub 查看。
 当前提供 117 个组件、126 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
 
 ### 如何安装和升级？
-从 GitHub Release 下载 v1.1.0 的 tgz，按快速开始选择 @vunojs/vue 或 @vunojs/uni，在入口导入公共样式并核对 SHA256SUMS。当前未发布到 npm；升级前备份旧包与锁文件即可回退。
+从 GitHub Release 下载 v1.1.1 的 tgz，按快速开始选择 @vunojs/vue 或 @vunojs/uni，在入口导入公共样式并核对 SHA256SUMS。当前未发布到 npm；升级前备份旧包与锁文件即可回退。
 
 ### 在线演示的数据来自哪里？
 在线演示使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
