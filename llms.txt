@@ -11,7 +11,7 @@
 - [动效图标](https://2041996029.github.io/VunoJS/motion-icons/): 浏览 Vuno JS 动效图标：18 个原创循环加载动效，与 210 个静态 HnIcon 分开维护；支持形态筛选、搜索、尺寸切换、暂停播放与一键复制 HnMotionIcon 代码。
 - [Moments](https://2041996029.github.io/VunoJS/moments/): UI Moments 144 个示例在 Vuno 中的全部复刻：36 个原创控件 + 18 个原创加载动效 + 90 个精选（36 Fluent UI + 54 Astryx）。按来源筛选，查看每个示例的 Vuno 落点与实时交互演示。
 - [设计](https://2041996029.github.io/VunoJS/design/): Vuno JS 设计系统与主题指南：hx-root 作用域、深色模式、主题 CSS 变量、760px 响应式断点与可访问性约定。
-- [模板](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板与在线演示：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器，全部本地模拟，不连接真实后端。
+- [模板](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器首屏与说明，全部本地模拟，不连接真实后端。
 - [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.1.2 正式版的组件、输入、可访问性、账本与官网更新记录。
 
 ## 组件（117）
@@ -134,14 +134,14 @@
 - [涟漪画板 HnRipplePad](https://2041996029.github.io/VunoJS/components/ripple-pad/): 涟漪画板 HnRipplePad：H5 用 Pointer Events：按下出现种子圆点并随按住时长放大，松手按按压时长决定涟漪大小（约 1 秒达到最大），每次荡开三圈并自动淡出；最多同时保留 12 圈，超出丢弃最早的一圈。原生 button 支持空格或回车从中心触发；清空会释放所有定时器并重置状态文本。 …
 
 ## 页面模板（8）
-- [管理后台](https://2041996029.github.io/VunoJS/dome/#/admin): 项目统计、团队分工、编辑与归档
-- [运营中台](https://2041996029.github.io/VunoJS/dome/#/admin-pro): 指标、订单、客户与权限的一站式后台
-- [登录](https://2041996029.github.io/VunoJS/dome/#/login): 验证码、表单校验与失败重试
-- [注册](https://2041996029.github.io/VunoJS/dome/#/register): 邮箱、密码强度与协议确认的本地模拟注册
-- [工作台](https://2041996029.github.io/VunoJS/dome/#/dashboard): 趋势、指标与明细联动
-- [项目详情](https://2041996029.github.io/VunoJS/dome/#/detail): 状态、时间线与归档确认
-- [设置](https://2041996029.github.io/VunoJS/dome/#/settings): 工作区资料、通知偏好与保存重置
-- [编辑器](https://2041996029.github.io/VunoJS/dome/#/editor): 草稿恢复、封面预览与发布设置
+- [管理后台](https://2041996029.github.io/VunoJS/examples/#example-admin): 项目统计、团队分工、编辑与归档
+- [运营中台](https://2041996029.github.io/VunoJS/examples/#example-admin-pro): 指标、订单、客户与权限的一站式后台
+- [登录](https://2041996029.github.io/VunoJS/examples/#example-login): 验证码、表单校验与失败重试
+- [注册](https://2041996029.github.io/VunoJS/examples/#example-register): 邮箱、密码强度与协议确认的本地模拟注册
+- [工作台](https://2041996029.github.io/VunoJS/examples/#example-dashboard): 趋势、指标与明细联动
+- [项目详情](https://2041996029.github.io/VunoJS/examples/#example-detail): 状态、时间线与归档确认
+- [设置](https://2041996029.github.io/VunoJS/examples/#example-settings): 工作区资料、通知偏好与保存重置
+- [编辑器](https://2041996029.github.io/VunoJS/examples/#example-editor): 草稿恢复、封面预览与发布设置
 
 ## 常见问题
 
@@ -157,8 +157,8 @@ Vuno JS 以 MIT 许可发布，源码和 v1.1.2 正式版可在 GitHub 查看；
 ### 如何安装和升级？
 通过 npm 安装 @vunojs-ui/vue 或 @vunojs-ui/uni；也可从 GitHub Release 下载 v1.1.2 的 tgz 并核对 SHA256SUMS 离线安装。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
 
-### 在线演示的数据来自哪里？
-在线演示使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
+### 示例数据来自哪里？
+组件示例与模板截图使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
 
 ### 有可访问性和主题支持吗？
 支持 hx-root 作用域、深色模式与主题 CSS 变量；根主题 130 对文字色达到 4.5:1，组件中心 117 个演示在双端及 1440/390 两档、转场与稳态两段完成 936 次 axe 扫描（默认状态，0 违规）。
