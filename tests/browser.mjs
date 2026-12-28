@@ -54,7 +54,7 @@ try {
   await verifyUnmount(browser);
   for (const kind of kinds) {
     const root = "apps/" + kind;
-    const pack = root + "/node_modules/@vunojs/" + kind;
+    const pack = root + "/node_modules/@vunojs-ui/" + kind;
     const hashes = JSON.parse(readFileSync(pack + "/sources.json", "utf8"));
     const sources = readdirSync("packages/components").filter((name) =>
       /\.(vue|ts|scss)$/.test(name),
@@ -65,10 +65,11 @@ try {
       components.map((name) => name + ".vue").sort(),
     );
     const manifest = JSON.parse(readFileSync(pack + "/package.json", "utf8"));
-    assert.equal(manifest.name, "@vunojs/" + kind);
+    assert.equal(manifest.name, "@vunojs-ui/" + kind);
     assert.equal(manifest.version, JSON.parse(readFileSync("package.json", "utf8")).version);
     assert.equal(manifest.license, "MIT");
-    assert.equal(manifest.private, true);
+    assert.notEqual(manifest.private, true);
+    assert.equal(manifest.publishConfig?.access, "public");
     assert(readFileSync(pack + "/LICENSE").equals(readFileSync("LICENSE")));
     assert.deepEqual(readdirSync(pack).sort(), [...manifest.files, "package.json"].sort());
     for (const file of manifest.files) {

@@ -287,13 +287,13 @@ function sample(item, uni) {
   for (const entry of data) assert(/^[a-z][A-Za-z]*$/.test(entry.name) && entry.path, "无效数据导出");
   const imports = uni
     ? [
-        ...names.map((name) => "import " + name + ' from "@vunojs/uni/' + name + '.vue"'),
+        ...names.map((name) => "import " + name + ' from "@vunojs-ui/uni/' + name + '.vue"'),
         ...data.map(
           (entry) =>
-            "import { " + entry.name + ' } from "@vunojs/uni/' + entry.path + '.ts"',
+            "import { " + entry.name + ' } from "@vunojs-ui/uni/' + entry.path + '.ts"',
         ),
       ].join("\n")
-    : "import { " + [...names, ...data.map((entry) => entry.name)].join(", ") + ' } from "@vunojs/vue"';
+    : "import { " + [...names, ...data.map((entry) => entry.name)].join(", ") + ' } from "@vunojs-ui/vue"';
   const body = uni
     ? item.body
     : item.body.replace(
@@ -352,7 +352,7 @@ export function generateCatalog() {
         "/* platform */",
         readFileSync(uni ? "example/uni-adapter.ts" : "example/web-adapter.ts", "utf8"),
       )
-      .replace("PACKAGE_STYLE", "@vunojs/" + (uni ? "uni" : "vue") + "/style.css");
+      .replace("PACKAGE_STYLE", "@vunojs-ui/" + (uni ? "uni" : "vue") + "/style.css");
     if (!uni)
       page = page.replace(
         /(<\/?)(view|text)\b/g,

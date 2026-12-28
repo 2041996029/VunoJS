@@ -6,8 +6,8 @@ export async function verifyUnmount(browser) {
   try {
     const files = {
       "/vue.js": "vue/dist/vue.esm-browser.prod.js",
-      "/ui.js": "@vunojs/vue/index.js",
-      "/ui.css": "@vunojs/vue/style.css",
+      "/ui.js": "@vunojs-ui/vue/index.js",
+      "/ui.css": "@vunojs-ui/vue/style.css",
     };
     await page.route("https://fixture.invalid/**", (route) => {
       const path = new URL(route.request().url()).pathname;

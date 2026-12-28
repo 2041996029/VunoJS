@@ -194,7 +194,7 @@ if (checkDist) {
   for (const kind of ["vue", "uni"]) {
     const dir = resolve(lab, "dist", kind);
     const meta = JSON.parse(read(dir + "/package.json"));
-    assert.equal(meta.name, "@vunojs/" + kind, kind + " 包名");
+  assert.equal(meta.name, "@vunojs-ui/" + kind, kind + " 包名");
     for (const entry of ["style.css", "base.css", "motion.css"]) {
       assert(meta.files.includes(entry), `${kind} package.json files 缺少 ${entry}`);
     }

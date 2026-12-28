@@ -1,6 +1,6 @@
-// 独立审查 VUNO-COMP-002/004/005/006 组件回归：针对已安装的 @vunojs/vue 包运行。
+// 独立审查 VUNO-COMP-002/004/005/006 组件回归：针对已安装的 @vunojs-ui/vue 包运行。
 // 在 lab 目录执行：node tests/audit-components.mjs [labRoot]
-// 仅在重装前做源码预验时可用 VUNO_UI_DIR 指向临时构建产物（默认读取 apps/vue/node_modules/@vunojs/vue）。
+// 仅在重装前做源码预验时可用 VUNO_UI_DIR 指向临时构建产物（默认读取 apps/vue/node_modules/@vunojs-ui/vue）。
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 const lab = resolve(process.argv[2] || ".");
 const req = createRequire(lab + "/package.json");
 const { chromium } = req("playwright-core");
-const installed = lab + "/apps/vue/node_modules/@vunojs/vue";
+const installed = lab + "/apps/vue/node_modules/@vunojs-ui/vue";
 const uiDir = process.env.VUNO_UI_DIR ? resolve(process.env.VUNO_UI_DIR) : installed;
 const files = {
   "/vue": lab + "/node_modules/vue/dist/vue.esm-browser.prod.js",

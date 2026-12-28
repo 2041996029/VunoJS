@@ -88,7 +88,7 @@ export async function checkCatalog(p, kind, width) {
       await $(".cat-live .demo-stack").waitFor();
       const code = readFileSync(dir + "/Demo" + name.slice(2) + ".vue", "utf8").trim();
       assert.equal(await $(".cat-code").innerText(), code, name);
-      assert(code.includes("@vunojs/" + kind));
+        assert(code.includes("@vunojs-ui/" + kind));
       assert(code.includes("<" + name + " "));
       assert((await $(".cat-tips").innerText()).includes("常见错误"));
       await checkFoundation(p, name, width);

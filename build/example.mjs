@@ -26,7 +26,7 @@ for (const kind of ["vue", "uni"]) {
 }
 const projectNames = names.filter((name) => new RegExp("<" + name + "\\s").test(demo));
 const imports = projectNames
-  .map((name) => "import " + name + ' from "@vunojs/uni/' + name + '.vue"')
+  .map((name) => "import " + name + ' from "@vunojs-ui/uni/' + name + '.vue"')
   .join("\n");
 mkdirSync("apps/uni/src/pages/index", { recursive: true });
 for (const dir of ["apps/vue/src", "apps/uni/src/pages/index"]) {
@@ -42,9 +42,9 @@ const uniIndex = fill(
   ),
   "/* imports */",
   imports +
-    '\nimport {usePagination} from "@vunojs/uni/pagination"' +
-    '\nimport {useTask} from "@vunojs/uni/task"' +
-    '\nimport {useForm} from "@vunojs/uni/form"\nimport {valid as isValidDate} from "@vunojs/uni/dates"',
+    '\nimport {usePagination} from "@vunojs-ui/uni/pagination"' +
+    '\nimport {useTask} from "@vunojs-ui/uni/task"' +
+    '\nimport {useForm} from "@vunojs-ui/uni/form"\nimport {valid as isValidDate} from "@vunojs-ui/uni/dates"',
     "Project.vue imports",
 );
 const uniIndex2 = fill(
@@ -65,7 +65,7 @@ const webProject = fill(
   "/* imports */",
   "import {useForm,useTask,usePagination,isValidDate," +
     projectNames.join(",") +
-    '} from "@vunojs/vue"',
+    '} from "@vunojs-ui/vue"',
   "Project.vue imports",
 );
 const webProject2 = fill(
@@ -87,7 +87,7 @@ for (const web of [true, false]) {
     fill(
       readFileSync("example/account.ts", "utf8"),
       "/* imports */",
-      web ? 'import {useTask} from "@vunojs/vue"' : 'import {useTask} from "@vunojs/uni/task"',
+      web ? 'import {useTask} from "@vunojs-ui/vue"' : 'import {useTask} from "@vunojs-ui/uni/task"',
       "account.ts imports",
     ) +
       "\n" +
@@ -136,13 +136,13 @@ for (const web of [true, false]) {
     let source = readFileSync("example/" + page + ".vue", "utf8");
     const used = names.filter((name) => new RegExp("<" + name + "\\s").test(source));
     const bindings = web
-      ? "import {" + [...hooks, ...used].join(",") + '} from "@vunojs/vue"'
+      ? "import {" + [...hooks, ...used].join(",") + '} from "@vunojs-ui/vue"'
       : [
-          ...used.map((name) => "import " + name + ' from "@vunojs/uni/' + name + '.vue"'),
+          ...used.map((name) => "import " + name + ' from "@vunojs-ui/uni/' + name + '.vue"'),
           ...hooks.map((hook) =>
             hook === "isValidDate"
-              ? 'import {valid as isValidDate} from "@vunojs/uni/dates"'
-              : "import {" + hook + '} from "@vunojs/uni/' + hook.slice(3).toLowerCase() + '"',
+              ? 'import {valid as isValidDate} from "@vunojs-ui/uni/dates"'
+              : "import {" + hook + '} from "@vunojs-ui/uni/' + hook.slice(3).toLowerCase() + '"',
           ),
         ].join("\n");
     if (web) {

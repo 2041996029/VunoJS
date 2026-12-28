@@ -32,7 +32,7 @@ async function inspect() {
       const sample = await page.$(".catalog-sample");
       assert(sample, name);
       assert(
-        (await (await page.$(".cat-code")).text()).includes("@vunojs/uni/" + name + ".vue"),
+        (await (await page.$(".cat-code")).text()).includes("@vunojs-ui/uni/" + name + ".vue"),
         name,
       );
       console.log(name, "demo mounted");

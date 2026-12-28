@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { useForm } from "../apps/vue/node_modules/@vunojs/vue/index.js";
+import { useForm } from "../apps/vue/node_modules/@vunojs-ui/vue/index.js";
 
 const original = { name: "初值", tags: ["保留"], remind: false };
 const form = useForm(original, (data) => ({ name: data.name.trim() ? "" : "必填" }));

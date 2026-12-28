@@ -122,41 +122,41 @@ log("1/5 源码静态覆盖检查...");
   );
 }
 
-// ---------- 2. 已安装 @vunojs/uni 包静态覆盖 ----------
-log("2/5 已安装 @vunojs/uni 静态覆盖检查...");
-const uniInstalledDir = resolve(labRoot, "apps/uni/node_modules/@vunojs/uni");
+// ---------- 2. 已安装 @vunojs-ui/uni 包静态覆盖 ----------
+log("2/5 已安装 @vunojs-ui/uni 静态覆盖检查...");
+const uniInstalledDir = resolve(labRoot, "apps/uni/node_modules/@vunojs-ui/uni");
 let installedUniManifest = null;
 if (existsSync(uniInstalledDir)) {
   if (!existsSync(join(uniInstalledDir, "brand-console.ts"))) {
     throw new Error(
-      "已安装的 @vunojs/uni 缺少 brand-console.ts（很可能是旧构建）。" +
+      "已安装的 @vunojs-ui/uni 缺少 brand-console.ts（很可能是旧构建）。" +
         "请先完成源码注入，再重新执行 pnpm run build 与 ./build/clients.ps1 后复跑本测试。",
     );
   }
   const stats = checkCoverage(
     uniInstalledDir,
-    "已安装 @vunojs/uni",
+    "已安装 @vunojs-ui/uni",
     "\n已安装包仍是旧构建：完成源码注入后请重新执行 pnpm run build 与 ./build/clients.ps1，再复跑本测试。",
   );
   installedUniManifest = JSON.parse(
     readFileSync(join(uniInstalledDir, "package.json"), "utf8"),
   );
   pass(
-    "已安装 @vunojs/uni 静态覆盖: " + stats.vue + " 个 Hn*.vue + " + stats.ts + " 个运行时 .ts；" +
+    "已安装 @vunojs-ui/uni 静态覆盖: " + stats.vue + " 个 Hn*.vue + " + stats.ts + " 个运行时 .ts；" +
       "sideEffects=" + JSON.stringify(installedUniManifest.sideEffects),
   );
 } else {
-  log("[skip] 未找到已安装的 @vunojs/uni（尚未执行 pnpm run build 与 ./build/clients.ps1）");
+  log("[skip] 未找到已安装的 @vunojs-ui/uni（尚未执行 pnpm run build 与 ./build/clients.ps1）");
 }
 
 // ---------- 3. Vue 安装包浏览器控制台 ----------
 log("3/5 Vue 安装包浏览器控制台检查...");
-const vueInstalledDir = resolve(labRoot, "apps/vue/node_modules/@vunojs/vue");
+const vueInstalledDir = resolve(labRoot, "apps/vue/node_modules/@vunojs-ui/vue");
 if (existsSync(join(vueInstalledDir, "index.js"))) {
   const vueIndex = readFileSync(join(vueInstalledDir, "index.js"), "utf8");
   if (!vueIndex.includes(BRAND_SITE)) {
     throw new Error(
-      "已安装的 @vunojs/vue/index.js 未包含 VunoJS 标识（很可能是旧构建）。" +
+      "已安装的 @vunojs-ui/vue/index.js 未包含 VunoJS 标识（很可能是旧构建）。" +
         "请先完成源码注入，再重新执行 pnpm run build 与 ./build/clients.ps1 后复跑本测试。",
     );
   }
@@ -176,7 +176,7 @@ if (existsSync(join(vueInstalledDir, "index.js"))) {
           if (id !== resolvedEntry) return;
           return [
             'import { createApp, h } from "vue";',
-            'import { HnButton, HnTag } from "@vunojs/vue";',
+            'import { HnButton, HnTag } from "@vunojs-ui/vue";',
             'const app = createApp({ render: () => h("div", [h(HnButton, { label: "VunoJS" }), h(HnTag, { label: "VunoJS" })]) });',
             'app.mount("#app");',
             "globalThis.__brandVueProbeMounted = true;",
@@ -253,7 +253,7 @@ if (existsSync(join(vueInstalledDir, "index.js"))) {
     await browser.close();
   }
 } else {
-  log("[skip] 未找到已构建的 @vunojs/vue/index.js（尚未执行构建与安装）");
+  log("[skip] 未找到已构建的 @vunojs-ui/vue/index.js（尚未执行构建与安装）");
 }
 
 // ---------- 4. uni H5 / 微信小程序构建产物 ----------
@@ -284,7 +284,7 @@ function checkArtifactDir(dir, label) {
     throw new Error(
       label + " 构建产物中未找到同时包含 VunoJS 与 VunoJS.com 的标识（已扫描 " +
         files.length + " 个 JS/HTML 文件）。请在源码注入后重新构建 uni 产物；" +
-        "uni 单组件构建还需要 @vunojs/uni 的 package.json sideEffects 保留 ./brand-console.ts" +
+        "uni 单组件构建还需要 @vunojs-ui/uni 的 package.json sideEffects 保留 ./brand-console.ts" +
         "（由 lab/build/pack.mjs 生成）。",
     );
   }
@@ -301,7 +301,7 @@ log("5/5 源码级最小 Vite 构建（单组件/单模块副作用导入运行�
 {
   const tempRoot = resolve(labRoot, "test-results", ".brand-console-probe-" + process.pid);
   rmSync(tempRoot, { recursive: true, force: true });
-  const tempPkg = resolve(tempRoot, "node_modules", "@vunojs", "uni");
+  const tempPkg = resolve(tempRoot, "node_modules", "@vunojs-ui", "uni");
   mkdirSync(tempPkg, { recursive: true });
   // 复制源码快照为临时包；sideEffects 沿用已安装包的发布清单，使探针贴近真实消费端构建。
   for (const name of readdirSync(componentsDir)) {
@@ -312,7 +312,7 @@ log("5/5 源码级最小 Vite 构建（单组件/单模块副作用导入运行�
     join(tempPkg, "package.json"),
     JSON.stringify(
       {
-        name: "@vunojs/uni",
+        name: "@vunojs-ui/uni",
         version: "0.0.0-brand-probe",
         private: true,
         type: "module",
@@ -327,21 +327,21 @@ log("5/5 源码级最小 Vite 构建（单组件/单模块副作用导入运行�
     {
       entry: "single-sfc.mjs",
       label: "单组件引入 HnButton.vue",
-      code: 'import HnButton from "@vunojs/uni/HnButton.vue";\nexport default HnButton;\n',
+      code: 'import HnButton from "@vunojs-ui/uni/HnButton.vue";\nexport default HnButton;\n',
     },
     {
       entry: "multi-sfc.mjs",
       label: "多组件 + 双 script 块引入 HnDropdown/HnButton/HnTag",
       code:
-        'import HnDropdown from "@vunojs/uni/HnDropdown.vue";\n' +
-        'import HnButton from "@vunojs/uni/HnButton.vue";\n' +
-        'import HnTag from "@vunojs/uni/HnTag.vue";\n' +
+        'import HnDropdown from "@vunojs-ui/uni/HnDropdown.vue";\n' +
+        'import HnButton from "@vunojs-ui/uni/HnButton.vue";\n' +
+        'import HnTag from "@vunojs-ui/uni/HnTag.vue";\n' +
         "export default [HnDropdown, HnButton, HnTag];\n",
     },
     {
       entry: "single-module.mjs",
       label: "单运行时模块引入 dates.ts",
-      code: 'import { today } from "@vunojs/uni/dates";\nexport default today();\n',
+      code: 'import { today } from "@vunojs-ui/uni/dates";\nexport default today();\n',
     },
   ];
   try {
@@ -379,7 +379,7 @@ log("5/5 源码级最小 Vite 构建（单组件/单模块副作用导入运行�
           "源码级 Vite 探针（" + item.label + "）应打印 1 次品牌标识，实际 " +
             brand.length + " 次。请检查该入口的 brand-console 导入、模块是否被缓存共享；" +
             "若为 0 次，还可能是消费端按 package.json sideEffects 摇掉了裸导入，" +
-            "请确认 @vunojs/uni 的 sideEffects 保留 ./brand-console.ts（由 lab/build/pack.mjs 生成）" +
+            "请确认 @vunojs-ui/uni 的 sideEffects 保留 ./brand-console.ts（由 lab/build/pack.mjs 生成）" +
             "并已重新构建安装。收到控制台消息: " + JSON.stringify(received),
         );
       }

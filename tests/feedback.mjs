@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { effectScope, nextTick, reactive } from "../apps/vue/node_modules/vue/index.mjs";
-import { useTask, HnToast } from "../apps/vue/node_modules/@vunojs/vue/index.js";
+import { useTask, HnToast } from "../apps/vue/node_modules/@vunojs-ui/vue/index.js";
 
 const scope = effectScope();
 const task = scope.run(useTask);

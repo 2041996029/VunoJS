@@ -187,7 +187,7 @@ for (const name of methodComponents)
 
 for (const name of methodComponents) {
   const distFile = "dist/vue/" + name + ".vue.d.ts";
-  const installedFile = "apps/vue/node_modules/@vunojs/vue/" + name + ".vue.d.ts";
+  const installedFile = "apps/vue/node_modules/@vunojs-ui/vue/" + name + ".vue.d.ts";
   for (const file of [distFile, installedFile]) {
     assert(existsSync(file), "缺少 " + file + "，请先构建并安装");
     assert.deepEqual(
@@ -203,23 +203,23 @@ for (const name of methodComponents) {
 }
 
 for (const kind of ["vue", "uni"]) {
-  const pack = "apps/" + kind + "/node_modules/@vunojs/" + kind;
+  const pack = "apps/" + kind + "/node_modules/@vunojs-ui/" + kind;
   const manifest = JSON.parse(readFileSync(pack + "/package.json", "utf8"));
-  assert.equal(manifest.name, "@vunojs/" + kind);
+  assert.equal(manifest.name, "@vunojs-ui/" + kind);
   const hashes = JSON.parse(readFileSync(pack + "/sources.json", "utf8"));
   for (const name of ["HnTable", ...methodComponents]) {
     const file = name + ".vue";
     const hash = createHash("sha256").update(readFileSync("packages/components/" + file)).digest("hex");
-    assert.equal(hashes[file], hash, "已安装的 @vunojs/" + kind + " 不是当前源码构建的：" + file);
+    assert.equal(hashes[file], hash, "已安装的 @vunojs-ui/" + kind + " 不是当前源码构建的：" + file);
     if (kind === "uni") {
       assert(
         readFileSync("packages/components/" + file).equals(readFileSync(pack + "/" + file)),
-        "已安装的 @vunojs/uni 源码与当前源码不一致：" + file,
+        "已安装的 @vunojs-ui/uni 源码与当前源码不一致：" + file,
       );
     } else {
       assert(
         readFileSync("dist/vue/" + name + ".vue.d.ts").equals(readFileSync(pack + "/" + name + ".vue.d.ts")),
-        "已安装的 @vunojs/vue 声明与本次构建不一致：" + name,
+        "已安装的 @vunojs-ui/vue 声明与本次构建不一致：" + name,
       );
     }
   }
@@ -237,7 +237,7 @@ for (const kind of ["vue", "uni"]) {
   assert(template.includes("$slots && $slots.actions"), "actions 插槽缺少无插槽时的默认回退守卫");
   for (const file of [
     "dist/vue/HnTable.vue.d.ts",
-    "apps/vue/node_modules/@vunojs/vue/HnTable.vue.d.ts",
+    "apps/vue/node_modules/@vunojs-ui/vue/HnTable.vue.d.ts",
   ]) {
     assert(existsSync(file), "缺少 " + file);
     const slots = tableSlotProps("HnTable", readFileSync(file, "utf8"));
@@ -250,8 +250,8 @@ for (const kind of ["vue", "uni"]) {
 // ---------- 3. 微信编译产物：插槽静态编译、默认回退与 mp-logic 依赖的字段 ----------
 {
   const mp = "apps/uni/dist/build/mp-weixin";
-  const tableWxml = mp + "/node-modules/@vunojs/uni/HnTable.wxml";
-  const tableJs = mp + "/node-modules/@vunojs/uni/HnTable.js";
+  const tableWxml = mp + "/node-modules/@vunojs-ui/uni/HnTable.wxml";
+  const tableJs = mp + "/node-modules/@vunojs-ui/uni/HnTable.js";
   const demoWxml = mp + "/pages/catalog/DemoTable.wxml";
   const demoJs = mp + "/pages/catalog/DemoTable.js";
   for (const file of [tableWxml, tableJs, demoWxml, demoJs])

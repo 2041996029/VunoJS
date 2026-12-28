@@ -7,7 +7,7 @@ try {
     try {
       npm.cmd ci --no-audit --no-fund
       if ($LASTEXITCODE) { throw "npm ci $kind" }
-      npm.cmd install --no-save --no-audit --no-fund "../../artifacts/vunojs-$kind-$version.tgz"
+      npm.cmd install --no-save --no-audit --no-fund "../../artifacts/vunojs-ui-$kind-$version.tgz"
       if ($LASTEXITCODE) { throw "install $kind" }
       npm.cmd run build
       if ($LASTEXITCODE) { throw "build $kind" }

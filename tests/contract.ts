@@ -1,4 +1,4 @@
-import {HnSelect,HnDatePicker,HnInputNumber,HnProTable,HnTree} from '@vunojs/vue';
+import {HnSelect,HnDatePicker,HnInputNumber,HnProTable,HnTree} from '@vunojs-ui/vue';
 type P<T extends abstract new (...args:any)=>any> = InstanceType<T>['$props'];
 const single:P<typeof HnSelect>={label:'x',options:['a'],modelValue:'a','onUpdate:modelValue':(v:string)=>{}};
 const multi:P<typeof HnSelect>={label:'x',multiple:true,options:['a'],modelValue:['a'],'onUpdate:modelValue':(v:string[])=>{}};

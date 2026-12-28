@@ -112,9 +112,11 @@ for (const kind of ["vue", "uni"]) {
   const dir = "dist/" + kind;
   copyFileSync("LICENSE", dir + "/LICENSE");
   copyFileSync("THIRD_PARTY_NOTICES.md", dir + "/THIRD_PARTY_NOTICES.md");
+  copyFileSync(source + "/README.md", dir + "/README.md");
   const meta = {
-    name: "@vunojs/" + kind,
+    name: "@vunojs-ui/" + kind,
     files: [
+      "README.md",
       "LICENSE",
       "THIRD_PARTY_NOTICES.md",
       "sources.json",
@@ -125,8 +127,28 @@ for (const kind of ["vue", "uni"]) {
     ],
     version,
     description: "Vuno JS UI components for " + (kind === "vue" ? "Vue 3" : "uni-app"),
+    keywords: [
+      "vue",
+      "vue3",
+      "uni-app",
+      "ui",
+      "components",
+      "design-system",
+      "vunojs",
+      "h5",
+      "wechat",
+      "mini-program",
+    ],
+    homepage: "https://2041996029.github.io/VunoJS/",
+    repository: {
+      type: "git",
+      url: "git+https://github.com/2041996029/VunoJS.git",
+      directory: "packages/components",
+    },
+    bugs: { url: "https://github.com/2041996029/VunoJS/issues" },
+    author: "huanian",
     license: "MIT",
-    private: true,
+    publishConfig: { access: "public" },
     // brand-console 是品牌控制台副作用入口；index.ts / index.js 为双宿主入口。
     // 仅标记 *.css 时 Vite 会把 uni 包 Hn*.vue 里的 `import "./brand-console"` 摇树掉。
     sideEffects: ["*.css", "./brand-console.ts", "./index.ts", "./index.js"],

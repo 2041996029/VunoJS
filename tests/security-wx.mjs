@@ -220,8 +220,8 @@ for (const { file, classes } of COMPILED_WXSS) {
 
 // 编译后的组件 WXML 必须把语义类带到小程序节点上，否则样式规则不会命中。
 const COMPILED_WXML = [
-  { file: "apps/uni/dist/build/mp-weixin/node-modules/@vunojs/uni/HnBreadcrumb.wxml", classes: ["hx-breadcrumb-current", "hx-breadcrumb-sep"] },
-  { file: "apps/uni/dist/build/mp-weixin/node-modules/@vunojs/uni/HnStatistic.wxml", classes: ["hx-stat-trend"] },
+  { file: "apps/uni/dist/build/mp-weixin/node-modules/@vunojs-ui/uni/HnBreadcrumb.wxml", classes: ["hx-breadcrumb-current", "hx-breadcrumb-sep"] },
+  { file: "apps/uni/dist/build/mp-weixin/node-modules/@vunojs-ui/uni/HnStatistic.wxml", classes: ["hx-stat-trend"] },
 ];
 for (const { file, classes } of COMPILED_WXML) {
   assert(exists(file), `${file} 缺失；请先执行 ./build/clients.ps1 装入最新组件包并重建微信产物`);

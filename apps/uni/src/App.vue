@@ -2,5 +2,5 @@
 export default {}
 </script>
 <style>
-@import "@vunojs/uni/style.css";
+@import "@vunojs-ui/uni/style.css";
 </style>

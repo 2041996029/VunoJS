@@ -26,7 +26,7 @@ for (const name of components) {
           if (path === id) return id;
         },
         load(path) {
-          if (path === id) return `import { ${name} } from "@vunojs/vue"; export default ${name}`;
+          if (path === id) return `import { ${name} } from "@vunojs-ui/vue"; export default ${name}`;
         },
       },
     ],

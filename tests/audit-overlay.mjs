@@ -1,7 +1,7 @@
 // VUNO-DX-001：同级 HnDialog 的显示层级与键盘确认目标必须一致。
-// 针对已安装的 @vunojs/vue 包运行：node tests/audit-overlay.mjs [lab 目录] [包目录]。
+// 针对已安装的 @vunojs-ui/vue 包运行：node tests/audit-overlay.mjs [lab 目录] [包目录]。
 // 包目录可显式传入或通过 HN_OVERLAY_PACKAGE 指定，便于在临时构建上做开发验证；
-// 默认检查 lab 与 apps/vue 已安装的 @vunojs/vue（与 tests/audit.mjs 一致的 page.route 方式）。
+// 默认检查 lab 与 apps/vue 已安装的 @vunojs-ui/vue（与 tests/audit.mjs 一致的 page.route 方式）。
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -16,17 +16,17 @@ const explicitPackage = process.argv[3] || process.env.HN_OVERLAY_PACKAGE;
 const targets = explicitPackage
   ? [{ label: resolve(explicitPackage), dir: resolve(explicitPackage) }]
   : [
-      { label: "node_modules/@vunojs/vue", dir: lab + "/node_modules/@vunojs/vue" },
-      { label: "apps/vue/node_modules/@vunojs/vue", dir: lab + "/apps/vue/node_modules/@vunojs/vue" },
+      { label: "node_modules/@vunojs-ui/vue", dir: lab + "/node_modules/@vunojs-ui/vue" },
+      { label: "apps/vue/node_modules/@vunojs-ui/vue", dir: lab + "/apps/vue/node_modules/@vunojs-ui/vue" },
     ].filter((target) => existsSync(target.dir + "/index.js"));
-assert.ok(targets.length, "找不到已安装的 @vunojs/vue 包（lab 或 apps/vue）");
+assert.ok(targets.length, "找不到已安装的 @vunojs-ui/vue 包（lab 或 apps/vue）");
 
 const vueDist = [
   lab + "/node_modules/vue/dist/vue.esm-browser.prod.js",
   lab + "/apps/vue/node_modules/vue/dist/vue.esm-browser.prod.js",
 ].find((file) => existsSync(file));
 assert.ok(vueDist, "找不到 vue 浏览器运行时");
-const fallbackCss = lab + "/apps/vue/node_modules/@vunojs/vue/style.css";
+const fallbackCss = lab + "/apps/vue/node_modules/@vunojs-ui/vue/style.css";
 
 const SITE = "http://overlay.test/";
 const HTML = [

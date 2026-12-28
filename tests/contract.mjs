@@ -1,5 +1,5 @@
 // 公开类型契约：把 tests/contract.ts 暂放到消费工程内，用严格 tsc 检查已安装的
-// @vunojs/vue 声明（Vue 3.5.46）。两个 @ts-expect-error 若不再报错会以 TS2578 失败。
+// @vunojs-ui/vue 声明（Vue 3.5.46）。两个 @ts-expect-error 若不再报错会以 TS2578 失败。
 import { copyFileSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";

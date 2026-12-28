@@ -2,14 +2,14 @@
 
 **<!--ledger:components-->117<!--/ledger:components--> 个组件家族 · <!--ledger:templates-->8<!--/ledger:templates--> 个页面模板 · Vue 3 / H5 / 微信小程序**
 
-用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.1 补丁正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.1) 修复 2026-12-28 深度审查全部 18 条记录，并新增控制台标识 `VunoJS · 官网：VunoJS.com`，提供两个独立安装包，尚未发布至 npm。
+用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布到 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。npm 发布待维护者账号与组织就绪后补发，将使用与本次 Release 相同的构建制品。
 
 ## 选择安装包
 
-| 使用场景 | 本地制品 | 接入方式 |
+| 使用场景 | 公开包名 | 接入方式 |
 |---|---|---|
-| 普通 Vue 3、响应式网页 | @vunojs/vue | ESM 具名导入、TypeScript 声明和公共样式 |
-| uni-app Vue 3 的 H5、微信小程序 | @vunojs/uni | 导入 SFC 和公共样式，由宿主编译 |
+| 普通 Vue 3、响应式网页 | @vunojs-ui/vue | ESM 具名导入、TypeScript 声明和公共样式 |
+| uni-app Vue 3 的 H5、微信小程序 | @vunojs-ui/uni | 导入 SFC 和公共样式，由宿主编译 |
 
 组件中心支持按中英文名和分类搜索，展示当前端的可复制源码、属性、事件、插槽及使用限制。`HnIcon` 内置 210 个 24×24 Vuno 自研原创线性图标（8 组，保留旧名称别名），`HnMotionIcon` 提供 18 个原创循环动效；可用 `size`、`color`、`label` 与 `stroke-width` 调整。官网提供 `/icons/`、`/motion-icons/` 与 `/moments/` 144 展廊。示例使用本地数据，不提供真实认证、上传或业务服务。当前不支持原生 App。
 
@@ -63,23 +63,25 @@ pnpm run preview
 
 ## 在自己的工程使用
 
-从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.1) 下载对应的 tgz 和 SHA256SUMS，或使用本地构建的 artifacts。将包复制到目标项目根目录，按宿主选择一条命令。
+当前版本请从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 下载对应的 tgz 和 `SHA256SUMS`，放在项目根目录后安装：
 
 ```sh
 # Vue 3 / PC Web
-npm install ./vunojs-vue-1.1.1.tgz
+npm install ./vunojs-ui-vue-1.1.2.tgz
 
 # uni-app / H5 / 微信小程序
-npm install ./vunojs-uni-1.1.1.tgz
+npm install ./vunojs-ui-uni-1.1.2.tgz
 ```
+
+安装前请对照 `SHA256SUMS` 核对摘要。`@vunojs-ui/vue` 与 `@vunojs-ui/uni` 的 npm 发布待账号与组织就绪后补发；届时可改用 `npm install @vunojs-ui/vue`（或 `npm install @vunojs-ui/uni`）安装同一构建制品。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
 
 以下为普通 Vue 示例。
 
 ```vue
 <script setup lang="ts">
 import { ref } from "vue"
-import { HnDatePicker } from "@vunojs/vue"
-import "@vunojs/vue/style.css"
+import { HnDatePicker } from "@vunojs-ui/vue"
+import "@vunojs-ui/vue/style.css"
 const date = ref("")
 </script>
 <template>
@@ -89,11 +91,11 @@ const date = ref("")
 </template>
 ```
 
-uni-app 请在 App.vue 的全局样式块导入 `@vunojs/uni/style.css`，在页面使用 `import HnDatePicker from "@vunojs/uni/HnDatePicker.vue"`，外层容器使用 view。切换深色时在 hx-root 同一节点添加 hx-dark。
+uni-app 请在 App.vue 的全局样式块导入 `@vunojs-ui/uni/style.css`，在页面使用 `import HnDatePicker from "@vunojs-ui/uni/HnDatePicker.vue"`，外层容器使用 view。切换深色时在 hx-root 同一节点添加 hx-dark。
 
-按需样式：`@vunojs/vue` 与 `@vunojs/uni` 均提供 `base.css`（主题 + 基础组件，不含 Moments/动效）与 `motion.css`（Moments/动效/MotionIcon）。只使用 Button、Input、Select、Table、Pagination 等基础组件时引入 `base.css` 即可；使用互动组件、`HnMotionIcon` 或 `variant="ink|pebble|leaf|tide|copy"` 等可选变体时按 `base.css` → `motion.css` 顺序引入；已有 `style.css` 接入保持不变。实测：完整 201,641 B / gzip 32,946 B，base 38,335 B / gzip 7,899 B，motion 163,305 B / gzip 25,306 B。
+按需样式：`@vunojs-ui/vue` 与 `@vunojs-ui/uni` 均提供 `base.css`（主题 + 基础组件，不含 Moments/动效）与 `motion.css`（Moments/动效/MotionIcon）。只使用 Button、Input、Select、Table、Pagination 等基础组件时引入 `base.css` 即可；使用互动组件、`HnMotionIcon` 或 `variant="ink|pebble|leaf|tide|copy"` 等可选变体时按 `base.css` → `motion.css` 顺序引入；已有 `style.css` 接入保持不变。实测：完整 201,641 B / gzip 32,946 B，base 38,335 B / gzip 7,899 B，motion 163,305 B / gzip 25,306 B。
 
-引入 `@vunojs/vue` 根入口或任一 `@vunojs/uni` 运行时组件/模块时，控制台会输出一次 `VunoJS · 官网：VunoJS.com`。该标识不依赖 DOM，Vue、uni H5 与微信小程序均生效，无需额外配置。
+引入 `@vunojs-ui/vue` 根入口或任一 `@vunojs-ui/uni` 运行时组件/模块时，控制台会输出一次 `VunoJS · 官网：VunoJS.com`。该标识不依赖 DOM，Vue、uni H5 与微信小程序均生效，无需额外配置。
 
 ## 支持与弃用
 

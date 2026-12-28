@@ -1,5 +1,5 @@
 // VUNO-COMP-001 / VUNO-COMP-003 回归：动态规则下的保存守卫与重置语义。
-// 默认针对已安装的 @vunojs/vue（apps/vue/node_modules/@vunojs/vue）；
+// 默认针对已安装的 @vunojs-ui/vue（apps/vue/node_modules/@vunojs-ui/vue）；
 // 可选第二参数指定包目录，仅用于源码 harness 在重新打包前的预验证。
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 const lab = resolve(process.argv[2] || ".");
 const pkgDir = process.argv[3]
   ? resolve(process.argv[3])
-  : resolve(lab, "apps/vue/node_modules/@vunojs/vue");
+  : resolve(lab, "apps/vue/node_modules/@vunojs-ui/vue");
 const req = createRequire(resolve(lab, "package.json"));
 const { chromium } = req("playwright-core");
 const vueFile = resolve(lab, "apps/vue/node_modules/vue/dist/vue.esm-browser.prod.js");
@@ -25,7 +25,7 @@ try {
     "/ui": resolve(pkgDir, "index.js"),
     "/css": existsSync(resolve(pkgDir, "style.css")) ? resolve(pkgDir, "style.css") : null,
   };
-  assert.ok(existsSync(files["/ui"]), "missing @vunojs/vue package: " + files["/ui"]);
+  assert.ok(existsSync(files["/ui"]), "missing @vunojs-ui/vue package: " + files["/ui"]);
   await page.route("https://fixture.invalid/**", (route) => {
     const path = new URL(route.request().url()).pathname;
     if (files[path]) return route.fulfill({ path: files[path] });

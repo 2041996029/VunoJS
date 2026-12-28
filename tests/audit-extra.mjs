@@ -11,8 +11,8 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   const files = {
     "/vue": lab + "/node_modules/vue/dist/vue.esm-browser.prod.js",
-    "/ui": lab + "/apps/vue/node_modules/@vunojs/vue/index.js",
-    "/css": lab + "/apps/vue/node_modules/@vunojs/vue/style.css",
+    "/ui": lab + "/apps/vue/node_modules/@vunojs-ui/vue/index.js",
+    "/css": lab + "/apps/vue/node_modules/@vunojs-ui/vue/style.css",
   };
   await page.route("https://fixture.invalid/**", (r) => {
     const k = new URL(r.request().url()).pathname;
