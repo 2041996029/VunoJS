@@ -146,7 +146,7 @@
 ## 常见问题
 
 ### Vuno JS 是免费的吗？
-Vuno JS 以 MIT 许可发布，源码和 v1.1.2 正式版可在 GitHub 查看；可直接从 GitHub Release 下载 v1.1.2 的 tgz 与 SHA256SUMS。npm 包名为 @vunojs-ui/vue 与 @vunojs-ui/uni，npm 发布待维护者账号与组织就绪后补发。
+Vuno JS 以 MIT 许可发布，源码和 v1.1.2 正式版可在 GitHub 查看；npm 包 @vunojs-ui/vue 与 @vunojs-ui/uni 已发布，也可从 GitHub Release 下载 tgz 与 SHA256SUMS 离线安装。
 
 ### 支持哪些平台？
 组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs-ui/vue 与 @vunojs-ui/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
@@ -155,7 +155,7 @@ Vuno JS 以 MIT 许可发布，源码和 v1.1.2 正式版可在 GitHub 查看；
 当前提供 117 个组件、126 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
 
 ### 如何安装和升级？
-当前从 GitHub Release 下载 v1.1.2 的 tgz 并核对 SHA256SUMS，在项目根目录执行 npm install ./vunojs-ui-vue-1.1.2.tgz（或 uni 包）；npm 包 @vunojs-ui/vue 与 @vunojs-ui/uni 待账号与组织就绪后补发，届时可改用 npm install。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
+通过 npm 安装 @vunojs-ui/vue 或 @vunojs-ui/uni；也可从 GitHub Release 下载 v1.1.2 的 tgz 并核对 SHA256SUMS 离线安装。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
 
 ### 在线演示的数据来自哪里？
 在线演示使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
