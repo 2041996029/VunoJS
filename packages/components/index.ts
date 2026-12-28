@@ -1,3 +1,4 @@
+import "./brand-console";
 import HnSelectSfc from "./HnSelect.vue";
 import HnDatePickerSfc from "./HnDatePicker.vue";
 import type { HnSelectComponent, HnDatePickerComponent } from "./contracts";

@@ -1,3 +1,4 @@
+import "./brand-console";
 import { computed, nextTick, ref, type Ref } from "vue";
 
 type Values = Record<string, string | string[] | boolean | number>;

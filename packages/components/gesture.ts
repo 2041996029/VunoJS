@@ -1,3 +1,4 @@
+import "./brand-console";
 import { ref } from "vue";
 export function reduced() {
   // #ifdef H5

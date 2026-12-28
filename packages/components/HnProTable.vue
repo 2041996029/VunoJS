@@ -25,6 +25,7 @@
   /></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   label: string;
   columns: { key: string; label: string }[];

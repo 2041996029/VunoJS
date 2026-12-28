@@ -48,6 +48,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useField } from "./field";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { bindNativeInput, hasNativeInput, inputText } from "./platform";

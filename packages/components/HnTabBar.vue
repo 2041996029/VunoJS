@@ -12,6 +12,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{
   items: { key: string; label: string; badge?: number }[];
   modelValue: string;

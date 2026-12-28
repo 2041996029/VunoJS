@@ -7,5 +7,6 @@
   ></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ items: { key: string; title: string; time: string; status?: string }[] }>();
 </script>

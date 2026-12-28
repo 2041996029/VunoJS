@@ -16,6 +16,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ label: string; content: string }>();
 import { useFloat, hoverDevice } from "./floating";
 import { ref } from "vue";

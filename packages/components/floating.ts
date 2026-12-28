@@ -1,3 +1,4 @@
+import "./brand-console";
 import { ref, watch, onBeforeUnmount, type Ref } from "vue";
 const stack: Array<() => void> = [];
 export function useFloat(open: Ref<boolean>, close: () => void, focus = true) {

@@ -9,6 +9,7 @@
   </button>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   href: string;
   label: string;

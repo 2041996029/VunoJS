@@ -10,6 +10,7 @@
   /></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { computed } from "vue";
 import { iconAliases, iconBodies, type IconName } from "./icons";
 // UI-56：全部 210 个图标为 Vuno 自研原创线稿（24×24、2px 圆角描边），

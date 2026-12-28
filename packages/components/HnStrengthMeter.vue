@@ -70,6 +70,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { inputText } from "./platform";
 

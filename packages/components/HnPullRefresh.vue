@@ -6,6 +6,7 @@
   /></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   refresh: (cancel: (f: () => void) => void) => Promise<void>;
   scrollTop?: number;

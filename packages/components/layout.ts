@@ -1,3 +1,4 @@
+import "./brand-console";
 import { onMounted, onBeforeUnmount, ref, type Ref } from "vue";
 const breakpoint = 760;
 type Sizing = {

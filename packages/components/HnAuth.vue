@@ -5,6 +5,7 @@
   ><view v-else><slot name="fallback">无权限</slot></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   grants: string[];
   requires: string[];

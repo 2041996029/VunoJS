@@ -15,6 +15,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   modelValue: boolean;
   steps: { title: string; message: string; target?: string }[];

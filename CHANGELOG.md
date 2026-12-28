@@ -1,5 +1,43 @@
 # Vuno JS 版本记录
 
+## 1.1.1（2026-12-28）
+
+> **Vuno JS 1.1.1 补丁正式版**：修复 2026-12-28 深度审查的 18 条记录（2 P1、10 P2、1 P3、3 条件风险、2 能力/治理缺口），并按用户要求在框架被使用时强制打印控制台标识 `VunoJS` 与官网域名 `VunoJS.com`；同时加入 `base.css` / `motion.css` 按需样式、实例方法元数据、HnTable 插槽、Vite 5.4.21 override 与支持周期/弃用治理。117 个组件家族、126 篇文档、8 个页面模板不变。GitHub Release 提供 `vunojs-vue-1.1.1.tgz` / `vunojs-uni-1.1.1.tgz` 与 `SHA256SUMS`；未发布 npm。发布说明见 <https://github.com/2041996029/VunoJS/releases/tag/v1.1.1>。
+
+### 新增
+
+- **[lab / 全入口] 控制台品牌标识**：使用 `@vunojs/vue` 根入口或任一 `@vunojs/uni` 运行时组件/模块时，控制台输出同一条消息 `VunoJS · 官网：VunoJS.com`（`console.info`，不可用时回退 `console.log`；不依赖 DOM/Vue，SSR 与微信编译安全）。`index.ts`、117 个 `Hn*.vue` 与 21 个运行时 `.ts` 全部加副作用导入；两包 `sideEffects` 标记 `./brand-console.ts`、`./index.ts`、`./index.js`，避免宿主把 uni 单组件导入摇树掉；单实例只打印一次。新增 `tests/brand-console.mjs` 覆盖源码、两宿主安装包、H5/微信构建产物与最小 Vite 运行时探针。
+- **[lab / 样式] 按需样式入口**：保留完整 `style.css`（旧顺序与旧规则兼容），新增 `base.css`（主题 + 基础组件 + 核心规则）与 `motion.css`（Moments / 动效 / MotionIcon），两包均发布三个 CSS 入口。按需只用基础组件时仅引 `base.css`（38,335 B / gzip 7,899 B；单按钮消费构建 CSS 31.25 kB / gzip 7.10 kB，不含 Moments/动效规则）；使用互动组件或可选变体时按 `base.css` → `motion.css` 顺序叠加（合计 201,640 B，与 full 差 1 B）；完整入口仍为 201,641 B / gzip 32,946 B。新增 `tests/style-budget.mjs` 与 `tests/motion-contrast.mjs`。
+- **[lab / HnTable] 单元格与操作列插槽**：新增静态具名作用域插槽 `cell`（`row` / `column` / `value`）与 `actions`（`row` / `select`），默认文本与默认「查看详情」完全保留；示例展示金额格式化（含 0 元）与两种行操作；选择、键盘与 760px 卡片布局保持兼容。对应 VUNO-BIZ-001。
+- **[lab / 组件中心] 实例方法元数据**：`build/catalog.mjs` 从 `defineExpose` 与生成的 Vue 声明提取 methods（名称、签名、参数、返回、平台、调用提示与 ref 示例），两端 `entries.ts` 与接口说明可查、可按方法名搜索目录；覆盖 7 个组件 8 个公开方法，签名与 `.vue.d.ts` 逐项一致。新增 `tests/api-methods-table.mjs`。对应 VUNO-COMP-007。
+- **[治理] 支持周期与弃用窗口**：公开候选包的 `CONTRIBUTING.md`/`README.md` 列出支持分支与窗口（`main`、1.1.x 稳定线、1.0.x 历史线）、90 天且跨一个已发布 minor 的弃用通知期、替代写法、最早移除版本、安全例外与发布责任轮值（`Release owner` / `Backup`），并附从通知到停止支持的核对示例。对应 VUNO-GOV-001。
+
+### 修复
+
+- **VUNO-DX-001（P1）同级弹层显示与键盘确认错层**：`browser.ts` 把显示层级、焦点和键盘统一按打开顺序管理；仅把直接包裹 pane 的 `.hx-shade` 当作层级根（弹窗内嵌 `HnLoading` 不再误用祖先 Dialog 的遮罩并争抢同一 `z-index`），按已打开层动态分配高于栈顶的 `z-index`（尊重宿主自定义值与 `!important`），解绑时原样恢复 inline 值与 priority；用 `MutationObserver` 防止重渲染回刷；中间层卸载后焦点回落到仍打开的顶层。新增 `tests/audit-overlay.mjs`（42 场景：两模板顺序 × 两开启顺序 × 1280/375、Tab/Enter/Esc、遮罩、自定义 z-index、动态样式、卸载、嵌套下拉与嵌套 Loading）。
+- **VUNO-COMP-001（P1）异步校验期间新增必填仍提交**：`HnProForm` 将有效字段与规则签名纳入操作代次，异步校验后、调用 `save` 前按当前 `fields` 重新校验；新规则不通过时保存 0 次并提示补全，规则变化但通过时要求重新保存，旧成功提示不出现；等价数组重建、隐藏条件字段变化不误取消。保存/回读、`recordKey`、回调替换、超时与卸载语义保留。新增 `tests/audit-proform.mjs`。
+- **VUNO-COMP-003（P2）失败后重置仍称草稿已保留**：`HnProForm` 封装 reset，空闲时恢复初值、清除 `submitted` 与普通失败/规则/成功提示；超时且写入结果未确认的警告保留。
+- **VUNO-COMP-002（P2）Cascader 懒加载更换后父节点被当叶子提交**：`tree.ts` 的 `toggle` 返回 `loaded`/`ready`/`failed`/`stale`/`disabled`，复用同修订在途请求；`HnCascader` 只在加载完成（含真实空子树）时继续，`load` 变化作废旧选择/同步、按新加载器重解析，旧响应不触发更新，新叶子只上报完整路径一次。
+- **VUNO-COMP-004（P2）验证码中间格退格后再输入错位**：`HnOtpInput` 保留内部槽位位置，区分自身回写与外部同步；1234 第二格退格再输 5 得到模型 1534、槽位 1/5/3/4，`complete` 仅一次；支持整段输入、中间删除、跨格退格、外部清空/赋值；`numeric` 切换原位清洗非法字符并回写。
+- **VUNO-COMP-005（P2）不足一屏时动态开启 more 不补拉**：`HnVirtualList` 监听 `more` 上升沿、`height`/`rowHeight` 变化（H5 叠加 `ResizeObserver`），按条数修订号去重；首次开放且不足一屏补拉一次，空响应或同条数替换不自旋，条数增长逐页补拉至填满，完整列表可离开底部再触底重试，卸载断开观察。
+- **VUNO-COMP-006（P2）树展开状态不可被辅助技术读取**：`HnTree` 分支 `treeitem` 同步 `aria-expanded`、叶子省略；隐藏展开按钮保持 `aria-hidden`/`tabindex=-1`；鼠标点击隐藏按钮后焦点回到同行 treeitem，键盘左右/上下键与懒加载失败重试保持正确。
+- **VUNO-DX-002（P2）按需按钮仍加载全库样式**：见「新增 / 按需样式入口」；full 入口经字节级对照仅差 ChipInput 动画一处。
+- **VUNO-QA-001（P2）固定等待短于入场动效导致门禁飘移**：ChipInput 入场只保留位移/缩放，文字 `opacity` 恒为 1，保留 4.5:1 阈值与 `prefers-reduced-motion`；`tests/a11y.mjs` 改为每次演示显式采样点击后 ~100ms 转场态与 ≥350ms 稳态（936 scans），记录 opacity；`tests/motion-contrast.mjs` 另用暂停动画做确定性转场、双主题/双宿主/减动对比（18 runs / 42 phases）。
+- **VUNO-SITE-001（P2）Moments 搜索范围声明不实**：搜索范围写入可见标签、placeholder 与 `aria-label`（随当前来源）；当前来源零命中时列出其他来源命中数并提供切换按钮（保留搜索词并将焦点交还搜索框），支持清空。
+- **VUNO-SITE-002（P2）设置抽屉演示承诺会话保存**：文案改为仅当前示例生效、不写入浏览器存储，切换来源/筛选/刷新会重置；状态与承诺一致。
+- **VUNO-OPS-001（P3）窄屏标题孤字与内部批次占首屏**：Moments 标题收紧为「144 个交互示例，在 Vuno 里全部复刻。」，首屏移除 UI-52/53/54 批次，批次信息由更新日志承载；320/375 无孤字、无横向溢出。
+- **VUNO-OPS-002（风险）主脚本不可用时演示页白屏**：Vue 与 uni H5 的 `index.html` 根容器加入延迟显现的静态加载说明、网络/脚本拦截提示与原生「重新加载」链接，并用 `<noscript>` 提供禁 JS 兜底；正常加载无闪现，慢加载可见，脚本被阻断仍有恢复路径。
+- **VUNO-WX-001（风险）Web 标签选择器进入微信样式**：`HnBreadcrumb` 当前项/分隔符与 `HnStatistic` 趋势文本加语义类，`admin.css`/`admin-pro.css` 的 `span`/`uni-text` 标签选择器替换为类选择器；管理模板编译不再出现不支持 `span` 的告警，当前项强调/截断与趋势色保持。
+
+### 安全
+
+- **VUNO-SEC-001（风险）uni 工具链 Vite 落在 GHSA-93m4-6634-74q7 影响区间**：`apps/uni` 通过 `overrides` 将实际安装的 Vite 从 5.2.8 升到修复版 **5.4.21**（DCloud 插件版本保持 `3.0.0-5030420261029002`；其精确 peer 仍为 5.2.8，故用 override 并做 H5 + 微信构建验证），锁文件同步更新；`apps/uni` 与 `apps/vue` 的开发服务器显式绑定 `127.0.0.1` 并启用 `server.fs.strict`。`apps/vue`/`apps/uni` 的 `package.json` 记录仅允许 `esbuild` 安装脚本（npm 11.17 的 `allowScripts`），保证 `clients.ps1` 在严格告警环境下可重复构建。新增 `tests/security-wx.mjs`。残余：强制 override 属于超出 DCloud 声明的兼容验证，升级 DCloud 后建议移除；未做微信开发者工具/真机运行与其它公告全量审计。
+
+### 文档与工程
+
+- 新增审查回归并纳入 `pnpm run verify`：`audit-overlay`、`audit-proform`、`audit-components`、`api-methods-table`、`brand-console`、`boot-fallback`、`security-wx`、`style-budget`、`motion-contrast`，增强 `a11y`；新增文件已审核入 `repository/files.json` 与候选账本（299 条）。
+- 组件文档、样式接入说明、贡献政策与状态/工作记录同步；`lab/apps/vue/package.json` 与 `lab/apps/uni/package.json` 允许 `esbuild` 安装脚本。未改旧 Web、旧 uni 与 `huanian-site`（独立站点未同步本轮官网改动）。
+
 ## 1.1.0（2026-12-26）
 
 **1.1.0 正式版总览**：117 个组件家族（1.0.0 基础上 +35）、8 个页面模板（+2）、210 个 Vuno 自研原创 HnIcon 线性图标（8 组 / 21 个旧别名 / 231 个可用名）、18 个 HnMotionIcon 原创循环动效；新增 HnCommandPalette、HnWatermark、HnOtpInput、HnMotionIcon 与 31 个 UI Moments「互动」组件；官网新增 /icons/ 图标库、/motion-icons/ 动效图标页与 /moments/ 144 展廊；8 个模板升级（含 Admin Pro 与注册）；可访问性门禁 468 次 axe（117 组件 × 双端 × 1440/390）、微信 246 WXML / 130 WXSS、双包 1.1.0。GitHub Release 提供 `vunojs-vue-1.1.0.tgz` / `vunojs-uni-1.1.0.tgz` 与 `SHA256SUMS`；未发布 npm。

@@ -20,6 +20,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useModal } from "./overlay";
 const props = defineProps<{
   modelValue: boolean;

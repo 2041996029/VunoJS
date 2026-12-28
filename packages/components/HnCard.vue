@@ -9,5 +9,6 @@
   /></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ title?: string; description?: string }>();
 </script>

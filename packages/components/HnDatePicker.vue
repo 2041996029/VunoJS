@@ -79,6 +79,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useField } from "./field";
 import { ref, computed, watch } from "vue";
 import { calendar, monthAt, today, valid } from "./dates";

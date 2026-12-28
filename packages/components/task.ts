@@ -1,3 +1,4 @@
+import "./brand-console";
 import { getCurrentScope, onScopeDispose } from "vue";
 
 type Outcome<T> =

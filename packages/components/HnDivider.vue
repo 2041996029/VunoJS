@@ -8,6 +8,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ vertical?: boolean; label?: string; gap?: number }>();
 import { computed } from "vue";
 const space = computed(() => Math.max(0, props.gap ?? 12) + "px");

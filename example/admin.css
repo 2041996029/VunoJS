@@ -356,7 +356,8 @@
   min-width: 0;
 }
 .va-crumb .hx-inline,
-.va-crumb span {
+.va-crumb .hx-breadcrumb-current,
+.va-crumb .hx-breadcrumb-sep {
   font-size: 13px;
   line-height: 1.4;
   white-space: nowrap;
@@ -367,7 +368,7 @@
 .va-crumb .hx-inline:hover {
   color: var(--hn-accent);
 }
-.va-crumb span[aria-current="page"] {
+.va-crumb .hx-breadcrumb-current {
   color: var(--hn-ink);
   font-weight: 600;
   overflow: hidden;
@@ -1479,7 +1480,8 @@
   min-width: 0;
 }
 .va :deep(.va-crumb .hx-inline),
-.va :deep(.va-crumb uni-text) {
+.va :deep(.va-crumb .hx-breadcrumb-current),
+.va :deep(.va-crumb .hx-breadcrumb-sep) {
   font-size: 13px;
   line-height: 1.4;
   white-space: nowrap;
@@ -1490,7 +1492,7 @@
 .va :deep(.va-crumb .hx-inline:hover) {
   color: var(--hn-accent);
 }
-.va :deep(.va-crumb uni-text[aria-current="page"]) {
+.va :deep(.va-crumb .hx-breadcrumb-current) {
   color: var(--hn-ink);
   font-weight: 600;
   overflow: hidden;

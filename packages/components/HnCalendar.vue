@@ -32,6 +32,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   modelValue: string;
   min?: string;

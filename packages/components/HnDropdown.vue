@@ -27,6 +27,7 @@
 let dropdownSeed = 0;
 </script>
 <script setup lang="ts">
+import "./brand-console";
 import { ref } from "vue";
 import { useFloat } from "./floating";
 defineProps<{

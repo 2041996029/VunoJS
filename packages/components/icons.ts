@@ -1,3 +1,4 @@
+import "./brand-console";
 // 此文件由 lab/build/icons.mjs 依据 lab/build/icon-manifest.mjs 与 lab/build/icon-paths.mjs 生成；请勿手改图标路径。
 // UI-56：全部 210 个图标均为 Vuno 自研原创线稿（从零绘制）；不包含任何第三方图标数据或许可。
 // HnIcon 以 SVG mask + currentColor 渲染；旧名称通过 iconAliases 兼容。

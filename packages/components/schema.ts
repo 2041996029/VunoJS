@@ -1,3 +1,4 @@
+import "./brand-console";
 export type RecordValues = Record<string, string>;
 export type FieldSpec = {
   key: string;

@@ -13,6 +13,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{
   modelValue: boolean;
   title: string;

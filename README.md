@@ -2,7 +2,7 @@
 
 **<!--ledger:components-->117<!--/ledger:components--> 个组件家族 · <!--ledger:templates-->8<!--/ledger:templates--> 个页面模板 · Vue 3 / H5 / 微信小程序**
 
-用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.0 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.0) 提供两个独立安装包，尚未发布至 npm。
+用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.1 补丁正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.1) 修复 2026-12-28 深度审查全部 18 条记录，并新增控制台标识 `VunoJS · 官网：VunoJS.com`，提供两个独立安装包，尚未发布至 npm。
 
 ## 选择安装包
 
@@ -63,14 +63,14 @@ pnpm run preview
 
 ## 在自己的工程使用
 
-从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.0) 下载对应的 tgz 和 SHA256SUMS，或使用本地构建的 artifacts。将包复制到目标项目根目录，按宿主选择一条命令。
+从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.1) 下载对应的 tgz 和 SHA256SUMS，或使用本地构建的 artifacts。将包复制到目标项目根目录，按宿主选择一条命令。
 
 ```sh
 # Vue 3 / PC Web
-npm install ./vunojs-vue-1.0.0.tgz
+npm install ./vunojs-vue-1.1.1.tgz
 
 # uni-app / H5 / 微信小程序
-npm install ./vunojs-uni-1.0.0.tgz
+npm install ./vunojs-uni-1.1.1.tgz
 ```
 
 以下为普通 Vue 示例。
@@ -90,6 +90,16 @@ const date = ref("")
 ```
 
 uni-app 请在 App.vue 的全局样式块导入 `@vunojs/uni/style.css`，在页面使用 `import HnDatePicker from "@vunojs/uni/HnDatePicker.vue"`，外层容器使用 view。切换深色时在 hx-root 同一节点添加 hx-dark。
+
+按需样式：`@vunojs/vue` 与 `@vunojs/uni` 均提供 `base.css`（主题 + 基础组件，不含 Moments/动效）与 `motion.css`（Moments/动效/MotionIcon）。只使用 Button、Input、Select、Table、Pagination 等基础组件时引入 `base.css` 即可；使用互动组件、`HnMotionIcon` 或 `variant="ink|pebble|leaf|tide|copy"` 等可选变体时按 `base.css` → `motion.css` 顺序引入；已有 `style.css` 接入保持不变。实测：完整 201,641 B / gzip 32,946 B，base 38,335 B / gzip 7,899 B，motion 163,305 B / gzip 25,306 B。
+
+引入 `@vunojs/vue` 根入口或任一 `@vunojs/uni` 运行时组件/模块时，控制台会输出一次 `VunoJS · 官网：VunoJS.com`。该标识不依赖 DOM，Vue、uni H5 与微信小程序均生效，无需额外配置。
+
+## 支持与弃用
+
+- **支持分支**：`main` 持续开发下一 minor；1.1.x 稳定线自 v1.2.0 正式发布日起至少 90 天继续接收 P0/P1 与安全修复；1.0.x 已结束常规支持。
+- **弃用窗口**：公开 API 的改名、行为变更或移除须至少提前 90 天且跨过一个已发布 minor 通知；CHANGELOG 与对应文档给出替代写法、迁移示例、通知版本、最早移除版本和停止支持日期。安全例外与顺延规则见[贡献说明](CONTRIBUTING.md)。
+- **责任轮值**：每个 minor/major 发布由 `Release owner` 与 `Backup` 两名维护者轮值，发布记录保留支持窗口、未决风险、制品校验与回滚信息。完整流程和核对示例见[贡献说明](CONTRIBUTING.md#支持周期)。
 
 ## 许可与反馈
 

@@ -23,6 +23,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   nodes: TreeNode[];
   modelValue: string[];
@@ -59,6 +60,8 @@ const labels = computed(() => level(props.modelValue).names);
 let syncRun = 0;
 let choiceRun = 0;
 let synced: string[] | null = null;
+let initialized = false;
+let seenLoad: Loader | undefined;
 onBeforeUnmount(() => {
   syncRun++;
   choiceRun++;
@@ -89,13 +92,12 @@ async function sync(values: string[]) {
       !children(node).length &&
       !Object.hasOwn(loaded.value, node.key)
     ) {
-      if (busy.value.includes(node.key)) {
-        pending = true;
-        break;
-      }
-      await toggle(node);
+      // 已有同键在途请求时 toggle 会复用同一次加载，避免重复请求或提前当作空子树。
+      const outcome = await toggle(node);
       if (run !== syncRun || intent !== choiceRun) return;
-      if (errors.value.includes(node.key) || busy.value.includes(node.key)) {
+      // 只有加载完成（含真实空结果）才继续解析；失败或已失效时保留模型等待重试，
+      // 不能把未确认的懒节点或其父节点当作完整路径清空或提交。
+      if (outcome !== "loaded" && outcome !== "ready") {
         pending = true;
         break;
       }
@@ -114,10 +116,24 @@ async function sync(values: string[]) {
   clear();
 }
 watch(
-  () => props.modelValue,
-  (values) => {
+  [() => props.modelValue, () => props.load],
+  ([values, load]) => {
     // 外部模型替换（或自身 emit 回写）都让正在等待的旧 pick / sync 失效。
     choiceRun++;
+    const loadChanged = initialized && load !== seenLoad;
+    initialized = true;
+    seenLoad = load;
+    if (loadChanged) {
+      // 加载器更换：useTree 已清空已加载子树，旧选择与旧同步一并作废；按新加载器重新对齐模型。
+      // 模型为空时只清浏览层级，不 emit，避免旧响应或旧选择写回宿主。
+      synced = null;
+      if (!values.length) {
+        path.value = [];
+        return;
+      }
+      void sync(values);
+      return;
+    }
     // 父级重渲染若只是新建了内容相同的数组，不重置用户手动“上一级”后的浏览层级。
     if (synced && sameKeys(synced, values)) return;
     void sync(values);
@@ -173,9 +189,13 @@ async function pick({ node, keys }: Choice) {
   if (node.disabled) return;
   const run = ++choiceRun;
   if (node.lazy && !children(node).length) {
-    await toggle(node);
+    const outcome = await toggle(node);
+    // 期间发生模型/节点/加载器变化或卸载：放弃这次选择，不更新层级也不提交。
     if (run !== choiceRun) return;
-    if (errors.value.includes(node.key) || !level(keys).names.length) return;
+    // 只有加载完成（含真实空结果）或无需加载时才允许提交；失败/失效保持原状。
+    if (outcome !== "loaded" && outcome !== "ready") return;
+    // 节点已不在当前树中（被删除）同样放弃，避免把过期路径当完整路径提交。
+    if (level(keys).names.length !== keys.length) return;
   }
   query.value = "";
   if (children(node).length) path.value = keys;

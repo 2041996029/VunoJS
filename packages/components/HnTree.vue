@@ -12,7 +12,7 @@
         :aria-expanded="r.expanded"
         aria-hidden="true"
         tabindex="-1"
-        @click="toggle(r.node)"
+        @click="expand($event, r.node)"
       >
         {{
           busy.includes(r.node.key)
@@ -28,6 +28,7 @@
         role="treeitem"
         :aria-level="r.depth + 1"
         :aria-checked="r.checked"
+        :aria-expanded="r.branch ? r.expanded : undefined"
         :disabled="r.node.disabled"
         @keydown="key($event, r.node)"
         @click="select(r.node)"
@@ -39,6 +40,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   nodes: TreeNode[];
   modelValue: string[];
@@ -79,6 +81,22 @@ function select(node: TreeNode) {
       ? props.modelValue.filter((k) => !ids.includes(k))
       : [...new Set([...props.modelValue, ...ids])],
   );
+}
+/**
+ * 视觉展开按钮是 aria-hidden + tabindex=-1 的辅助控件；鼠标点击后把焦点交还同行 treeitem，
+ * 展开/折叠状态由 treeitem 自身报告，焦点不留在隐藏按钮里（也保持键盘位置连续）。
+ */
+async function expand(e: Event, node: TreeNode) {
+  // #ifdef H5
+  const target =
+    e?.currentTarget instanceof Element
+      ? e.currentTarget.closest(".hx-tree-row")?.querySelector<HTMLElement>('[role="treeitem"]')
+      : null;
+  // #endif
+  await toggle(node);
+  // #ifdef H5
+  target?.focus();
+  // #endif
 }
 /**
  * 多选模型只应包含叶子键。懒加载完成（或节点结构变化）后，把模型里仍残留的

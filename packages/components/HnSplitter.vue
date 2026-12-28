@@ -22,6 +22,7 @@
   ></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ modelValue: number; initial?: number; min?: number; max?: number }>();
 const emit = defineEmits<{ "update:modelValue": [value: number] }>();
 import { computed, ref } from "vue";

@@ -22,6 +22,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ items: string[]; modelValue: string[]; disabled?: string[] }>();
 const emit = defineEmits<{ "update:modelValue": [keys: string[]] }>();
 import { ref, computed, onBeforeUnmount, onMounted } from "vue";

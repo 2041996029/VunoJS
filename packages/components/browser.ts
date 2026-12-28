@@ -1,4 +1,26 @@
-const layers: HTMLElement[] = [];
+import "./brand-console";
+type OverlayLayer = {
+  pane: HTMLElement;
+  // 真正参与层级比较的遮罩根：HnDialog 等是包裹 pane 的 .hx-shade，
+  // HnLoading 没有外层遮罩，pane 自身就是 fixed 遮罩。
+  root: HTMLElement;
+  trigger: HTMLElement | null;
+  // 绑定前的 inline z-index 与 priority，解绑时原样恢复。
+  originalZ: string;
+  originalPriority: string;
+  // 本层按打开顺序得到的有效层级。
+  z: number;
+  // 实际写入 root 的 inline z-index；null 表示无需改动 inline。
+  appliedZ: string | null;
+  // 绑定时的首个可聚焦控件；触发控件随父层卸载后，焦点回落到仍打开的最上层。
+  focusEntry: HTMLElement | null;
+  observer?: MutationObserver;
+};
+
+// 层级数组与键盘栈共用同一顺序：后打开的一层既在最上面，也独占键盘与焦点。
+const layers: OverlayLayer[] = [];
+const MAX_Z_INDEX = 2147483647;
+const DEFAULT_Z_INDEX = 1100;
 let outerTrigger: HTMLElement | null = null;
 let unlockPage: (() => void) | undefined;
 let recentClick: { element: HTMLElement; at: number } | null = null;
@@ -65,6 +87,65 @@ function lockPage() {
   return () => restore.reverse().forEach((reset) => reset());
 }
 
+function liveZ(element: HTMLElement) {
+  const value = Number.parseInt(getComputedStyle(element).zIndex, 10);
+  return Number.isFinite(value) ? value : Number.NaN;
+}
+
+/**
+ * 同级遮罩按打开顺序分配层级。
+ *
+ * 组件把 .hx-shade 写在模板原位，CSS 只给了固定 z-index 1100，可见顺序因此是 DOM 顺序，
+ * 而焦点与键盘按打开顺序取栈顶；两者相反时就会出现“看见 A、却在确认 B”。
+ * 这里给后打开的遮罩一个高于已打开层的 inline z-index，并保留宿主自定义的 z-index
+ * 作为基础层级：宿主写高了不会被压低，写低了在打开期间也会按要求抬到上层，
+ * 解绑时恢复绑定前的 inline 值与 priority。
+ *
+ * 取舍：不把遮罩统一挂到 body。组件依赖所在 .hx-root 的 --hn-* 主题变量，搬出会丢失
+ * 局部主题与祖先样式；因此只解决同一层叠上下文内的同级遮罩。若宿主祖先另建层叠上下文
+ * （transform / isolation / 自身 z-index），或先打开的父层内再开嵌套层而中间又插入同级层，
+ * 层级仍受该上下文限制。z-index 上限 2147483647，到顶后只能由 DOM 顺序决定。
+ */
+function raiseLayer(layer: OverlayLayer) {
+  const { root } = layer;
+  const originalZ = root.style.getPropertyValue("z-index");
+  const originalPriority = root.style.getPropertyPriority("z-index");
+  const computed = liveZ(root);
+  const base = Number.isFinite(computed)
+    ? computed
+    : Number.parseInt(originalZ, 10) || DEFAULT_Z_INDEX;
+  let highest = 0;
+  for (const other of layers) {
+    highest = Math.max(highest, other.z);
+    const live = liveZ(other.root);
+    if (Number.isFinite(live)) highest = Math.max(highest, live);
+  }
+  const z = Math.min(MAX_Z_INDEX, Math.max(base, highest + 1));
+  layer.originalZ = originalZ;
+  layer.originalPriority = originalPriority;
+  layer.z = z;
+  // 计算值已经等于目标层级时不动 inline，避免给普通弹层留下无谓的内联样式。
+  if (!Number.isFinite(computed) || computed !== z) {
+    // 用 important 写入，压过宿主样式表里带 !important 的固定层级；
+    // 恢复时还原成绑定前的值与 priority（包括原来的 !important）。
+    root.style.setProperty("z-index", String(z), "important");
+    layer.appliedZ = String(z);
+    if (typeof MutationObserver === "undefined") return;
+    // Vue 重新渲染 :style（如 :style="{ zIndex: 2000 }"）会把 inline 值刷回原值，
+    // 使后打开的层回落到先打开的层下面。打开期间保持已分配的层级，解绑时再恢复。
+    layer.observer = new MutationObserver(() => {
+      if (layers.indexOf(layer) < 0 || layer.appliedZ === null) return;
+      if (
+        root.style.getPropertyValue("z-index") === layer.appliedZ &&
+        root.style.getPropertyPriority("z-index") === "important"
+      )
+        return;
+      root.style.setProperty("z-index", layer.appliedZ, "important");
+    });
+    layer.observer.observe(root, { attributes: true, attributeFilter: ["style"] });
+  }
+}
+
 export function bindOverlay(kind: string, cancel: () => void, target: unknown) {
   // uni H5 的 view 引用可能是组件实例，普通 Vue 返回元素本身。
   const element =
@@ -83,11 +164,25 @@ export function bindOverlay(kind: string, cancel: () => void, target: unknown) {
     (document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null);
+  const layer: OverlayLayer = {
+    pane,
+    // 只认直接包裹 pane 的 .hx-shade；不能用 closest，否则 HnLoading 等嵌在
+    // 已打开 Dialog 内的浮层会误把祖先 Dialog 的遮罩当成自己的层级根，
+    // 两个层争抢同一节点的 inline z-index，关闭时还会互相覆盖并可能卡死页面。
+    root: pane.parentElement?.classList.contains("hx-shade") ? pane.parentElement : pane,
+    trigger,
+    originalZ: "",
+    originalPriority: "",
+    z: 0,
+    appliedZ: null,
+    focusEntry: null,
+  };
   if (!layers.length) {
     unlockPage = lockPage();
     outerTrigger = trigger;
   }
-  layers.push(pane);
+  raiseLayer(layer);
+  layers.push(layer);
   function place() {
     if (!trigger || kind === "dialog" || kind === "loading") return;
     pane.style.removeProperty("left");
@@ -124,7 +219,7 @@ export function bindOverlay(kind: string, cancel: () => void, target: unknown) {
     return controls;
   }
   function key(event: KeyboardEvent) {
-    if (layers.at(-1) !== pane || event.defaultPrevented || event.isComposing)
+    if (layers.at(-1) !== layer || event.defaultPrevented || event.isComposing)
       return;
     const list = focusables();
     const index = list.findIndex((el) => el === document.activeElement);
@@ -186,14 +281,22 @@ export function bindOverlay(kind: string, cancel: () => void, target: unknown) {
     list[0];
   // 没有可交互子控件时给面板一个 tabindex=-1 的兜底焦点位置。
   if (!first && !pane.hasAttribute("tabindex")) pane.setAttribute("tabindex", "-1");
+  layer.focusEntry = first || pane;
   (first || pane).focus({ preventScroll: true });
   document.addEventListener("keydown", key);
   return () => {
     document.removeEventListener("keydown", key);
     window.removeEventListener("resize", place);
-    const index = layers.indexOf(pane);
+    const index = layers.indexOf(layer);
     if (index < 0) return;
     layers.splice(index, 1);
+    layer.observer?.disconnect();
+    layer.observer = undefined;
+    if (layer.appliedZ !== null) {
+      // 空字符串等同 removeProperty；非空值按原 priority 写回。
+      layer.root.style.setProperty("z-index", layer.originalZ, layer.originalPriority);
+      layer.appliedZ = null;
+    }
     // 父弹窗和加载层可能同一轮销毁，此时父窗内的提交按钮已不可用。
     const restore = layers.length ? trigger : outerTrigger;
     if (!layers.length) {
@@ -201,7 +304,14 @@ export function bindOverlay(kind: string, cancel: () => void, target: unknown) {
       unlockPage = undefined;
       outerTrigger = null;
     }
-    if (index === layers.length && restore?.isConnected)
-      restore.focus({ preventScroll: true });
+    if (index === layers.length) {
+      if (restore?.isConnected) restore.focus({ preventScroll: true });
+      else {
+        // 触发控件可能随被卸载的父层一起消失；把焦点交给仍打开的最上层，
+        // 避免键盘焦点落到 body 而脱离当前弹层。
+        const entry = layers.at(-1)?.focusEntry;
+        if (entry?.isConnected) entry.focus({ preventScroll: true });
+      }
+    }
   };
 }

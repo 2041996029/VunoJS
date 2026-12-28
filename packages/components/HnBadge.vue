@@ -11,5 +11,6 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ value?: number | string; max?: number; dot?: boolean; label?: string }>();
 </script>

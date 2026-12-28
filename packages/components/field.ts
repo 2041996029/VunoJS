@@ -1,3 +1,4 @@
+import "./brand-console";
 import { computed, ref, watch } from "vue";
 
 type Field = {

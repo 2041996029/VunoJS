@@ -1,3 +1,4 @@
+import "./brand-console";
 import { nextTick } from "vue";
 import { inputText, readInputValues, writeInputValue } from "./platform";
 

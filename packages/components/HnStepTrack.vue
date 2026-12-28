@@ -67,6 +67,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 
 const props = defineProps<{

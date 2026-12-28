@@ -4,6 +4,7 @@
   /></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ only?: "wide" | "narrow" }>();
 import { useNarrow } from "./layout";
 const small = useNarrow();

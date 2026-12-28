@@ -26,6 +26,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { computed, nextTick, ref, watch } from "vue";
 import { useField } from "./field";
 import { inputText } from "./platform";
@@ -55,6 +56,9 @@ const root = ref<unknown>(null);
 const slotStyle = computed(() => ({
   gridTemplateColumns: "repeat(" + len.value + ", minmax(0, 1fr))",
 }));
+// 最近一次自身 emit 的值。v-model 回写若与它相同，只是自身往返，不能按紧凑字符串重建槽位；
+// 否则中间空位会被压缩、后续数字前移（1 _ 3 4 被还原成 1 3 4 _）。
+let written: string | null = null;
 function allowed(char: string) {
   return props.numeric ? /^[0-9]$/.test(char) : /^[A-Za-z0-9]$/.test(char);
 }
@@ -64,11 +68,28 @@ function clean(raw: string) {
     .join("")
     .slice(0, len.value);
 }
+function fromModel(value: string) {
+  return Array.from({ length: len.value }, (_, i) => clean(value[i] || ""));
+}
 function sync() {
   const value = String(props.modelValue ?? "");
-  chars.value = Array.from({ length: len.value }, (_, i) => clean(value[i] || ""));
+  if (written !== null && value === written && chars.value.length === len.value) return;
+  written = null;
+  chars.value = fromModel(value);
 }
-watch(() => [props.modelValue, len.value], sync, { immediate: true });
+watch(() => [props.modelValue, len.value] as const, sync, { immediate: true });
+// numeric 约束变化时清掉不再允许的字符（保留其余槽位位置），并把清洗结果回写宿主。
+watch(
+  () => props.numeric,
+  () => {
+    const next = chars.value.map((char) => (allowed(char) ? char : ""));
+    if (next.some((char, i) => char !== chars.value[i])) chars.value = next;
+    const value = next.join("");
+    if (value === String(props.modelValue ?? "")) return;
+    written = value;
+    emit("update:modelValue", value);
+  },
+);
 function focusAt(index: number) {
   const el = (root.value as { $el?: unknown } | null)?.$el ?? root.value;
   if (!el || typeof (el as Element).querySelectorAll !== "function") return;
@@ -90,8 +111,10 @@ function go(index: number) {
 function publish(next: string[]) {
   chars.value = next;
   const value = next.join("");
+  written = value;
   emit("update:modelValue", value);
-  if (value.length === len.value) emit("complete", value);
+  // 对外仍是紧凑字符串；每个槽位都非空才算完整，避免把含空位的紧凑值误判为完成。
+  if (value.length === len.value && next.every((char) => char !== "")) emit("complete", value);
 }
 function input(index: number, event: Event) {
   if (props.disabled) return;

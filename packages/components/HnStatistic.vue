@@ -2,11 +2,12 @@
   <view
     ><view class="hx-type-muted">{{ label }}</view
     ><view class="hx-figure">{{ display }}</view
-    ><text v-if="trendText">{{ trendText }}</text
+    ><text v-if="trendText" class="hx-stat-trend">{{ trendText }}</text
     ><view class="hx-type-muted">{{ description }}</view></view
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   label: string;
   value: number;

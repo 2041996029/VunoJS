@@ -17,6 +17,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ message: string; scroll?: boolean; closable?: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 import { ref, watch } from "vue";

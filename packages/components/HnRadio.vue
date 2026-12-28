@@ -24,6 +24,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useField } from "./field";
 import { computed, ref } from "vue";
 const props = defineProps<{

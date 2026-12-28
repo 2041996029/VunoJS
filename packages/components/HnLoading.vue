@@ -16,6 +16,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useOverlay } from "./overlay";
 const props = defineProps<{ active: boolean; label?: string; mask?: boolean }>();
 const pane = useOverlay(

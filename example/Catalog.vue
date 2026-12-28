@@ -22,8 +22,8 @@
             <input
               class="cat-search hx-control"
               v-model="query"
-              placeholder="搜索组件名称"
-              aria-label="搜索组件名称"
+              placeholder="搜索组件或方法名"
+              aria-label="搜索组件或方法名"
             />
             <view v-if="!groups.length" class="cat-missing"
               >没有匹配的组件<button class="hx-btn cat-reset" @click="query = ''">
@@ -102,6 +102,21 @@
               </view>
               <view class="cat-subhead">插槽</view>
               <text>{{ entry.slots.length ? entry.slots.join("、") : "无插槽" }}</text>
+              <view class="cat-subhead">实例方法</view>
+              <text v-if="!entry.methods.length" class="hx-muted">无公开实例方法</text>
+              <view v-for="method in entry.methods" :key="method.name" class="cat-method">
+                <view class="cat-method-head">
+                  <text class="cat-key">{{ method.name }}</text>
+                  <text class="cat-type">{{ method.signature }}</text>
+                </view>
+                <view class="cat-method-meta">
+                  <text>平台：{{ method.platform }}</text>
+                  <text>参数：{{ method.paramsText }} · 返回：{{ method.returns }}</text>
+                </view>
+                <text class="cat-method-hint">{{ method.hint }}</text>
+                <text class="cat-method-label">ref 调用示例</text>
+                <text class="cat-method-call" user-select selectable>{{ method.call }}</text>
+              </view>
             </view>
           </view>
           <view class="hx-card cat-tips">
@@ -128,14 +143,24 @@ const expanded = ref(false);
 const copying = ref(false);
 const message = ref("");
 const entry = computed(() => entries[active.value]);
-const directory = entries.map(({ title, name, group }, index) => ({ title, name, group, index }));
+const directory = entries.map(({ title, name, group, methods }, index) => ({
+  title,
+  name,
+  group,
+  index,
+  methods: methods.map((method) => method.name).join(" "),
+}));
 const groups = computed(() => {
   const search = query.value.trim().toLowerCase();
   return [...new Set(directory.map((item) => item.group))]
     .map((title) => ({
       title,
       items: directory.filter(
-        (item) => item.group === title && (item.name + item.title + item.group).toLowerCase().includes(search),
+        (item) =>
+          item.group === title &&
+          (item.name + " " + item.title + " " + item.group + " " + item.methods)
+            .toLowerCase()
+            .includes(search),
       ),
     }))
     .filter((group) => group.items.length);
@@ -312,6 +337,51 @@ async function copy() {
 }
 .cat-key {
   color: var(--hn-accent);
+}
+.cat-method {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hn-line);
+  overflow-wrap: anywhere;
+}
+.cat-method-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+.cat-method-head .cat-key {
+  font-weight: 650;
+}
+.cat-method-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--hn-muted);
+}
+.cat-method-hint {
+  font-size: 13px;
+}
+.cat-method-label {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--hn-muted);
+}
+.cat-method-call {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  user-select: text;
+  background: var(--hn-field);
+  padding: 10px 12px;
+  border-radius: var(--hn-radius-control);
+  font:
+    12px/1.7 Consolas,
+    monospace;
 }
 @media (max-width: 759px) {
   .catalog {

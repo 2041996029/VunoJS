@@ -139,11 +139,24 @@ export const examples = [
     name: "HnTable",
     title: "数据表格",
     group: "列表",
-    body: '<HnTable label="项目列表" :columns="columns" :rows="rows" selectable v-model:checked-ids="ids" @select="current = $event" />\n<text>已选 {{ ids.length }} 项，查看编号 {{ current }}</text>',
+    body: `<HnTable label="订单列表" :columns="columns" :rows="rows" selectable v-model:checked-ids="ids" @select="current = $event">
+  <template #cell="{ row, column, value }">
+    <text v-if="column.key === 'amount'">{{ formatAmount(value) }}</text>
+    <text v-else>{{ value }}</text>
+  </template>
+  <template #actions="{ row, select }">
+    <button class="hx-link" :aria-label="'查看详情：' + row.name + '（' + row.id + '）'" @click="select(row)">查看详情</button>
+    <button class="hx-link" :aria-label="'复制编号：' + row.name + '（' + row.id + '）'" @click="copied = row.id">复制编号</button>
+  </template>
+</HnTable>
+<text>已选 {{ ids.length }} 项，查看编号 {{ current }}</text>
+<text>已复制编号 {{ copied || "—" }}；0 元显示为 {{ formatAmount(0) }}</text>`,
     state:
-      'const ids = ref<string[]>([])\nconst current = ref("未选择")\nconst columns = [{key:"name", label:"项目名称"}]\nconst rows = [{id:"A1", name:"春日手账"}, {id:"B2", name:"拾光日历"}]',
-    platform: "760px 起使用表格，小屏使用卡片。选择与查看详情是独立操作。",
-    error: "以页内下标当作 id 会造成跨页误选。每条记录需要稳定的唯一字符串。",
+      'const ids = ref<string[]>([])\nconst current = ref("未选择")\nconst copied = ref("")\nconst columns = [{key:"name", label:"项目名称"}, {key:"amount", label:"金额（元）"}]\nconst rows = [{id:"A1", name:"春日手账", amount:"128.5"}, {id:"B2", name:"拾光日历", amount:"0"}]\nfunction formatAmount(value: string | number) { return "¥" + Number(value).toFixed(2) }',
+    platform:
+      "760px 起使用表格，小屏使用卡片。cell 插槽可格式化单元格（金额以字符串传入，0 值也由宿主显式格式化），actions 插槽可自行处理行操作或调用 select(row) 触发 select 事件；未传插槽时保留默认文本与「查看详情」按钮。选择与行操作相互独立。",
+    error:
+      "以页内下标当作 id 会造成跨页误选，每条记录需要稳定的唯一字符串；自定义 actions 时如需复用 select 事件，请调用 select(row)，并保留含可见文字的可访问名。",
   },
   {
     name: "HnPagination",

@@ -44,6 +44,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { computed, ref } from "vue";
 
 type PlanOption = {

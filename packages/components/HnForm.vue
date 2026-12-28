@@ -17,6 +17,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { nextTick } from "vue";
 const props = defineProps<{
   label: string;

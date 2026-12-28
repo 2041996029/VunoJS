@@ -22,6 +22,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{
   items: string[];
   current: number;

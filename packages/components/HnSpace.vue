@@ -10,5 +10,6 @@
   /></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ vertical?: boolean; gap?: number; nowrap?: boolean }>();
 </script>

@@ -1,3 +1,4 @@
+import "./brand-console";
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 export function today() {
   const d = new Date();

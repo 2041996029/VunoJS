@@ -25,6 +25,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useModal } from "./overlay";
 import { nextTick } from "vue";
 const props = defineProps<{

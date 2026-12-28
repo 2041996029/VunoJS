@@ -51,6 +51,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { motionIconParts, type MotionIconName } from "./motion-icons";
 // UI-53：把 UI Moments 的加载动效概念独立重实现为 HnMotionIcon。

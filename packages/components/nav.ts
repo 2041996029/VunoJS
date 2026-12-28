@@ -1,3 +1,4 @@
+import "./brand-console";
 import { onMounted, onBeforeUnmount } from "vue";
 export function arrows(
   e: KeyboardEvent,

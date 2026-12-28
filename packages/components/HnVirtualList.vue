@@ -23,6 +23,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   items: { key: string; label: string }[];
   height?: number;
@@ -31,7 +32,7 @@ const props = defineProps<{
   more?: boolean;
 }>();
 const emit = defineEmits<{ more: [] }>();
-import { computed, nextTick, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 const box = ref<unknown>();
 const row = computed(() => Math.max(16, props.rowHeight || 44)),
   heightPx = computed(() => Math.max(40, props.height || 240));
@@ -43,6 +44,11 @@ const top = ref(target.value);
 const scrollTop = ref(target.value);
 // 触底发过一次 more 后先收起；离开底部（或数据变化）才再次允许触发。
 let armed = true;
+// 数据修订号只在条数变化（数据有进展或收缩）时递增。自动补拉按修订号去重：同一份数据
+// 只补拉一次，空响应、同条数结果的数组替换、more 反复关闭/打开都不会再次自旋。
+let dataRevision = 0;
+let askedRevision = -1;
+let disposed = false;
 
 /** H5：普通 Vue 包是 div；uni-app H5 的 scroll-view 需要取内部实际滚动节点。 */
 function scrollElement(): HTMLElement | undefined {
@@ -66,10 +72,15 @@ function isShort() {
   return props.items.length * row.value <= heightPx.value;
 }
 
+function requestMore() {
+  armed = false;
+  askedRevision = dataRevision;
+  emit("more");
+}
+/** 触底 / 离开底部后的手动重试入口：仍受 armed 约束，但不看自动补拉的去重记录。 */
 function maybeMore() {
   if (!props.more || !armed) return;
-  armed = false;
-  emit("more");
+  requestMore();
 }
 
 function applyScroll(n: number) {
@@ -99,13 +110,18 @@ defineExpose({ scrollTo });
 
 function checkShort() {
   void nextTick(() => {
-    if (props.more && isShort()) maybeMore();
+    // 已卸载时 nextTick 回调仍可能执行：不再测量或 emit。
+    if (disposed || !props.more || !isShort()) return;
+    // 当前数据修订已补拉过（空响应或同条数结果不推进修订号）：不自动重拉，避免自循环。
+    if (askedRevision === dataRevision) return;
+    requestMore();
   });
 }
 
 watch(target, (n) => applyScroll(n), { flush: "post" });
+// 任意 items 更新（含同条数替换）都视为一次数据更新：允许触底重试并回夹滚动位置。
 watch(
-  () => props.items.length,
+  () => props.items,
   () => {
     armed = true;
     top.value = Math.min(top.value, maxTop.value);
@@ -113,14 +129,53 @@ watch(
     checkShort();
   },
 );
+// 条数变化（含原地 push/splice）才推进数据修订号，并重新评估“不足一屏补拉”。
+watch(
+  () => props.items.length,
+  () => {
+    dataRevision++;
+    armed = true;
+    checkShort();
+  },
+);
+watch(
+  () => props.more,
+  (now, before) => {
+    if (!now || before) return;
+    // “更多”重新开放（上升沿，含异步开放）：只按当前数据修订判断，未补拉过才补拉一次；
+    // 不重置去重记录，避免请求期间反复开关 more 造成递归。
+    checkShort();
+  },
+);
+watch(
+  () => [props.height, props.rowHeight],
+  () => {
+    // height / rowHeight 变化会改变“是否不足一屏”的判定；重新测量并按需补拉。
+    checkShort();
+  },
+);
+let resizeObserver: { disconnect(): void } | undefined;
 onMounted(() => {
   // #ifdef H5
   // uni 的 scroll-view 实际滚动节点是内部 .uni-scroll-view；让该节点可键盘聚焦（PageDown/方向键滚动）。
   const el = scrollElement();
   if (el) el.tabIndex = 0;
+  // 容器实际高度也可能被宿主样式或视口改变（不只 height 属性），观察尺寸变化并按需补拉。
+  if (el && typeof ResizeObserver !== "undefined") {
+    const observer = new ResizeObserver(() => checkShort());
+    observer.observe(el);
+    resizeObserver = observer;
+  }
   // #endif
   applyScroll(target.value);
   checkShort();
+});
+onBeforeUnmount(() => {
+  disposed = true;
+  // #ifdef H5
+  resizeObserver?.disconnect();
+  resizeObserver = undefined;
+  // #endif
 });
 const begin = computed(() => Math.max(0, Math.floor(top.value / row.value) - 3));
 const visible = computed(() =>

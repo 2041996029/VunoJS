@@ -1,3 +1,4 @@
+import "./brand-console";
 // Vuno Moments · 原创动效图标数据（UI-53）。
 // 交互概念参考 UI Moments 的加载动效（MIT，观默）；图形、关键帧与样式均为本项目独立实现，
 // 未复制上游 CSS、HTML、JS、字体或示例资源。静态图标请使用 HnIcon。

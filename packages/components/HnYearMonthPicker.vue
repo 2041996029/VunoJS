@@ -25,6 +25,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ modelValue: string; min?: string; max?: string; disabled?: boolean }>();
 const emit = defineEmits<{ "update:modelValue": [month: string] }>();
 import { ref, computed, watchEffect } from "vue";

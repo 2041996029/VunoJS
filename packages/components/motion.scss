@@ -1,0 +1,12 @@
+// 可选动效入口（motion.css）：Moments 变体与交互组件、动效图标；在 base.css 之后按需引入。
+@use "./moments";
+@use "./motion-icons";
+@use "./motion-icons-shapes";
+@use "./moments-forms-a";
+@use "./moments-forms-b";
+@use "./moments-forms-c";
+@use "./moments-switches";
+@use "./moments-actions";
+@use "./moments-gestures-a";
+@use "./moments-gestures-b";
+@use "./moments-visual";

@@ -1,3 +1,4 @@
+import "./brand-console";
 import {
   nextTick,
   onActivated,

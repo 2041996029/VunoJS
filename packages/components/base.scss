@@ -1,0 +1,11 @@
+// 基础入口：随包主题（打包时前置拼接）+ 基础组件 + 核心规则；不含 Moments / 动效 / MotionIcon。
+@use "./feedback";
+@use "./list";
+@use "./layout";
+@use "./controls";
+@use "./data";
+@use "./navigation";
+@use "./business";
+@use "./mobile";
+@use "./palette";
+@use "./core";

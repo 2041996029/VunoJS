@@ -3,6 +3,7 @@
 let paletteSeed = 0;
 </script>
 <script setup lang="ts">
+import "./brand-console";
 import { computed, nextTick, ref, watch } from "vue";
 import { useModal } from "./overlay";
 import { inputText } from "./platform";

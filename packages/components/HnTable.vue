@@ -29,18 +29,32 @@
       </view>
       <view v-for="col in columns" :key="col.key" class="hx-td" role="cell">
         <text class="hx-mobile-label">{{ col.label }}</text
-        ><text>{{ row[col.key] }}</text>
+        ><text v-if="!($slots && $slots.cell)">{{ row[col.key] }}</text
+        ><slot
+          v-if="$slots && $slots.cell"
+          name="cell"
+          :row="row"
+          :column="col"
+          :value="row[col.key]"
+        />
       </view>
       <view class="hx-td" role="cell">
-        <button class="hx-link" :aria-label="viewLabel(row)" @click="$emit('select', row.id)">
+        <button
+          v-if="!($slots && $slots.actions)"
+          class="hx-link"
+          :aria-label="viewLabel(row)"
+          @click="select(row)"
+        >
           查看详情
         </button>
+        <slot v-if="$slots && $slots.actions" name="actions" :row="row" :select="select" />
       </view>
     </view>
     <view v-if="!rows.length" class="hx-empty">没有匹配的项目</view>
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   selectable?: boolean;
   checkedIds?: string[];
@@ -57,6 +71,10 @@ function viewLabel(row: { id: string } & Record<string, string>) {
   const first = props.columns[0]?.key;
   const name = first ? row[first] : "";
   return "查看详情：" + (name ? name + "（" + row.id + "）" : row.id);
+}
+// 具名作用域插槽保持静态名称，供两端编译；actions 可用 select(row) 复用默认的 select 事件。
+function select(row: { id: string } & Record<string, string>) {
+  emit("select", row.id);
 }
 function toggle(id: string) {
   if (!props.selectable) return;

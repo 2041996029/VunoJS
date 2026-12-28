@@ -1,3 +1,4 @@
+import "./brand-console";
 // H5 无障碍桥接（仅 uni-app H5 入口显式调用，不自动执行）。
 // uni-app H5 把 <button>/<input>/<textarea> 渲染成自定义元素：uni-button 没有原生角色、
 // Tab 焦点与键盘激活；aria-label 等只挂在 uni-input/uni-textarea 的包装元素上，内部原生

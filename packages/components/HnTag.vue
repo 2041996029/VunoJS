@@ -6,5 +6,6 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ label: string; kind?: "info" | "success" | "error" }>();
 </script>

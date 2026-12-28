@@ -301,11 +301,12 @@
   gap: 7px;
 }
 .ap-crumb .hx-inline,
-.ap-crumb span {
+.ap-crumb .hx-breadcrumb-current,
+.ap-crumb .hx-breadcrumb-sep {
   font-size: 13px;
   line-height: 1.4;
 }
-.ap-crumb span[aria-current="page"] {
+.ap-crumb .hx-breadcrumb-current {
   font-weight: 600;
 }
 .ap-top-space {
@@ -523,8 +524,8 @@
   line-height: 1.22;
   letter-spacing: -0.025em;
 }
-/* HnStatistic 的趋势文字是裸文字节点；Vue 端编译为 span，uni H5 的 uni-text 由 H5 段补。 */
-.ap-kpi-stat span {
+/* HnStatistic 的趋势文字带 hx-stat-trend 语义类，各端统一按类选择，避免 span/uni-text 标签选择器。 */
+.ap-kpi-stat .hx-stat-trend {
   color: var(--kpi-tone);
   font-size: 12px;
   font-weight: 600;
@@ -1446,7 +1447,7 @@
   line-height: 1.22;
   letter-spacing: -0.025em;
 }
-.ap :deep(.ap-kpi uni-text) {
+.ap :deep(.ap-kpi .hx-stat-trend) {
   color: var(--kpi-tone);
   font-size: 12px;
   font-weight: 600;

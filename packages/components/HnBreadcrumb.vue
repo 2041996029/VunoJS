@@ -14,12 +14,17 @@
         @click="emit('select', entry.index)"
       >
         {{ entry.label }}</button
-      ><text v-if="entry.index === items.length - 1" aria-current="page">{{ entry.label }}</text
-      ><text v-else aria-hidden="true">/</text></view
+      ><text
+        v-if="entry.index === items.length - 1"
+        class="hx-breadcrumb-current"
+        aria-current="page"
+        >{{ entry.label }}</text
+      ><text v-else class="hx-breadcrumb-sep" aria-hidden="true">/</text></view
     ></view
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ items: string[]; max?: number }>();
 const emit = defineEmits<{ select: [index: number] }>();
 import { computed, ref, watch } from "vue";

@@ -25,6 +25,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import { useField } from "./field";
 import { useInputBoundary } from "./input-boundary";
 import { inputText } from "./platform";

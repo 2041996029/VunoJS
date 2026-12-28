@@ -34,7 +34,15 @@ const theme = read(
   .replaceAll(".hn-root", ".hx-root")
   .replaceAll(".hn-dark", ".hx-dark");
 // Sass 遇到非 ASCII 输出时会在开头加 @charset；拼接主题后它已不在文件首位，必须去掉。
-const css = theme + sass.compile(source + "/style.scss").css.replace(/^@charset "UTF-8";\s*/, "");
+const compileCss = (entry) =>
+  sass.compile(source + "/" + entry).css.replace(/^@charset "UTF-8";\s*/, "");
+// 三个样式入口共用同一条编译链：
+// - style.css：完整入口（旧版顺序：基础 → 可选动效 → 核心），保留 1.1.0 的全部规则；
+// - base.css：主题 + 基础组件 + 核心规则，不含 Moments / 动效 / MotionIcon；
+// - motion.css：可选动效（Moments / 动效 / MotionIcon），不含主题，按需在 base.css 之后叠加。
+const css = theme + compileCss("style.scss");
+const baseCss = theme + compileCss("base.scss");
+const motionCss = compileCss("motion.scss");
 const stages = resolve("artifacts");
 mkdirSync(stages, { recursive: true });
 const tags = webTags;
@@ -111,13 +119,17 @@ for (const kind of ["vue", "uni"]) {
       "THIRD_PARTY_NOTICES.md",
       "sources.json",
       "style.css",
+      "base.css",
+      "motion.css",
       ...(kind === "vue" ? ["index.js", ...declarations] : modules),
     ],
     version,
     description: "Vuno JS UI components for " + (kind === "vue" ? "Vue 3" : "uni-app"),
     license: "MIT",
     private: true,
-    sideEffects: ["*.css"],
+    // brand-console 是品牌控制台副作用入口；index.ts / index.js 为双宿主入口。
+    // 仅标记 *.css 时 Vite 会把 uni 包 Hn*.vue 里的 `import "./brand-console"` 摇树掉。
+    sideEffects: ["*.css", "./brand-console.ts", "./index.ts", "./index.js"],
     peerDependencies: { vue: "^3.4.21" },
     type: "module",
     main: kind === "vue" ? "./index.js" : "./index.ts",
@@ -125,6 +137,8 @@ for (const kind of ["vue", "uni"]) {
   if (kind === "vue") meta.types = "./index.d.ts";
   writeFileSync(dir + "/package.json", JSON.stringify(meta, null, 2));
   writeFileSync(dir + "/style.css", css);
+  writeFileSync(dir + "/base.css", baseCss);
+  writeFileSync(dir + "/motion.css", motionCss);
   writeFileSync(dir + "/sources.json", JSON.stringify(hashes, null, 2));
   const args = ["pack", "--json", "--pack-destination", "../../artifacts"];
   const windows = process.platform === "win32";

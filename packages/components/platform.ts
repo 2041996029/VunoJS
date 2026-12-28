@@ -1,3 +1,4 @@
+import "./brand-console";
 // 微信编译时剔除浏览器适配器。普通 Vue 构建保留 H5 分支。
 // #ifdef H5
 import { bindOverlay } from "./browser";

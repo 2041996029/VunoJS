@@ -18,6 +18,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ kind?: "title" | "body" | "muted"; lines?: number; expandable?: boolean }>();
 import { ref } from "vue";
 const open = ref(false);

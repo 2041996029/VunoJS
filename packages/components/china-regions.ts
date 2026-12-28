@@ -1,3 +1,4 @@
+import "./brand-console";
 // 中国省级行政区与下级：31 个省级（含直辖市/自治区）来自公开数据 pc-code.json（省→市，直辖市→区），
 // 香港/澳门特别行政区与台湾省为手工补充的省级叶子（无下级）。地址选择默认从中国开始。
 // Source: https://github.com/modood/Administrative-divisions-of-China (WTFPL), dist/pc-code.json, fetched 2026-12-25.

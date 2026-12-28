@@ -5,6 +5,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ label: string; action?: string; error?: boolean }>();
 defineEmits<{ action: [] }>();
 </script>

@@ -7,6 +7,7 @@
   ></view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 defineProps<{ title: string; fixed?: boolean; back?: boolean }>();
 const emit = defineEmits<{ back: [] }>();
 </script>

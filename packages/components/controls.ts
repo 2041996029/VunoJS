@@ -1,3 +1,4 @@
+import "./brand-console";
 export function fitText(e: Event) {
   // #ifdef H5
   const el = e.target;

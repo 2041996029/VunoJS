@@ -12,6 +12,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   items: { label: string; value?: string | number | null; span?: number }[];
   columns?: number;

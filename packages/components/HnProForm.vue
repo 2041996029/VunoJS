@@ -17,6 +17,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   fields: FieldSpec[];
   read: () => Promise<RecordValues>;
@@ -28,10 +29,10 @@ const props = defineProps<{
 import HnDynamicForm from "./HnDynamicForm.vue";
 import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import { useForm } from "./form";
-import { problems, type RecordValues, type FieldSpec } from "./schema";
+import { problems, shown, type RecordValues, type FieldSpec } from "./schema";
 import { useTask } from "./task";
 const task = useTask();
-const { values, busy, begin, reset, submit } = useForm<RecordValues>({}, (v) =>
+const { values, busy, begin, reset: resetValues, submit } = useForm<RecordValues>({}, (v) =>
   problems(props.fields, v),
 );
 const loading = ref(false),
@@ -39,12 +40,69 @@ const loading = ref(false),
   message = ref(""),
   submitted = ref(false),
   form = ref<{ flush?: () => void } | null>(null);
+const SAVE_TIMEOUT_MESSAGE = "保存超时，结果待确认；草稿已保留";
+const RULES_CHANGED_INVALID = "校验规则已更新，草稿已保留，请补全后重试";
+const RULES_CHANGED_VALID = "校验规则已更新，草稿已保留，请重新保存";
+const RECHECK_INVALID = "保存前校验未通过，草稿已保留，请补全后重试";
 type Context = {
   key: string | number | undefined;
   read: () => Promise<RecordValues>;
   validate?: (data: RecordValues) => Promise<string>;
   save: (data: RecordValues) => Promise<void>;
 };
+type RuleField = {
+  key: string;
+  label: string;
+  group: string;
+  required: boolean;
+  when: readonly [string, string] | null;
+  validate: FieldSpec["validate"] | null;
+};
+type RuleSnapshot = RuleField[];
+// 只记录当前真正显示的字段及其校验规则；隐藏的条件字段不参与本次操作代次。
+function ruleSnapshot(fields: FieldSpec[], data: RecordValues): RuleSnapshot {
+  return shown(fields, data).map((field) => ({
+    key: field.key,
+    label: field.label,
+    group: field.group ?? "",
+    required: !!field.required,
+    when: field.when ? ([field.when.field, field.when.equals] as const) : null,
+    validate: field.validate ?? null,
+  }));
+}
+function validateText(fn: FieldSpec["validate"] | null) {
+  if (!fn) return "";
+  try {
+    return Function.prototype.toString.call(fn);
+  } catch {
+    return "";
+  }
+}
+// 语义比较：父组件重建等价的 fields 数组（新对象、新数组，甚至内容相同的新校验函数）不算规则变化。
+function sameRules(a: RuleSnapshot, b: RuleSnapshot) {
+  if (a.length !== b.length) return false;
+  return a.every((field, index) => {
+    const other = b[index];
+    return (
+      field.key === other.key &&
+      field.label === other.label &&
+      field.group === other.group &&
+      field.required === other.required &&
+      (field.when === other.when ||
+        (field.when !== null &&
+          other.when !== null &&
+          field.when[0] === other.when[0] &&
+          field.when[1] === other.when[1])) &&
+      (field.validate === other.validate ||
+        (field.validate !== null &&
+          other.validate !== null &&
+          validateText(field.validate) === validateText(other.validate)))
+    );
+  });
+}
+function hasProblems(fields: FieldSpec[], data: RecordValues) {
+  return Object.values(problems(fields, data)).some(Boolean);
+}
 let revision = 0;
 let disposed = false;
 function currentContext(): Context {
@@ -71,6 +129,14 @@ function waitIdle() {
       resolve();
     });
   });
+}
+// 空闲时恢复初值并清空提交标记：普通失败提示一并清除；保存超时代表写入结果未确认，
+// 警告必须保留，避免用户误以为未确认的写入已被放弃。
+function reset() {
+  if (busy.value || loading.value) return;
+  resetValues();
+  submitted.value = false;
+  if (message.value !== SAVE_TIMEOUT_MESSAGE) message.value = "";
 }
 onBeforeUnmount(() => {
   disposed = true;
@@ -139,10 +205,20 @@ async function send() {
   const token = ++revision;
   const context = currentContext();
   const ok = await submit(async (data) => {
+    // 操作开始时取样有效字段与规则签名；异步校验完成后、save 前按当前规则复核。
+    const rules = ruleSnapshot(props.fields, data);
     const result = await task.run(async () => {
       const issue = await context.validate?.(data);
       if (!stillActive(token, context)) return "";
+      const rulesChanged = !sameRules(rules, ruleSnapshot(props.fields, data));
+      if (rulesChanged) {
+        if (hasProblems(props.fields, data)) return RULES_CHANGED_INVALID;
+        if (!issue) return RULES_CHANGED_VALID;
+        return issue;
+      }
       if (issue) return issue;
+      // 校验函数可能只改了闭包状态而源码未变：即使签名相同，save 前仍按当前规则复核一次。
+      if (hasProblems(props.fields, data)) return RECHECK_INVALID;
       if (!stillActive(token, context)) return "";
       await context.save(data);
       return "";
@@ -155,7 +231,7 @@ async function send() {
     if (result.status === "timeout") {
       // 令仍挂起的校验在恢复后失效；此时写请求可能已经发出，必须由宿主幂等/版本校验。
       revision++;
-      message.value = "保存超时，结果待确认；草稿已保留";
+      message.value = SAVE_TIMEOUT_MESSAGE;
       return;
     }
     if (result.status === "failure") {

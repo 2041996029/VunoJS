@@ -180,9 +180,11 @@
 .hx-chips-shaking .hx-chips-shell {
   animation: hx-chips-shake 0.36s ease-out;
 }
+// 入场只做轻微位移/缩放，opacity 恒为 1：文字不经过半透明，转场采样时对比度稳定
+// 达到 AA（VUNO-QA-001；旧版 opacity 0→1 淡入在 100ms 采样时仅 4.32:1）。
 @keyframes hx-chips-in {
   from {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(3px) scale(0.94);
   }
   to {

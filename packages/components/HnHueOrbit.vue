@@ -40,6 +40,7 @@
   </view>
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{
   label: string;
   modelValue: string;

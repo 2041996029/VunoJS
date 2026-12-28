@@ -32,6 +32,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 import HnIcon from "./HnIcon.vue";
 import type { IconName } from "./icons";
 const props = defineProps<{

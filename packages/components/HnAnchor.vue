@@ -12,6 +12,7 @@
   >
 </template>
 <script setup lang="ts">
+import "./brand-console";
 const props = defineProps<{ items: { id: string; label: string }[]; current?: string }>();
 const emit = defineEmits<{ select: [id: string]; missing: [id: string] }>();
 import { ref } from "vue";
