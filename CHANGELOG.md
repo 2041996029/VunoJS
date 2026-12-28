@@ -12,6 +12,7 @@
 - **GitHub Release 资产命名**：改为 `vunojs-ui-vue-1.1.2.tgz`、`vunojs-ui-uni-1.1.2.tgz` 与 `SHA256SUMS`；`build/candidate.mjs`、`check-review.mjs`、`clients.ps1` 与测试安装路径同步到 `@vunojs-ui/*` 与新 tgz 名称（两包 149 / 148 个文件）。大小与 SHA-256 见发布记录。
 - **交付验证**：1.1.2 在干净克隆完成 `pnpm install --frozen-lockfile` → `pnpm run build` → `./build/clients.ps1` → `pnpm run verify` → `./tests/compile-weixin.ps1`；双端浏览器五档、117 组件/126 文档/8 模板、936 次 axe 扫描 0 违规、42 场景弹层、14 组 ProForm、控制台标识、安全与样式预算等检查通过；官网根路径与 `--pages` 构建验证通过，gh-pages 全量文件哈希一致。具体日志与残余边界见发布报告。
 - **文档与官网**：公开 README、官网 /guide/ 与 FAQ 改为 npm 安装 `npm install @vunojs-ui/vue` / `npm install @vunojs-ui/uni`，并保留 GitHub Release 离线安装与 `SHA256SUMS` 核对；/changelog/ 新增 v1.1.2 条目并保留 v1.1.1、v1.1.0 历史；维护文档补充迁移说明与发布记录。
+- **官网更新（2026-12-29）**：按用户要求下线独立在线演示 SPA（`/dome/`、`/play/`、`/demo/`），移除首页/模板页/页脚/`llms.txt`/`robots.txt` 的入口与演示构建；组件中心页内示例、图标库、动效图标、Moments 展廊与 8 个页面模板截图/说明保留；模板卡片改为静态说明 + `/examples/#example-<id>` 锚点，首页模板区链接到对应锚点。
 
 ## 1.1.1（2026-12-28）
 
