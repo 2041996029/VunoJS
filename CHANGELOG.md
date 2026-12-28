@@ -2,15 +2,16 @@
 
 ## 1.1.2（2026-12-28）
 
-> **Vuno JS 1.1.2 正式版（GitHub Release）**：公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 **`@vunojs-ui/vue`、`@vunojs-ui/uni`**（原 npm 作用域 `@vunojs` 属于其他发布者）；本次先发布到 GitHub Release，npm 发布元数据、包 README 与仓库/主页/关键词已就绪，待 npm 账号与组织就绪后补发（同一构建制品）。组件源码、公共 API、属性、事件、插槽与 CSS 变量与 1.1.1 兼容，升级需替换导入、样式与子路径。修复 2026-12-28 深度审查全部 18 条记录并保留控制台标识 `VunoJS · 官网：VunoJS.com`。117 个组件家族、126 篇文档、8 个页面模板不变。发布记录见 <https://github.com/2041996029/VunoJS/releases/tag/v1.1.2>。
+> **Vuno JS 1.1.2 正式版**：公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 **`@vunojs-ui/vue`、`@vunojs-ui/uni`**（原 npm 作用域 `@vunojs` 属于其他发布者），已同步发布到 npm 与 GitHub Release；组件源码、公共 API、属性、事件、插槽与 CSS 变量与 1.1.1 兼容，升级需替换导入、样式与子路径。修复 2026-12-28 深度审查全部 18 条记录并保留控制台标识 `VunoJS · 官网：VunoJS.com`。117 个组件家族、126 篇文档、8 个页面模板不变。发布记录见 <https://github.com/2041996029/VunoJS/releases/tag/v1.1.2>。组件源码、公共 API、属性、事件、插槽与 CSS 变量与 1.1.1 兼容，升级需替换导入、样式与子路径。修复 2026-12-28 深度审查全部 18 条记录并保留控制台标识 `VunoJS · 官网：VunoJS.com`。117 个组件家族、126 篇文档、8 个页面模板不变。发布记录见 <https://github.com/2041996029/VunoJS/releases/tag/v1.1.2>。
 
 ### 变更
 
 - **公开包名迁移（不兼容导入变化）**：因 npm 作用域 `@vunojs` 已被其他发布者占用，1.1.2 起 npm 与 tgz 公开包改为 `@vunojs-ui/vue`、`@vunojs-ui/uni`；`@vunojs-ui/vue` 含 ESM 具名导出、TypeScript 声明与样式入口，`@vunojs-ui/uni` 保留 SFC 与 TypeScript 源码。导入、`style.css`/`base.css`/`motion.css` 与 uni 子路径同步替换；旧 1.1.1 的 `@vunojs/*` tgz 仍可从 GitHub Release 获取，npm 不再提供旧名称。迁移时把导入、样式与子路径中的 `@vunojs/vue` / `@vunojs/uni` 替换为 `@vunojs-ui/vue` / `@vunojs-ui/uni`，卸载旧包、安装新包并重建锁文件；回退时恢复旧 tgz、锁与导入路径。安装与迁移说明另见包 README 与仓库 README。
-- **npm 发布元数据**：`build/pack.mjs` 移除 `private`，设置 `publishConfig.access = "public"`，补充 `keywords`、`homepage`、`repository`（`directory: packages/components`）、`bugs`、`author` 与包 README；新增 `packages/components/README.md`（安装、样式入口、控制台标识、许可）并随双包发布；npm 补发时使用与本次 GitHub Release 相同的构建制品。
+- **npm 发布元数据**：`build/pack.mjs` 移除 `private`，设置 `publishConfig.access = "public"`，补充 `keywords`、`homepage`、`repository`（`directory: packages/components`）、`bugs`、`author` 与包 README；新增 `packages/components/README.md`（安装、样式入口、控制台标识、许可）并随双包发布；npm 用户 `vuno-js` 于 2026-12-29 创建并拥有 `vunojs-ui` 组织，两包以公开作用域发布为 `@vunojs-ui/vue@1.1.2` 与 `@vunojs-ui/uni@1.1.2`（`latest`），npm tarball 与 GitHub Release 资产逐字节一致。
+- **npm 发布与校验**：`@vunojs-ui/vue@1.1.2`（integrity `sha512-6eDBiiaPuPepWx47fTZ32T9cCnvmXg+ZI814y1OHVTVnDm5z+IDCllo1YNidLEYU+tfyzxmTwOpULTDgdy6uMA==`）与 `@vunojs-ui/uni@1.1.2`（`sha512-woH92a6qKEA/3rJABiEPwjMv1r7JcTgZu5q7f86/etykZuCg87xECuewQqnwJ2uVgBDoCJ8nxzYkcbJ8QicOsw==`）已上线 npm；临时目录 `npm install @vunojs-ui/vue @vunojs-ui/uni vue@3.4.21` 成功，Vue 入口导入输出 `VunoJS · 官网：VunoJS.com` 并得到 130 个导出。
 - **GitHub Release 资产命名**：改为 `vunojs-ui-vue-1.1.2.tgz`、`vunojs-ui-uni-1.1.2.tgz` 与 `SHA256SUMS`；`build/candidate.mjs`、`check-review.mjs`、`clients.ps1` 与测试安装路径同步到 `@vunojs-ui/*` 与新 tgz 名称（两包 149 / 148 个文件）。大小与 SHA-256 见发布记录。
 - **交付验证**：1.1.2 在干净克隆完成 `pnpm install --frozen-lockfile` → `pnpm run build` → `./build/clients.ps1` → `pnpm run verify` → `./tests/compile-weixin.ps1`；双端浏览器五档、117 组件/126 文档/8 模板、936 次 axe 扫描 0 违规、42 场景弹层、14 组 ProForm、控制台标识、安全与样式预算等检查通过；官网根路径与 `--pages` 构建验证通过，gh-pages 全量文件哈希一致。具体日志与残余边界见发布报告。
-- **文档与官网**：公开 README、官网 /guide/ 与 FAQ 更新为新包名与 GitHub Release 离线安装（`vunojs-ui-*.tgz` + `SHA256SUMS`），并说明 npm 包名与补发计划；/changelog/ 新增 v1.1.2 条目并保留 v1.1.1、v1.1.0 历史；维护文档补充迁移说明与发布记录。
+- **文档与官网**：公开 README、官网 /guide/ 与 FAQ 改为 npm 安装 `npm install @vunojs-ui/vue` / `npm install @vunojs-ui/uni`，并保留 GitHub Release 离线安装与 `SHA256SUMS` 核对；/changelog/ 新增 v1.1.2 条目并保留 v1.1.1、v1.1.0 历史；维护文档补充迁移说明与发布记录。
 
 ## 1.1.1（2026-12-28）
 

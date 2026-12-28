@@ -2,7 +2,7 @@
 
 **<!--ledger:components-->117<!--/ledger:components--> 个组件家族 · <!--ledger:templates-->8<!--/ledger:templates--> 个页面模板 · Vue 3 / H5 / 微信小程序**
 
-用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布到 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。npm 发布待维护者账号与组织就绪后补发，将使用与本次 Release 相同的构建制品。
+用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
 
 ## 选择安装包
 
@@ -63,17 +63,17 @@ pnpm run preview
 
 ## 在自己的工程使用
 
-当前版本请从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 下载对应的 tgz 和 `SHA256SUMS`，放在项目根目录后安装：
+推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 下载对应的 tgz 和 `SHA256SUMS`。
 
 ```sh
 # Vue 3 / PC Web
-npm install ./vunojs-ui-vue-1.1.2.tgz
+npm install @vunojs-ui/vue
 
 # uni-app / H5 / 微信小程序
-npm install ./vunojs-ui-uni-1.1.2.tgz
+npm install @vunojs-ui/uni
 ```
 
-安装前请对照 `SHA256SUMS` 核对摘要。`@vunojs-ui/vue` 与 `@vunojs-ui/uni` 的 npm 发布待账号与组织就绪后补发；届时可改用 `npm install @vunojs-ui/vue`（或 `npm install @vunojs-ui/uni`）安装同一构建制品。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
+离线安装：下载 `vunojs-ui-vue-1.1.2.tgz` / `vunojs-ui-uni-1.1.2.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.1.2.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
 
 以下为普通 Vue 示例。
 
