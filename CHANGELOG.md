@@ -12,8 +12,8 @@
 - **GitHub Release 资产命名**：改为 `vunojs-ui-vue-1.1.2.tgz`、`vunojs-ui-uni-1.1.2.tgz` 与 `SHA256SUMS`；`build/candidate.mjs`、`check-review.mjs`、`clients.ps1` 与测试安装路径同步到 `@vunojs-ui/*` 与新 tgz 名称（两包 149 / 148 个文件）。大小与 SHA-256 见发布记录。
 - **交付验证**：1.1.2 在干净克隆完成 `pnpm install --frozen-lockfile` → `pnpm run build` → `./build/clients.ps1` → `pnpm run verify` → `./tests/compile-weixin.ps1`；双端浏览器五档、117 组件/126 文档/8 模板、936 次 axe 扫描 0 违规、42 场景弹层、14 组 ProForm、控制台标识、安全与样式预算等检查通过；官网根路径与 `--pages` 构建验证通过，gh-pages 全量文件哈希一致。具体日志与残余边界见发布报告。
 - **文档与官网**：公开 README、官网 /guide/ 与 FAQ 改为 npm 安装 `npm install @vunojs-ui/vue` / `npm install @vunojs-ui/uni`，并保留 GitHub Release 离线安装与 `SHA256SUMS` 核对；/changelog/ 新增 v1.1.2 条目并保留 v1.1.1、v1.1.0 历史；维护文档补充迁移说明与发布记录。
-- **官网更新（2026-12-29）**：按用户要求下线独立在线演示 SPA（`/dome/`、`/play/`、`/demo/`），移除首页/模板页/页脚/`llms.txt`/`robots.txt` 的入口与演示构建；组件中心页内示例、图标库、动效图标、Moments 展廊与 8 个页面模板截图/说明保留；模板卡片改为静态说明 + `/examples/#example-<id>` 锚点，首页模板区链接到对应锚点。
-- **官网交互与视觉打磨（2026-12-29）**：模板卡片恢复可点击并打开模板详情弹层（大图、用到的组件及组件文档链接、源码位置与 GitHub 链接、从组件开始搭建步骤、CTA；支持 `#example-<id>` 深链、Esc/关闭按钮/遮罩关闭与焦点回归）；修复 `/design/` 首屏「从组件开始搭建 / 阅读开发指南」按钮与统计分割线间距（根因 `.design-page dl` 重置覆盖 `.design-facts` 外边距，实测 0px；现桌面 44px、移动 36px，并新增验证断言）。
+- **官网更新（2026-12-29）**：下线旧在线演示入口 `/dome/`、`/play/`、`/demo/`（保持 404）；页面模板的 8 个实时演示迁到 **`/examples/live/#/<id>`**（由 `lab/apps/vue` 以 base `/examples/live/` 构建，顶部带「返回官网 / 页面模板 / 开发文档」导航，无 hash 落 `#/admin`），`/examples/` 模板卡与首页模板区在新标签页直接打开可交互页面；保留组件中心页内示例、图标库、动效图标、Moments 展廊与 8 个页面模板截图/说明；`llms.txt` 模板链接指向 `/examples/live/#/<id>`，`robots.txt` 仅 `Disallow` `/examples/live/`。
+- **官网视觉打磨（2026-12-29）**：修复 `/design/` 首屏「从组件开始搭建 / 阅读开发指南」按钮与统计分割线间距（根因 `.design-page dl` 重置覆盖 `.design-facts` 外边距，实测 0px；现桌面 44px、移动 36px，并新增验证断言）。
 
 ## 1.1.1（2026-12-28）
 
