@@ -1153,6 +1153,100 @@ onMounted(() => load());
     animation: none;
   }
 }
+/* ---------- 宽屏工作区（≥1600）：顶栏与正文随视口展开，栅格按宽度重排 ---------- */
+@media (min-width: 1600px) {
+  .vw-topbar {
+    max-width: none;
+    padding: 10px clamp(32px, 2.4vw, 56px);
+  }
+  .vw-body {
+    max-width: none;
+    margin: 0;
+    padding: 34px clamp(32px, 2.4vw, 56px) 56px;
+  }
+  .vw-head {
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .vw-title {
+    font-size: 34px;
+  }
+  .vw-card {
+    padding: 24px 26px;
+  }
+  .dash-metrics {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .dash-metric {
+    min-height: 150px;
+    padding: 22px 24px;
+  }
+  .dash-glyph {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .dash-number {
+    font-size: 36px;
+  }
+  .dash-metric-note {
+    font-size: 12.5px;
+  }
+  .dash-main {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .dash-lower {
+    gap: 18px;
+  }
+  .dash-chart {
+    height: 240px;
+    margin-top: 44px;
+  }
+  .dash-bar {
+    max-width: 52px;
+  }
+  .dash-todo-list .hx-choice {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .dash-proj {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    padding: 16px 0;
+  }
+  .dash-proj-name {
+    font-size: 15px;
+  }
+  .dash-timeline .hx-event {
+    padding-bottom: 18px;
+  }
+  .dash-view-project.hx-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 2000px) {
+  .vw-body {
+    padding-top: 38px;
+  }
+  .dash-main {
+    grid-template-columns: minmax(0, 1.75fr) minmax(360px, 0.9fr);
+    gap: 20px;
+  }
+  .dash-lower {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+    gap: 20px;
+  }
+  .dash-chart {
+    height: 264px;
+    margin-top: 48px;
+  }
+  .dash-bar {
+    max-width: 60px;
+  }
+}
 /* #ifdef H5 */
 /* uni-app H5 scopes page styles, so component internals need :deep() there.
    The other builds use the unscoped rules above; Vue's bundler leaves this block

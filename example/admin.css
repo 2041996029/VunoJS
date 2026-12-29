@@ -1546,3 +1546,125 @@
   }
 }
 /* #endif */
+
+/* ---------- 宽屏工作区（≥1600）：主内容随侧栏铺满，避免居中窄列两侧留白 ---------- */
+@media (min-width: 1600px) {
+  .va-top {
+    padding-inline: clamp(32px, 2.4vw, 56px);
+  }
+  .va-main {
+    max-width: none;
+    margin: 0;
+    padding: 32px clamp(32px, 2.4vw, 56px) 56px;
+    gap: 22px;
+  }
+  .va-head {
+    align-items: center;
+  }
+  .va-title {
+    font-size: 32px;
+  }
+  .va-cards {
+    gap: 20px;
+  }
+  .va-stat {
+    min-height: 152px;
+    padding: 22px 24px 20px;
+  }
+  .va-number {
+    margin-top: 12px;
+    font-size: 36px;
+  }
+  .va-stat-note {
+    margin-top: 4px;
+    font-size: 12.5px;
+  }
+  .va-panel {
+    padding: 24px 26px;
+  }
+  .va-charts {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .va-chart {
+    height: 236px;
+    gap: 10px;
+  }
+  .va-bar {
+    max-width: 52px;
+  }
+  .va-split {
+    justify-content: flex-start;
+    gap: clamp(36px, 3vw, 64px);
+    padding: 22px 6px 14px;
+  }
+  .va-ring {
+    width: 176px;
+    height: 176px;
+  }
+  .va-ring-total {
+    font-size: 32px;
+  }
+  .va-core .va-muted {
+    font-size: 12px;
+  }
+  .va-key {
+    max-width: none;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .va-controls {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) 180px 170px auto;
+    align-items: end;
+    gap: 14px;
+  }
+  .va-search {
+    max-width: none;
+  }
+  .va-filter,
+  .va-owner {
+    width: auto;
+    flex: none;
+  }
+  .va-row {
+    grid-template-columns:
+      minmax(0, 1.65fr) minmax(150px, 0.8fr) minmax(200px, 1.1fr)
+      minmax(110px, 0.55fr) 150px;
+    gap: 16px;
+    padding: 14px;
+  }
+  .va-track {
+    max-width: none;
+  }
+  .va-team {
+    gap: 20px;
+  }
+  .va-member {
+    gap: 18px;
+    padding: 24px 22px;
+  }
+  .va-member-num {
+    font-size: 26px;
+  }
+}
+@media (min-width: 1900px) {
+  /* 5 位成员在宽屏排成一行，避免 3+2 留下半边空位。 */
+  .va-team {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 2100px) {
+  .va-main {
+    padding-top: 36px;
+  }
+  .va-panel {
+    padding: 26px 28px;
+  }
+  .va-chart {
+    height: 264px;
+  }
+  .va-bar {
+    max-width: 60px;
+  }
+}

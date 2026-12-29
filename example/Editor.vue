@@ -878,6 +878,105 @@ function publish() {
     animation: none;
   }
 }
+/* ---------- 宽屏工作区（≥1600）：编辑器 / 发布设置 / 发布检查充分利用横向空间 ---------- */
+@media (min-width: 1600px) {
+  .vw-topbar {
+    max-width: none;
+    padding: 10px clamp(32px, 2.4vw, 56px);
+  }
+  .vw-body {
+    max-width: none;
+    margin: 0;
+    padding: 34px clamp(32px, 2.4vw, 56px) 56px;
+  }
+  .vw-head {
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .vw-title {
+    font-size: 34px;
+  }
+  .vw-card {
+    padding: 24px 26px;
+  }
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+    gap: 18px;
+  }
+  .editor-main,
+  .editor-side {
+    gap: 18px;
+  }
+  .editor-card,
+  .editor-publish {
+    gap: 18px;
+    padding: 24px 26px;
+  }
+  .editor-body .article-body {
+    height: 420px;
+    padding: 18px 20px;
+    font-size: 15.5px;
+  }
+  .editor-side {
+    top: 90px;
+  }
+  .editor-tip,
+  .editor-note {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .article-cover {
+    min-height: 132px;
+  }
+  .editor-actions .hx-btn {
+    min-height: 46px;
+  }
+  .editor-check {
+    padding: 11px 12px;
+  }
+}
+@media (min-width: 1900px) {
+  /* 宽屏下把「发布设置」与「发布检查」拆成两列，正文编辑区不再被拉成超长行。 */
+  .editor-layout {
+    grid-template-columns:
+      minmax(0, 1.65fr) minmax(320px, 0.72fr)
+      minmax(300px, 0.63fr);
+    gap: 20px;
+  }
+  .editor-side {
+    display: contents;
+  }
+  .editor-publish {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 90px;
+  }
+  .editor-checks {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 90px;
+  }
+  .editor-body .article-body {
+    height: 460px;
+  }
+}
+@media (min-width: 2100px) {
+  .vw-body {
+    padding-top: 38px;
+  }
+  .editor-body .article-body {
+    height: 500px;
+    padding: 20px 22px;
+  }
+  .editor-publish,
+  .editor-checks {
+    top: 94px;
+  }
+}
 /* #ifdef H5 */
 /* uni-app H5 scopes page styles; repeat component-internal rules via :deep(). */
 .editor-cover :deep(.hx-segments .hx-btn) {

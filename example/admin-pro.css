@@ -1547,3 +1547,133 @@
   }
 }
 /* #endif */
+
+/* ---------- 宽屏工作区（≥1600）：内容、图表与设置卡片按可用宽度重排 ---------- */
+@media (min-width: 1600px) {
+  .ap-top {
+    padding-inline: clamp(32px, 2.4vw, 56px);
+  }
+  .ap-content {
+    max-width: none;
+    margin: 0;
+    padding: 32px clamp(32px, 2.4vw, 56px) 56px;
+    gap: 22px;
+  }
+  .ap-head {
+    align-items: center;
+  }
+  .ap-title {
+    font-size: 32px;
+  }
+  .ap-card {
+    padding: 24px 26px;
+  }
+  .ap-kpis {
+    gap: 20px;
+  }
+  .ap-kpi {
+    min-height: 152px;
+    padding: 20px 22px 18px;
+  }
+  .ap-kpi .hx-figure {
+    font-size: 36px;
+  }
+  .ap-kpi-glyph {
+    top: 18px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .ap-spark {
+    height: 34px;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .ap-grid {
+    gap: 20px;
+  }
+  .ap-chart {
+    height: 250px;
+    gap: 16px;
+  }
+  .ap-column-track {
+    max-width: 54px;
+  }
+  .ap-column-value,
+  .ap-column-label {
+    font-size: 12px;
+  }
+  .ap-trend-foot {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .ap-channel-list {
+    gap: 16px;
+    margin: 12px 0 18px;
+  }
+  .ap-channel-bar {
+    height: 8px;
+  }
+  .ap-goal {
+    gap: 20px;
+    padding-top: 18px;
+  }
+  .ap-customer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .ap-cust {
+    gap: 15px;
+    padding: 22px;
+  }
+  .ap-campaign-grid {
+    gap: 20px;
+  }
+  .ap-team {
+    grid-template-columns: 264px minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 20px;
+  }
+  .ap-settings {
+    max-width: none;
+  }
+  .ap-settings-grid {
+    gap: 20px;
+  }
+  .ap-filters {
+    gap: 14px;
+  }
+  .ap-filters > .hx-field {
+    max-width: none;
+  }
+  .ap-member {
+    padding: 10px 12px;
+  }
+}
+@media (min-width: 1900px) {
+  .ap-team {
+    grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+}
+@media (min-width: 2100px) {
+  .ap-settings-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .ap-settings-grid > .hx-card {
+    height: 100%;
+  }
+}
+@media (min-width: 2250px) {
+  /* 每页 6 位客户：超宽屏排成一行，次页 4 位也不会出现 5+1 的孤卡。 */
+  .ap-customer-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  /* 只有超宽屏才把 4 张活动卡并排，保证卡内 4 项指标仍有足够列宽。 */
+  .ap-campaign-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ap-chart {
+    height: 276px;
+  }
+}

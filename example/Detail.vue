@@ -1012,6 +1012,84 @@ function archive() {
     animation: none;
   }
 }
+/* ---------- 宽屏工作区（≥1600）：项目头、指标与双栏随视口展开 ---------- */
+@media (min-width: 1600px) {
+  .vw-topbar {
+    max-width: none;
+    padding: 10px clamp(32px, 2.4vw, 56px);
+  }
+  .vw-body {
+    max-width: none;
+    margin: 0;
+    padding: 34px clamp(32px, 2.4vw, 56px) 56px;
+  }
+  .vw-title {
+    font-size: 34px;
+  }
+  .vw-card {
+    padding: 24px 26px;
+  }
+  .detail-head {
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .detail-stats {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .detail-stat {
+    min-height: 142px;
+    padding: 22px 24px;
+  }
+  .detail-stat-value {
+    font-size: 34px;
+  }
+  .detail-layout {
+    gap: 18px;
+  }
+  .detail-main,
+  .detail-side {
+    gap: 18px;
+  }
+  .detail-about .hx-desc {
+    gap: 18px 32px;
+  }
+  .detail-progress {
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+  }
+  .detail-mile {
+    padding: 14px 0;
+  }
+  .detail-member {
+    padding: 12px 0;
+  }
+  .detail-file {
+    padding: 12px 14px;
+  }
+  .detail-timeline .hx-event {
+    padding-bottom: 18px;
+  }
+}
+@media (min-width: 2000px) {
+  .vw-body {
+    padding-top: 38px;
+  }
+  .detail-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, 0.86fr);
+    gap: 20px;
+  }
+  .detail-stats {
+    gap: 20px;
+  }
+  .detail-main,
+  .detail-side {
+    gap: 20px;
+  }
+  .detail-about .hx-desc {
+    gap: 20px 40px;
+  }
+}
 /* #ifdef H5 */
 /* uni-app H5 scopes page styles; repeat component-internal rules via :deep(). */
 .detail-shell .detail-back :deep(.hx-heading),
