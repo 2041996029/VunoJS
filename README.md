@@ -4,6 +4,8 @@
 
 用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
 
+**版本要求**：接入、升级、官网与实时模板必须使用最新版框架（npm `latest` / 最新 GitHub Release，当前 v1.1.2）。不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
+
 ## 选择安装包
 
 | 使用场景 | 公开包名 | 接入方式 |
