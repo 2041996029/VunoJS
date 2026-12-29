@@ -134,14 +134,14 @@
 - [涟漪画板 HnRipplePad](https://2041996029.github.io/VunoJS/components/ripple-pad/): 涟漪画板 HnRipplePad：H5 用 Pointer Events：按下出现种子圆点并随按住时长放大，松手按按压时长决定涟漪大小（约 1 秒达到最大），每次荡开三圈并自动淡出；最多同时保留 12 圈，超出丢弃最早的一圈。原生 button 支持空格或回车从中心触发；清空会释放所有定时器并重置状态文本。 …
 
 ## 页面模板（8）
-- [管理后台](https://2041996029.github.io/VunoJS/examples/#example-admin): 项目统计、团队分工、编辑与归档
-- [运营中台](https://2041996029.github.io/VunoJS/examples/#example-admin-pro): 指标、订单、客户与权限的一站式后台
-- [登录](https://2041996029.github.io/VunoJS/examples/#example-login): 验证码、表单校验与失败重试
-- [注册](https://2041996029.github.io/VunoJS/examples/#example-register): 邮箱、密码强度与协议确认的本地模拟注册
-- [工作台](https://2041996029.github.io/VunoJS/examples/#example-dashboard): 趋势、指标与明细联动
-- [项目详情](https://2041996029.github.io/VunoJS/examples/#example-detail): 状态、时间线与归档确认
-- [设置](https://2041996029.github.io/VunoJS/examples/#example-settings): 工作区资料、通知偏好与保存重置
-- [编辑器](https://2041996029.github.io/VunoJS/examples/#example-editor): 草稿恢复、封面预览与发布设置
+- [管理后台](https://2041996029.github.io/VunoJS/examples/live/#/admin): 项目统计、团队分工、编辑与归档
+- [运营中台](https://2041996029.github.io/VunoJS/examples/live/#/admin-pro): 指标、订单、客户与权限的一站式后台
+- [登录](https://2041996029.github.io/VunoJS/examples/live/#/login): 验证码、表单校验与失败重试
+- [注册](https://2041996029.github.io/VunoJS/examples/live/#/register): 邮箱、密码强度与协议确认的本地模拟注册
+- [工作台](https://2041996029.github.io/VunoJS/examples/live/#/dashboard): 趋势、指标与明细联动
+- [项目详情](https://2041996029.github.io/VunoJS/examples/live/#/detail): 状态、时间线与归档确认
+- [设置](https://2041996029.github.io/VunoJS/examples/live/#/settings): 工作区资料、通知偏好与保存重置
+- [编辑器](https://2041996029.github.io/VunoJS/examples/live/#/editor): 草稿恢复、封面预览与发布设置
 
 ## 常见问题
 
