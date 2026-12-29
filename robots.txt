@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /VunoJS/examples/live/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /preview/
 Sitemap: https://2041996029.github.io/VunoJS/sitemap.xml

@@ -12,7 +12,7 @@
 - [Moments](https://2041996029.github.io/VunoJS/moments/): UI Moments 144 个示例在 Vuno 中的全部复刻：36 个原创控件 + 18 个原创加载动效 + 90 个精选（36 Fluent UI + 54 Astryx）。按来源筛选，查看每个示例的 Vuno 落点与实时交互演示。
 - [设计](https://2041996029.github.io/VunoJS/design/): Vuno JS 设计系统与主题指南：hx-root 作用域、深色模式、主题 CSS 变量、760px 响应式断点与可访问性约定。
 - [模板](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器首屏与说明，全部本地模拟，不连接真实后端。
-- [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.1.3 正式版的组件、输入、可访问性、账本与官网更新记录。
+- [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：v1.2.0 正式版的组件、输入、可访问性、账本与官网更新记录。
 
 ## 组件（117）
 - [按钮 HnButton](https://2041996029.github.io/VunoJS/components/button/): 按钮 HnButton：Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click；variant="copy" 只负责复制反馈动效，copied 由宿主在剪贴板成功后设置。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -146,7 +146,7 @@
 ## 常见问题
 
 ### Vuno JS 是免费的吗？
-Vuno JS 以 MIT 许可发布，源码和 v1.1.3 正式版可在 GitHub 查看；npm 包 @vunojs-ui/vue 与 @vunojs-ui/uni 已发布，也可从 GitHub Release 下载 tgz 与 SHA256SUMS 离线安装。
+Vuno JS 以 MIT 许可发布，源码和 v1.2.0 正式版可在 GitHub 查看；npm 包 @vunojs-ui/vue 与 @vunojs-ui/uni 已发布，也可从 GitHub Release 下载 tgz 与 SHA256SUMS 离线安装。
 
 ### 支持哪些平台？
 组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs-ui/vue 与 @vunojs-ui/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
@@ -155,7 +155,7 @@ Vuno JS 以 MIT 许可发布，源码和 v1.1.3 正式版可在 GitHub 查看；
 当前提供 117 个组件、126 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
 
 ### 如何安装和升级？
-通过 npm 安装 @vunojs-ui/vue 或 @vunojs-ui/uni；也可从 GitHub Release 下载 v1.1.3 的 tgz 并核对 SHA256SUMS 离线安装。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
+通过 npm 安装 @vunojs-ui/vue 或 @vunojs-ui/uni；也可从 GitHub Release 下载 v1.2.0 的 tgz 并核对 SHA256SUMS 离线安装。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
 
 ### 示例数据来自哪里？
 组件示例与模板截图使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
