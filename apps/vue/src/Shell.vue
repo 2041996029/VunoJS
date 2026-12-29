@@ -1,6 +1,7 @@
 <template>
   <nav v-if="siteBase" class="play-back" aria-label="网站导航">
     <a :href="siteBase"><span aria-hidden="true">←</span> 返回官网</a>
+    <a :href="siteBase + 'examples/'">页面模板</a>
     <a :href="siteBase + 'guide/'">开发文档</a>
   </nav>
   <component v-if="page" :is="page.component" />
@@ -10,9 +11,9 @@
 /// <reference types="vite/client" />
 import { computed, defineAsyncComponent, onUnmounted, ref, watchEffect } from "vue";
 import App from "./App.vue";
-// 仅独立的 /dome/ 构建（含 GitHub Pages 的 /VunoJS/dome/）显示回官网入口；4316 主应用不显示。
+// 仅独立模板演示构建（base /examples/live/，含 GitHub Pages 的 /VunoJS/examples/live/）显示回官网入口；4316 主应用不显示。
 const base = import.meta.env.BASE_URL;
-const siteBase = base.endsWith("dome/") ? base.slice(0, -"dome/".length) : "";
+const siteBase = base.endsWith("examples/live/") ? base.slice(0, -"examples/live/".length) : "";
 const pages = new Map([
   [
     "#/admin",
@@ -62,7 +63,7 @@ const pages = new Map([
     { title: "设置", component: defineAsyncComponent(() => import("./account/Settings.vue")) },
   ],
 ]);
-// 官网独立演示（/dome/、/play/、/demo/）不设 hash 时直接进入管理后台，不再停在旧的项目管理首页。
+// 独立模板演示（/examples/live/）不设 hash 时直接进入管理后台，不再停在旧的项目管理首页。
 if (siteBase && (!location.hash || location.hash === "#/" || location.hash === "#")) {
   history.replaceState(null, "", location.pathname + location.search + "#/admin");
 }

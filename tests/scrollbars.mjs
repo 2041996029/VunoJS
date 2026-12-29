@@ -98,7 +98,7 @@ try {
     }
     await page.close();
     console.log("Site and documentation navigation passed");
-    await check(site + "dome/#/", vue);
+    await check(site + "examples/live/#/admin", vue);
   } else {
     await check("http://127.0.0.1:4316/#/", vue);
     await check(
