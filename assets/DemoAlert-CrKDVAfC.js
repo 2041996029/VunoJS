@@ -1,0 +1,1 @@
+import{J as a,o as s,c as o,b as t,u as r,a7 as c,n,_ as l}from"./index-DbLC8LtW.js";const _=a({__name:"DemoAlert",props:{dark:{type:Boolean}},setup(e){return(m,d)=>(s(),o("div",{class:n(["hx-root demo-stack",{"hx-dark":e.dark}])},[t(r(c),{title:"同步提醒",message:"离线时只保留本地草稿。",closable:""})],2))}}),f=l(_,[["__scopeId","data-v-0ac30d69"]]);export{f as default};
