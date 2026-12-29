@@ -24,7 +24,7 @@ const BRAND_NAME = "VunoJS";
 const BRAND_SITE = "VunoJS.com";
 const BRAND_TEXT = BRAND_NAME + " v" + BRAND_VERSION + " · 官网：" + BRAND_SITE;
 const BRAND_IMPORT = 'import "./brand-console";';
-const TS_EXCLUDED = new Set(["brand-console.ts", "contracts.ts"]);
+const TS_EXCLUDED = new Set(["brand-console.ts", "contracts.ts", "usage-report.ts"]);
 // 与注入脚本一致：只匹配真正的 import 语句，忽略注释或字符串里的同名文本。
 const BRAND_IMPORT_SOURCE =
   '(?:^\\uFEFF?|[\\r\\n])[ \\t]*import\\s+(?:["\']\\.\\/brand-console(?:\\.ts)?["\']|[^;\\r\\n]*?\\bfrom\\s+["\']\\.\\/brand-console(?:\\.ts)?["\'])';

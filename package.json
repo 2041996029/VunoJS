@@ -1,12 +1,12 @@
 {
   "name": "vunojs-workspace",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.4",
   "scripts": {
     "build": "node tests/registry.mjs && vue-tsc --project tsconfig.json && node build/pack.mjs && node build/example.mjs && node build/ledger.mjs",
-    "verify": "node build/ledger.mjs --check && node tests/registry.mjs --weixin && node tests/icons-original.mjs && vue-tsc -p apps/vue/tsconfig.json && node tests/contract.mjs && node tests/imports.mjs && node tests/style-budget.mjs --dist && node tests/security-wx.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/admin-pro-helpers.mjs && node tests/browser.mjs && node tests/audit.mjs && node tests/audit-extra.mjs && node tests/audit-overlay.mjs && node tests/audit-proform.mjs && node tests/audit-components.mjs && node tests/api-methods-table.mjs && node tests/brand-console.mjs && node tests/input-sync.mjs && node tests/boot-fallback.mjs && node tests/a11y.mjs && node tests/motion-contrast.mjs && node tests/release-a11y.mjs",
+    "verify": "node build/ledger.mjs --check && node tests/registry.mjs --weixin && node tests/icons-original.mjs && vue-tsc -p apps/vue/tsconfig.json && node tests/contract.mjs && node tests/imports.mjs && node tests/style-budget.mjs --dist && node tests/security-wx.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/admin-pro-helpers.mjs && node tests/browser.mjs && node tests/audit.mjs && node tests/audit-extra.mjs && node tests/audit-overlay.mjs && node tests/audit-proform.mjs && node tests/audit-components.mjs && node tests/api-methods-table.mjs && node tests/brand-console.mjs && node tests/usage-report.mjs && node tests/input-sync.mjs && node tests/boot-fallback.mjs && node tests/a11y.mjs && node tests/motion-contrast.mjs && node tests/release-a11y.mjs",
     "ledger": "node build/ledger.mjs",
     "ledger:check": "node build/ledger.mjs --check",
     "ledger:approve": "node build/ledger.mjs --approve",

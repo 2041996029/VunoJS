@@ -4,13 +4,26 @@
 
 用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。
 
-[v1.1.3 补丁正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.3) 已发布至 npm（`@vunojs-ui/vue@1.1.3`、`@vunojs-ui/uni@1.1.3`）与 GitHub Release：控制台标识加入版本号（`VunoJS v1.1.3 · 官网：VunoJS.com`）；官网全幅流式改版并修复平板/小屏显示；8 个实时模板从 1280px 起全宽展示，修复返回导航与移动端遮挡。
+[v1.2.0 次版本](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 已发布至 npm（`@vunojs-ui/vue@1.2.0`、`@vunojs-ui/uni@1.2.0`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 与 [GitHub Pages](https://2041996029.github.io/VunoJS/)：新增**运行时内置使用统计并默认开启**——公开网站引用任一运行时组件或根入口时，浏览器自动上报当前页面域名与包版本，每浏览器每天最多一次；只覆盖升级到 1.2.0+ 的站点，旧版本不会自动上报。控制台标识更新为 `VunoJS v1.2.0 · 官网：VunoJS.com`；组件、文档与模板数量保持 117 / 126 / 8。
 
 历史版本：
 
+[v1.1.3 补丁正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.3) 已发布至 npm（`@vunojs-ui/vue@1.1.3`、`@vunojs-ui/uni@1.1.3`）与 GitHub Release：控制台标识加入版本号（`VunoJS v1.1.3 · 官网：VunoJS.com`）；官网全幅流式改版并修复平板/小屏显示；8 个实时模板从 1280px 起全宽展示，修复返回导航与移动端遮挡。
+
 [v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
 
-**版本要求**：接入、升级、官网与实时模板必须使用最新版框架（npm `latest` / 最新 GitHub Release，当前 v1.1.3）。不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
+**版本要求**：接入、升级、官网与实时模板必须使用最新版框架（npm `latest` / 最新 GitHub Release，当前 v1.2.0）。不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
+
+## 使用统计（v1.2.0 起默认开启）
+
+自 v1.2.0 起，引入任一运行时组件或根入口时，VunoJS 会在**公开网站域名**下自动向 `https://www.vunojs.com/api/usage/report` 发送一次使用统计：
+
+- 发送内容只有 `site`（当前页面域名）与 `version`（包版本）；**不发送**访客身份、IP、Cookie、User-Agent 或页面路径。同一个浏览器每天最多一次。
+- SSR / Node / 微信小程序、`localhost`、`*.local`、`*.test`、`*.example`、`*.invalid`、IP 字面量、自动化浏览器（`navigator.webdriver`）与启用 DNT/GPC 的浏览器不上报。
+- 站点可在库加载前关闭：在 `<head>` 加入 `<meta name="vunojs-usage-report" content="off">`，或在引入 VunoJS 前执行 `window.__VUNOJS_USAGE_REPORT__ = false`。
+- 统计为站点自报，可被伪造，仅作采用趋势参考；不能用于授权、计费或法律判断。详见 npm 上的 [Vue 包说明](https://www.npmjs.com/package/@vunojs-ui/vue) 与 [uni 包说明](https://www.npmjs.com/package/@vunojs-ui/uni)。
+
+只有升级到 1.2.0 及以上的站点才会自动上报；正在使用 1.1.3 或更早版本的站点不会出现，除非升级或另行登记。
 
 ## 选择安装包
 
@@ -71,7 +84,7 @@ pnpm run preview
 
 ## 在自己的工程使用
 
-推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 下载对应的 tgz 和 `SHA256SUMS`。
+推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 下载对应的 tgz 和 `SHA256SUMS`。
 
 ```sh
 # Vue 3 / PC Web
@@ -81,7 +94,7 @@ npm install @vunojs-ui/vue
 npm install @vunojs-ui/uni
 ```
 
-离线安装：下载 `vunojs-ui-vue-1.1.2.tgz` / `vunojs-ui-uni-1.1.2.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.1.2.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
+离线安装：下载 `vunojs-ui-vue-1.2.0.tgz` / `vunojs-ui-uni-1.2.0.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.2.0.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
 
 以下为普通 Vue 示例。
 

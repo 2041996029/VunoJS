@@ -3,7 +3,9 @@
 // 版本号必须与 lab/package.json 同步（发布前由 tests/brand-console.mjs 校验）；每次发版同步更新。
 // 只依赖全局 console，不依赖 Vue、DOM 或浏览器 API；SSR、Node、微信小程序中均可安全执行。
 // 每个模块实例只执行一次（由模块缓存保证）；不使用会破坏重复加载的全局标志。
-const BRAND_MESSAGE = "VunoJS v1.1.3 · 官网：VunoJS.com";
+import "./usage-report";
+
+const BRAND_MESSAGE = "VunoJS v1.2.0 · 官网：VunoJS.com";
 
 type ConsoleLike = {
   info?: (...data: unknown[]) => void;

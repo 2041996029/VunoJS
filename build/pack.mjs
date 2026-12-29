@@ -149,9 +149,18 @@ for (const kind of ["vue", "uni"]) {
     author: "huanian",
     license: "MIT",
     publishConfig: { access: "public" },
-    // brand-console 是品牌控制台副作用入口；index.ts / index.js 为双宿主入口。
-    // 仅标记 *.css 时 Vite 会把 uni 包 Hn*.vue 里的 `import "./brand-console"` 摇树掉。
-    sideEffects: ["*.css", "./brand-console.ts", "./index.ts", "./index.js"],
+    // brand-console 是品牌控制台副作用入口，并引入 usage-report（运行时使用统计）；
+    // index.ts / index.js 为双宿主入口。仅标记 *.css 时 Vite 会把 uni 包 Hn*.vue 里的
+    // `import "./brand-console"` 与上报副作用摇树掉。
+    sideEffects: [
+      "*.css",
+      "./brand-console.ts",
+      "./brand-console.js",
+      "./usage-report.ts",
+      "./usage-report.js",
+      "./index.ts",
+      "./index.js",
+    ],
     peerDependencies: { vue: "^3.4.21" },
     type: "module",
     main: kind === "vue" ? "./index.js" : "./index.ts",

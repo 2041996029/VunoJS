@@ -1,5 +1,26 @@
 # Vuno JS 版本记录
 
+## 1.2.0（2026-12-29）
+
+> **Vuno JS 1.2.0 次版本**：新增运行时内置使用统计并默认开启——公开网站引用任一运行时组件或根入口时，浏览器自动向 VunoJS 官网 `POST /api/usage/report` 上报 `site`（当前页面域名）与 `version`（包版本），每个浏览器每天最多一次。只统计升级到 1.2.0+ 的站点，现有 1.1.3 及更早版本不会自动上报。组件、公共 API、样式与 117 个组件家族、126 篇文档、8 个页面模板保持不变。
+
+### 新增
+
+- **运行时内置使用统计（默认开启）**：新增 `packages/components/usage-report.ts`，由 `brand-console.ts` 侧效应引入，覆盖 Vue 根入口、uni 单组件/单模块入口与 H5；微信小程序、SSR/Node、`localhost`、`*.local`、`*.test`、`*.example`、`*.invalid`、IP 字面量、自动化浏览器（`navigator.webdriver`）与 DNT/GPC 不上报。`sendBeacon` 优先，失败回退 `fetch`；所有异常静默忽略。
+- **退出开关**：站点可在库加载前通过 `<meta name="vunojs-usage-report" content="off">` 或 `window.__VUNOJS_USAGE_REPORT__ = false` 关闭；详见包 README。
+- **服务端接口**：复用已上线的 `POST https://www.vunojs.com/api/usage/report`（只存站点、版本、来源与聚合计数；不存访客身份、IP 或页面路径）；后台“增长 → 框架使用”统一展示内置上报、旧版接入代码上报与人工登记。
+
+### 调整
+
+- **控制台标识**：`brand-console.ts` 更新为 `VunoJS v1.2.0 · 官网：VunoJS.com`，并引入使用统计副作用；`build/pack.mjs` 的 `sideEffects` 增加 `usage-report.ts/js`，防止打包器把统计摇树掉。
+- **使用统计说明**：包 README、根 README、官网快速开始与更新日志补充上报字段、频率、跳过环境与退出方式。
+
+### 验证
+
+- `lab`：`pnpm run build`、`pnpm run verify`（含新增 `tests/usage-report.mjs`，覆盖默认上报、同日去重、meta/全局退出、localhost 跳过）、`./tests/compile-weixin.ps1` 通过；`clients.ps1` 在 uni 依赖安装步骤因环境 stderr 警告提前退出，随后按等价步骤手动完成 uni/Vue 的 `npm ci`、本地 tgz 安装与构建（版本均为 1.2.0）并复跑测试。
+- 官网与生产：使用 1.2.0 安装包重建官网并发布；生产 `/api/usage/report` 接收内置上报，后台可见。
+- 发布：npm `@vunojs-ui/vue@1.2.0`、`@vunojs-ui/uni@1.2.0` 已上线（`latest=1.2.0`）；GitHub Release `v1.2.0`、main 源码、标签与 gh-pages 同步更新；生产官网已部署 1.2.0（release `2026.12.29-04`）。
+
 ## 1.1.3（2026-12-29）
 
 > **Vuno JS 1.1.3 补丁正式版**：控制台标识加入版本号（`VunoJS v1.1.3 · 官网：VunoJS.com`）；官网改为全幅流式布局并修复平板/小屏显示；8 个实时模板从 1280px 起全宽展示，修复返回导航与移动端遮挡。公开包名、组件 API、117 个组件家族、126 篇文档、8 个页面模板与既有兼容性不变。发布记录见 <https://github.com/2041996029/VunoJS/releases/tag/v1.1.3>。

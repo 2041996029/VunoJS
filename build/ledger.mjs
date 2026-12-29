@@ -25,7 +25,11 @@ const { examples } = await import(pathToFileURL(resolve(lab, "example/catalog.mj
 const expected = JSON.parse(read("tests/expected.json"));
 const files = JSON.parse(read("repository/files.json"));
 const version = JSON.parse(read("package.json")).version;
-const website = read("apps/vue/website/data.js");
+// 官网在 v1.1.3 后改为配置驱动：栏目与模板的固定注册表位于 content/registry.mjs，
+// 不再从 data.js 的静态数组解析；这里从注册表计数，避免误把展示配置当结构来源。
+const { SECTIONS, TEMPLATE_REGISTRY } = await import(
+  pathToFileURL(resolve(lab, "apps/vue/website/content/registry.mjs")).href
+);
 const indexSource = read("packages/components/index.ts");
 // 组件之外的公开功能导出（工具、组合式函数、中国地区数据等）也进入账本，防止漏记。
 const moduleExports = [
@@ -46,15 +50,8 @@ assert.deepEqual(
   "组件中心示例名与导出名不一致（先补 example 定义再入账）",
 );
 
-function countBlock(name) {
-  const match = new RegExp("export const " + name + " = \\[([\\s\\S]*?)\\n\\];").exec(website);
-  assert(match, "官网 data.js 缺少 " + name);
-  // examples 在 UI-51 起改为对象数组（带分类、平台与展示字段），按 id 计数。
-  if (name === "examples") return (match[1].match(/^\s*id:\s*"/gm) || []).length;
-  return (match[1].match(/^\s*\[/gm) || []).length;
-}
-const sections = countBlock("sections");
-const templateRoutes = countBlock("examples");
+const sections = SECTIONS.length;
+const templateRoutes = TEMPLATE_REGISTRY.length;
 const groups = {};
 for (const item of examples) groups[item.group] = (groups[item.group] || 0) + 1;
 
@@ -185,7 +182,7 @@ ${groupRows}
 
 - \`components\`：\`build/registry.mjs\` 的公开导出，必须与 \`expected.json\`、\`example/catalog.mjs\` 的三方名单逐项一致。
 - \`docsPages\`：\`components + websiteSections + 1\`（组件文档页 + 官网栏目页 + 首页），官网 build/verify 直接读取本账本断言。
-- \`templateRoutes\`：官网 \`data.js\` 的 \`examples\` 入口数；\`websiteSections\`：\`sections\` 入口数。
+- \`templateRoutes\`：官网 \`content/registry.mjs\` 的模板注册表条目数；\`websiteSections\`：栏目注册表条目数。
 - \`manifestEntries\`：\`repository/files.json\` 中列出的公开文件条目数（不含额外随发布携带的 README、CHANGELOG、CONTRIBUTING、theme/theme.css）。
 - \`pendingFiles\`：未写入 \`files.json\` 的待审文件。只有已登记组件（\`components\` 中 \`Hn*.vue\`）会随 build 自动补录；其他未知文件保持待审，\`--check\` 会失败，审核后运行 \`pnpm run ledger:approve\` 才批准入清单。
 - \`moduleExports\` / \`moduleCount\`：\`index.ts\` 中除 \`Hn*\` 组件之外、从 \`packages/components\` 模块导出的工具/组合式函数/数据（如 \`usePagination\`、\`chinaRegions\`）。新增模块导出自动进入账本，不占组件数。

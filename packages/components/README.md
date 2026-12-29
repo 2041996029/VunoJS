@@ -46,10 +46,30 @@ uni-app 在 `App.vue` 的全局样式块引入 `@vunojs-ui/uni/style.css`，页�
 引入任一运行时入口或组件时，控制台会输出一次：
 
 ```text
-VunoJS · 官网：VunoJS.com
+VunoJS v1.2.0 · 官网：VunoJS.com
 ```
 
 消息不依赖 DOM，Vue、uni H5 与微信小程序均生效。
+
+## 使用统计（v1.2.0 起默认开启）
+
+自 v1.2.0 起，引入任一运行时组件或根入口时，VunoJS 会在公开网站域名下自动向 `https://www.vunojs.com/api/usage/report` 发送一次使用统计：`site`（当前页面域名）与 `version`（包版本）。只用于了解哪些网站在使用 VunoJS 及使用的版本，**不发送访客身份、IP、Cookie、User-Agent 或页面路径**；同一个浏览器每天最多发送一次。
+
+以下环境/情况**不会上报**：SSR / Node / 微信小程序（没有浏览器 `location`）；`localhost`、`*.local`、`*.localhost`、`*.test`、`*.example`、`*.invalid` 与 IP 字面量；自动化浏览器（`navigator.webdriver`）；启用 Do Not Track 或 Global Privacy Control 的浏览器。
+
+如站点不希望参与统计，可在库加载前二选一关闭：
+
+```html
+<!-- 方式一：放在 <head> 中 -->
+<meta name="vunojs-usage-report" content="off">
+```
+
+```html
+<!-- 方式二：在引入 VunoJS 之前执行 -->
+<script>window.__VUNOJS_USAGE_REPORT__ = false;</script>
+```
+
+上报为站点自报，可被伪造，仅作采用趋势参考；无法用于授权、计费或法律判断。
 
 ## 许可与支持
 
