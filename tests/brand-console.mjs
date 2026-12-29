@@ -19,8 +19,10 @@ import vue from "@vitejs/plugin-vue";
 
 const labRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const componentsDir = resolve(labRoot, "packages/components");
+const BRAND_VERSION = JSON.parse(readFileSync(join(labRoot, "package.json"), "utf8")).version;
 const BRAND_NAME = "VunoJS";
 const BRAND_SITE = "VunoJS.com";
+const BRAND_TEXT = BRAND_NAME + " v" + BRAND_VERSION + " · 官网：" + BRAND_SITE;
 const BRAND_IMPORT = 'import "./brand-console";';
 const TS_EXCLUDED = new Set(["brand-console.ts", "contracts.ts"]);
 // 与注入脚本一致：只匹配真正的 import 语句，忽略注释或字符串里的同名文本。
@@ -31,7 +33,7 @@ const log = (message) => console.log("[brand-console] " + message);
 const pass = (message) => console.log("[ok] " + message);
 
 function isBrandText(text) {
-  return typeof text === "string" && text.includes(BRAND_NAME) && text.includes(BRAND_SITE);
+  return typeof text === "string" && text.includes(BRAND_TEXT);
 }
 
 function collectEntries(dir) {
@@ -104,6 +106,10 @@ log("1/5 源码静态覆盖检查...");
   assert(brandSource.includes(BRAND_NAME), "brand-console.ts 未包含标识 VunoJS");
   assert(brandSource.includes(BRAND_SITE), "brand-console.ts 未包含官网域名 VunoJS.com");
   assert(
+    brandSource.includes(BRAND_TEXT),
+    "brand-console.ts 未包含带版本号的完整标识 " + BRAND_TEXT + "（请与 lab/package.json 同步）",
+  );
+  assert(
     !/\b(?:document|window)\b/.test(brandSource),
     "brand-console.ts 不应依赖 DOM（document/window）",
   );
@@ -154,9 +160,9 @@ log("3/5 Vue 安装包浏览器控制台检查...");
 const vueInstalledDir = resolve(labRoot, "apps/vue/node_modules/@vunojs-ui/vue");
 if (existsSync(join(vueInstalledDir, "index.js"))) {
   const vueIndex = readFileSync(join(vueInstalledDir, "index.js"), "utf8");
-  if (!vueIndex.includes(BRAND_SITE)) {
+  if (!vueIndex.includes(BRAND_TEXT)) {
     throw new Error(
-      "已安装的 @vunojs-ui/vue/index.js 未包含 VunoJS 标识（很可能是旧构建）。" +
+      "已安装的 @vunojs-ui/vue/index.js 未包含带版本号的品牌标识 " + BRAND_TEXT + "（很可能是旧构建）。" +
         "请先完成源码注入，再重新执行 pnpm run build 与 ./build/clients.ps1 后复跑本测试。",
     );
   }
@@ -278,11 +284,11 @@ function checkArtifactDir(dir, label) {
   }
   const hits = files.filter((file) => {
     const source = readFileSync(file, "utf8");
-    return source.includes(BRAND_NAME) && source.includes(BRAND_SITE);
+    return source.includes(BRAND_TEXT);
   });
   if (!hits.length) {
     throw new Error(
-      label + " 构建产物中未找到同时包含 VunoJS 与 VunoJS.com 的标识（已扫描 " +
+      label + " 构建产物中未找到带版本号的品牌标识 " + BRAND_TEXT + "（已扫描 " +
         files.length + " 个 JS/HTML 文件）。请在源码注入后重新构建 uni 产物；" +
         "uni 单组件构建还需要 @vunojs-ui/uni 的 package.json sideEffects 保留 ./brand-console.ts" +
         "（由 lab/build/pack.mjs 生成）。",
@@ -393,4 +399,4 @@ log("5/5 源码级最小 Vite 构建（单组件/单模块副作用导入运行�
   }
 }
 
-log("全部检查通过：VunoJS 标识与 VunoJS.com 已覆盖源码入口、Vue 安装包浏览器运行、uni 静态包与 H5/微信构建产物、源码级单组件/单模块运行时。");
+log("全部检查通过：带版本号的 " + BRAND_TEXT + " 已覆盖源码入口、Vue 安装包浏览器运行、uni 静态包与 H5/微信构建产物、源码级单组件/单模块运行时。");

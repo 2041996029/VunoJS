@@ -1161,6 +1161,183 @@
 }
 /* #endif */
 
+/* ---------- 中宽屏（1280–1599px）：账号类模板全幅布局 ---------- */
+/* 1280px 起登录/注册改为通栏分栏、设置页改为通栏外壳；表单与品牌文案沿用宽屏样式，
+   设置页保留单列表单与 1fr/300px 侧栏。1600px 起的既有宽屏规则保持不变。 */
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  /* 画布与外壳：去掉居中卡片两侧留白，白面板铺满视口。 */
+  .account.hx-root {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+  }
+  .account.hx-root .account-frame {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* 登录 / 注册：品牌区 42%、表单区 58%，表单保持 480 / 560 阅读宽度并垂直居中。 */
+  .account.hx-root.account-auth .account-brand-panel {
+    width: 42%;
+    padding: 40px 42px 36px;
+    background:
+      radial-gradient(680px 520px at 96% -8%, rgba(86, 125, 255, 0.36), rgba(86, 125, 255, 0) 70%),
+      radial-gradient(520px 420px at 0% 108%, rgba(86, 125, 255, 0.14), rgba(86, 125, 255, 0) 72%),
+      linear-gradient(155deg, #101c33 0%, var(--acct-ink) 58%, #0a1220 100%);
+  }
+  .account.hx-root.account-auth .account-main {
+    padding: 28px 40px 36px;
+  }
+  .account.hx-root.account-auth .account-content {
+    max-width: 480px;
+    padding: 28px 0;
+  }
+  .account.hx-root.account-register .account-content {
+    max-width: 560px;
+  }
+  .account.hx-root.account-auth .account-brand-copy {
+    max-width: 680px;
+    padding: 32px 0;
+  }
+  .account.hx-root.account-auth .account-brand-top {
+    gap: 12px;
+  }
+  .account.hx-root.account-auth .account-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+  .account.hx-root.account-auth .account-brand-name {
+    font-size: 17px;
+  }
+  .account.hx-root.account-auth .account-brand {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+  .account.hx-root.account-auth .account-quote {
+    margin-bottom: 18px;
+    font-size: clamp(42px, 3.3vw, 52px);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+  .account.hx-root.account-auth .account-quote-lead {
+    max-width: 32em;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .account.hx-root.account-auth .account-points {
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+  }
+  .account.hx-root.account-auth .account-point {
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .account.hx-root.account-auth .account-brand-foot {
+    padding-top: 22px;
+    font-size: 12px;
+  }
+  .account.hx-root.account-auth .account-title {
+    font-size: clamp(30px, 2.2vw, 36px);
+  }
+  .account.hx-root.account-auth .account-lead {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  /* 品牌区右下角同心环：沿用宽屏的低对比背景装饰，位于文案下层，不参与交互。 */
+  .account.hx-root.account-auth .account-brand-panel::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    bottom: -150px;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(166, 195, 255, 0.14);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 52px rgba(166, 195, 255, 0.035),
+      0 0 0 104px rgba(166, 195, 255, 0.02);
+    pointer-events: none;
+  }
+
+  /* 设置页：344px 品牌栏通高贴左，主区铺满；表单保持单列，右侧 300px 说明与结果栏。 */
+  .account.hx-root.account-settings .account-frame {
+    gap: 0;
+    align-items: stretch;
+  }
+  .account.hx-root.account-settings .account-brand-panel {
+    width: auto;
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    padding: 34px 28px 30px;
+    border-radius: 0;
+    background:
+      radial-gradient(600px 480px at 100% 0%, rgba(86, 125, 255, 0.36), rgba(86, 125, 255, 0) 70%),
+      radial-gradient(480px 400px at 0% 106%, rgba(86, 125, 255, 0.13), rgba(86, 125, 255, 0) 72%),
+      linear-gradient(170deg, #101c33 0%, var(--acct-ink) 58%, #0a1220 100%);
+  }
+  .account.hx-root.account-settings .account-brand-copy {
+    margin-top: auto;
+    margin-bottom: 24px;
+  }
+  .account.hx-root.account-settings .account-quote {
+    margin-bottom: 14px;
+    font-size: clamp(30px, 2.4vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .account.hx-root.account-settings .account-quote-lead {
+    max-width: 28em;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .account.hx-root.account-settings .account-ws-card {
+    margin-bottom: 20px;
+  }
+  .account.hx-root.account-settings .account-brand-foot {
+    padding-top: 20px;
+  }
+  .account.hx-root.account-settings .account-main {
+    padding: 28px 32px 40px;
+    background: transparent;
+  }
+  .account.hx-root.account-settings .account-settings-layout {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 24px;
+    row-gap: 18px;
+  }
+  .account.hx-root.account-settings .account-head {
+    margin-bottom: 4px;
+  }
+  .account.hx-root.account-settings .account-title {
+    font-size: clamp(28px, 2.4vw, 36px);
+  }
+  .account.hx-root.account-settings .account-lead {
+    max-width: 52em;
+    font-size: 14.5px;
+  }
+  .account.hx-root.account-settings .account-settings-form {
+    gap: 20px;
+    padding: 24px;
+  }
+  .account.hx-root.account-settings .account-bio {
+    height: 120px;
+  }
+}
+
 /* ---------- 宽屏（≥1600px）：账号类模板全幅布局 ---------- */
 /* 1600px 起登录/注册改为通栏分栏、设置页改为通栏外壳；下方只覆盖宽屏，1440 及以下与 390 移动端沿用上方原有规则。 */
 

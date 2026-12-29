@@ -2,9 +2,15 @@
 
 **<!--ledger:components-->117<!--/ledger:components--> 个组件家族 · <!--ledger:templates-->8<!--/ledger:templates--> 个页面模板 · Vue 3 / H5 / 微信小程序**
 
-用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。[v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
+用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。
 
-**版本要求**：接入、升级、官网与实时模板必须使用最新版框架（npm `latest` / 最新 GitHub Release，当前 v1.1.2）。不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
+[v1.1.3 补丁正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.3) 已发布至 npm（`@vunojs-ui/vue@1.1.3`、`@vunojs-ui/uni@1.1.3`）与 GitHub Release：控制台标识加入版本号（`VunoJS v1.1.3 · 官网：VunoJS.com`）；官网全幅流式改版并修复平板/小屏显示；8 个实时模板从 1280px 起全宽展示，修复返回导航与移动端遮挡。
+
+历史版本：
+
+[v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
+
+**版本要求**：接入、升级、官网与实时模板必须使用最新版框架（npm `latest` / 最新 GitHub Release，当前 v1.1.3）。不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
 
 ## 选择安装包
 

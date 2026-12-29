@@ -1012,8 +1012,9 @@ function archive() {
     animation: none;
   }
 }
-/* ---------- 宽屏工作区（≥1600）：项目头、指标与双栏随视口展开 ---------- */
-@media (min-width: 1600px) {
+/* ---------- 宽屏工作区（≥1280）：项目头、指标与双栏随视口展开 ---------- */
+/* 1280–1599 沿用原 1600 档的展开规则（4 指标、1.7fr:1fr 主区）；2000+ 进阶规则不变。 */
+@media (min-width: 1280px) {
   .vw-topbar {
     max-width: none;
     padding: 10px clamp(32px, 2.4vw, 56px);

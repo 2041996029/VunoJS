@@ -79,6 +79,8 @@
   position: sticky;
   top: 0;
   z-index: 20;
+  /* 侧栏 252px 含右侧 1px 分隔线，主区宽度才是视口 - 252px，不出现 1px 误差。 */
+  box-sizing: border-box;
   width: var(--va-side);
   height: 100vh;
   min-height: 100vh;
