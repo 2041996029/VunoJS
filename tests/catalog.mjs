@@ -4,6 +4,8 @@ import { checkBehavior } from "./behaviors.mjs";
 import { checkExpanded } from "./expanded.mjs";
 import { checkFoundation } from "./foundation.mjs";
 import { checkMomentsExtra } from "./moments-extra.mjs";
+import { setStage } from "./stage.mjs";
+import { fill } from "./wait.mjs";
 const expected = JSON.parse(readFileSync("tests/expected.json", "utf8"));
 
 export async function checkCatalog(p, kind, width) {
@@ -18,6 +20,7 @@ export async function checkCatalog(p, kind, width) {
       await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       "目录横向溢出",
     );
+  setStage("catalog:open");
   await press(p.locator(".lab-catalog"));
   await $(".cat-code").waitFor();
   await p.waitForFunction(() => document.title === "Vuno JS · 组件中心");
@@ -29,13 +32,13 @@ export async function checkCatalog(p, kind, width) {
   await openMenu();
   assert.equal(await $(".cat-item").count(), Object.keys(expected).length);
   const search = p.locator(".catalog input.cat-search,.catalog .cat-search input");
-  await search.fill("不存在");
+  await fill(p, search, "不存在", { label: "组件目录搜索（无结果）" });
   await click(".cat-reset");
-  await search.fill("datepicker");
+  await fill(p, search, "datepicker", { label: "组件目录搜索" });
   await $(".cat-item").nth(1).waitFor({ state: "detached" });
   await $(".cat-item").filter({ hasText: "日期选择器" }).waitFor();
   assert.equal(await $(".cat-item").count(), 1);
-  await search.fill("");
+  await fill(p, search, "", { label: "清空组件目录搜索" });
   await $(".cat-item")
     .nth(Object.keys(expected).length - 1)
     .waitFor({ state: "attached" });
@@ -80,6 +83,7 @@ export async function checkCatalog(p, kind, width) {
   if (width === 1440 || width === 390) {
     const dir = kind === "vue" ? "apps/vue/src/catalog" : "apps/uni/src/pages/catalog";
     for (const name of Object.keys(expected)) {
+      setStage("catalog:component:" + name);
       await openMenu();
       await press(
         $(".cat-item").filter({ hasText: new RegExp("(^|[^A-Za-z])" + name.slice(2) + "$") }),

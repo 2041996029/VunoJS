@@ -5,7 +5,7 @@
 // 每个模块实例只执行一次（由模块缓存保证）；不使用会破坏重复加载的全局标志。
 import "./usage-report";
 
-const BRAND_MESSAGE = "VunoJS v1.2.0 · 官网：VunoJS.com";
+const BRAND_MESSAGE = "VunoJS v1.2.1 · 官网：VunoJS.com";
 
 type ConsoleLike = {
   info?: (...data: unknown[]) => void;

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
+import { fill } from "./wait.mjs";
 export async function checkAccount(p, kind, width) {
   const $ = (s) => p.locator(".account " + s);
   const click = (el) => (width < 760 ? el.tap() : el.click());
@@ -27,15 +29,17 @@ export async function checkAccount(p, kind, width) {
         fullPage: true,
       });
   }
+  setStage("account:login");
   await click(p.locator(".lab-login"));
   await $(".code input").first().waitFor();
   await click($(".hx-trigger"));
   await click($(".hx-option").last());
   assert.match(await $(".hx-trigger").innerText(), /团队工作区/);
-  await $(".code input").first().fill("0000");
+  // OTP 组件会把多字符分发到 4 个输入格，首格最终值不是完整字符串，直接用 fill 后等待提示。
+  await $(".code input").first().fill("0000", { timeout: 12000 });
   await $(".hx-error").waitFor();
   assert(await disabled(submit));
-  await $(".code input").first().fill("1234");
+  await $(".code input").first().fill("1234", { timeout: 12000 });
   assert.equal(await $(".code input").count(), 4, "OTP should render one input per digit");
   await p.waitForFunction(() => {
     const els = [...document.querySelectorAll(".account .code input")];
@@ -47,19 +51,21 @@ export async function checkAccount(p, kind, width) {
     "OTP multi-character fill should distribute across slots",
   );
   await capture("login");
+  setStage("account:login-retry");
   await retry("登录失败");
   await home();
+  setStage("account:settings");
   await click(p.locator(".lab-settings"));
   const name = $(".workspace input"),
     email = $(".email input");
-  await name.fill("  ");
-  await email.fill("wrong");
+  await fill(p, name, "  ", { label: "工作区名称（空格）" });
+  await fill(p, email, "wrong", { label: "邮箱（非法）" });
   await $(".email .hx-error").waitFor();
   assert(await disabled(submit));
-  await email.fill("test@example.com");
+  await fill(p, email, "test@example.com", { label: "邮箱" });
   assert(await disabled(submit));
-  await name.fill("春日工作室");
-  await $("textarea").fill("旅行记录");
+  await fill(p, name, "春日工作室", { label: "工作区名称" });
+  await fill(p, $("textarea"), "旅行记录", { label: "工作区简介" });
   await click(switches.first());
   await click(switches.nth(1));
   await click($(".hx-checkbox"));
@@ -98,24 +104,25 @@ export async function checkAccount(p, kind, width) {
   await home();
 
   // UI-42：登录态展示 + 注册校验 / 创建 / 自动登录 + 退出。
+  setStage("account:register");
   await p.locator(".lab-auth").filter({ hasText: "已登录" }).waitFor();
   assert.match(await p.locator(".lab-auth").innerText(), /团队工作区/);
   await click(p.locator(".lab-register"));
   await $(".reg-name input").waitFor();
   assert(await disabled(submit), "empty registration should be disabled");
-  await $(".reg-name input").fill("测试账号");
-  await $(".reg-email input").fill("not-an-email");
+  await fill(p, $(".reg-name input"), "测试账号", { label: "注册名称" });
+  await fill(p, $(".reg-email input"), "not-an-email", { label: "注册邮箱（非法）" });
   await $(".reg-email .hx-error").waitFor();
   assert(await disabled(submit));
-  await $(".reg-email input").fill("tester@example.com");
-  await $(".reg-password input").fill("short");
+  await fill(p, $(".reg-email input"), "tester@example.com", { label: "注册邮箱" });
+  await fill(p, $(".reg-password input"), "short", { label: "注册密码（过短）" });
   await $(".reg-password .hx-error").waitFor();
   assert(await disabled(submit));
-  await $(".reg-password input").fill("demo1234");
-  await $(".reg-confirm input").fill("demo12345");
+  await fill(p, $(".reg-password input"), "demo1234", { label: "注册密码" });
+  await fill(p, $(".reg-confirm input"), "demo12345", { label: "确认密码（不一致）" });
   await $(".reg-confirm .hx-error").waitFor();
   assert(await disabled(submit));
-  await $(".reg-confirm input").fill("demo1234");
+  await fill(p, $(".reg-confirm input"), "demo1234", { label: "确认密码" });
   assert(await disabled(submit), "registration without agreement should be disabled");
   await click($(".reg-agree .hx-checkbox"));
   await p.waitForFunction(() => !document.querySelector(".account .hx-confirm")?.hasAttribute("disabled"));

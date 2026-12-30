@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
+import { fill, settle, waitValue } from "./wait.mjs";
 export async function createProject(p, { click, tap, within, shot, expectRows, day, width }) {
   const create = ".create .hx-btn,.create.hx-btn";
   const field = p.locator(".lab-form input");
@@ -13,22 +15,24 @@ export async function createProject(p, { click, tap, within, shot, expectRows, d
   const triggers = p.locator(".lab-form .hx-trigger");
   const confirm = ".hx-form-actions .hx-confirm";
   const disabled = () => p.locator(confirm).evaluate((el) => el.hasAttribute("disabled"));
+  setStage("project:create-open");
   await click(create);
   await within(".hx-dialog-pane");
   assert(await disabled());
   const warning = p.locator(".lab-form .hx-error");
   assert.equal(await warning.count(), 0);
-  await field.fill("   ");
+  setStage("project:create-validate");
+  await fill(p, field, "   ", { label: "项目名称（空格）" });
   await field.blur();
   await warning.waitFor();
   assert.equal(await warning.innerText(), "项目名称不能为空");
   // uni H5 对输入回写有 100ms 节流。自动化在节流窗口内 fill→blur→重置时，
   // 旧值的回调会在重置之后回写（Firefox 实测可复现），等待事件落定再重置。
-  await p.waitForTimeout(120);
+  await settle(p);
   await click(".hx-reset");
   await warning.waitFor({ state: "hidden" });
   await expectName("");
-  await field.fill("春日手账");
+  await fill(p, field, "春日手账", { label: "项目名称（重名）" });
   await warning.filter({ hasText: "项目名称已存在" }).waitFor();
   assert.equal(await warning.innerText(), "项目名称已存在");
   assert.equal(await warning.evaluate((el) => getComputedStyle(el).color), "rgb(179, 41, 68)");
@@ -42,10 +46,11 @@ export async function createProject(p, { click, tap, within, shot, expectRows, d
   await click(".hx-cancel");
   await expectRows(4);
   await click(create);
+  await waitValue(field, "");
   assert.equal(await field.inputValue(), "");
   assert.equal(await warning.count(), 0);
   assert.equal(await p.locator(".lab-form .hx-hint").innerText(), "最多 32 个字符");
-  await field.fill("云海图册");
+  await fill(p, field, "云海图册", { label: "项目名称" });
   if (width >= 760) {
     await p.keyboard.press("End");
     await p.keyboard.press("ArrowLeft");
@@ -69,7 +74,7 @@ export async function createProject(p, { click, tap, within, shot, expectRows, d
   await click(".hx-reset");
   await warning.waitFor({ state: "hidden" });
   await expectName("");
-  await field.fill("云海图册");
+  await fill(p, field, "云海图册", { label: "项目名称（重置后）" });
   await tap(triggers.first());
   await tap(p.locator(".hx-option").last());
   await tap(triggers.last());
@@ -121,12 +126,14 @@ async function editProject(
     await click(".hx-link");
     await click(".edit-project");
     await field.waitFor();
+    await waitValue(field, "云海图册");
     assert.equal(await field.inputValue(), "云海图册");
     assert.equal(await disabled(), false);
     await checkChoices(p, "高", 2, true);
   };
   await open();
-  await field.fill("山间相册");
+  setStage("project:edit");
+  await fill(p, field, "山间相册", { label: "编辑项目名称（重名）" });
   await p.locator(".hx-error").waitFor();
   assert(await disabled());
   await tap(p.locator(".hx-radio").first());
@@ -137,12 +144,12 @@ async function editProject(
   await p.locator(".hx-error").waitFor({ state: "hidden" });
   await expectName("云海图册");
   await checkChoices(p, "高", 2, true);
-  await field.fill("不保存");
+  await fill(p, field, "不保存", { label: "编辑项目名称（不保存）" });
   await click(".hx-switch");
   await click(".hx-cancel");
   await expectRows(5);
   await open();
-  await field.fill("云海图册修订");
+  await fill(p, field, "云海图册修订", { label: "编辑项目名称（修订）" });
   await click(".hx-radio");
   await click(".hx-checkbox");
   await click(".hx-switch");

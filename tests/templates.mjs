@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { checkAdmin } from "./admin.mjs";
 import { checkAdminPro } from "./admin-pro.mjs";
+import { setStage } from "./stage.mjs";
 export async function checkTemplates(p, width) {
   const click = async (selector) => {
     const item = p.locator(selector).first();
@@ -9,6 +10,7 @@ export async function checkTemplates(p, width) {
   };
   const fits = async () =>
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  setStage("templates:admin");
   await click(".lab-admin");
   await p.locator(".admin-open").waitFor();
   await fits();
@@ -22,6 +24,7 @@ export async function checkTemplates(p, width) {
   await p.locator(".admin-open").filter({ hasText: "打开项目详情" }).waitFor();
   await click(".admin-back .hx-inline");
   await click(".lab-detail-page");
+  setStage("templates:detail");
   await p.locator(".detail-archive").waitFor();
   await fits();
   await click(".detail-shell .hx-switch");
@@ -37,6 +40,7 @@ export async function checkTemplates(p, width) {
   await p.locator(".lab-admin").waitFor();
 
   // Admin Pro 从经典管理后台的「更多示例」进入，返回按钮回到当前来源页。
+  setStage("templates:admin-pro");
   await click(".lab-admin");
   await p.locator(".admin-open").waitFor();
   if (width < 760) await click(".admin-nav .hx-side > .hx-btn");

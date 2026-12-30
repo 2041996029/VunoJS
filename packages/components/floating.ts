@@ -1,86 +1,59 @@
 import "./brand-console";
-import { ref, watch, onBeforeUnmount, type Ref } from "vue";
-const stack: Array<() => void> = [];
+import {
+  ref,
+  watch,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  type Ref,
+} from "vue";
+// #ifdef H5
+import { bindFloat } from "./browser";
+// #endif
 export function useFloat(open: Ref<boolean>, close: () => void, focus = true) {
   const root = ref<unknown>(),
     panel = ref<unknown>();
-  let release: (() => void) | undefined;
+  // #ifdef H5
+  let release: ((restoreFocus?: boolean) => void) | undefined;
+  // KeepAlive 失活时组件仍在但 DOM 被移出文档：必须释放监听与统一栈条目（不抢焦点），
+  // 再在激活且仍打开时按当前打开顺序重新登记；关闭、失活、卸载共用同一条释放路径。
+  let suspended = false;
+  const element = (v: unknown) =>
+    v && typeof v === "object" && "$el" in v ? (v as { $el?: unknown }).$el : v;
+  function bind() {
+    if (suspended || release || !open.value) return;
+    const box = element(root.value),
+      el = element(panel.value);
+    if (!(box instanceof HTMLElement) || !(el instanceof HTMLElement)) return;
+    release = bindFloat(box, el, close, focus);
+  }
+  function unbind(restoreFocus: boolean) {
+    const stop = release;
+    release = undefined;
+    stop?.(restoreFocus);
+  }
   watch(
     open,
     (on) => {
-      release?.();
-      release = undefined;
-      if (!on) return;
-      // #ifdef H5
-      const element = (v: unknown) => (v && typeof v === "object" && "$el" in v ? v.$el : v);
-      const box = element(root.value),
-        el = element(panel.value);
-      if (!(box instanceof HTMLElement) || !(el instanceof HTMLElement)) return;
-      const trigger = box.querySelector<HTMLElement>("button,uni-button");
-      const place = () => {
-        const r = box.getBoundingClientRect(),
-          w = el.offsetWidth,
-          h = el.offsetHeight;
-        el.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px";
-        el.style.top =
-          (innerHeight - r.bottom > h + 12
-            ? r.bottom + 6
-            : r.top > h + 12
-              ? r.top - h - 6
-              : Math.max(8, (innerHeight - h) / 2)) + "px";
-      };
-      const top = () => stack[stack.length - 1] === close;
-      const outside = (e: Event) => {
-        if (top() && e.target instanceof Node && !box.contains(e.target)) close();
-      };
-      const key = (e: KeyboardEvent) => {
-        if (!top()) return;
-        if (e.key === "Escape") {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          close();
-          trigger?.focus();
-        }
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-          const list = Array.from(
-            el.querySelectorAll<HTMLElement>("button:not([disabled]),uni-button:not([disabled])"),
-          );
-          if (list.length) {
-            e.preventDefault();
-            list[
-              (list.indexOf(document.activeElement as HTMLElement) +
-                (e.key === "ArrowDown" ? 1 : -1) +
-                list.length) %
-                list.length
-            ].focus();
-          }
-        }
-      };
-      stack.push(close);
-      place();
-      if (focus)
-        el.querySelector<HTMLElement>("button:not([disabled]),uni-button:not([disabled])")?.focus({
-          preventScroll: true,
-        });
-      document.addEventListener("pointerdown", outside, true);
-      document.addEventListener("keydown", key, true);
-      window.addEventListener("resize", place);
-      window.addEventListener("scroll", place, true);
-      release = () => {
-        const i = stack.indexOf(close);
-        if (i >= 0) stack.splice(i, 1);
-        document.removeEventListener("pointerdown", outside, true);
-        document.removeEventListener("keydown", key, true);
-        window.removeEventListener("resize", place);
-        window.removeEventListener("scroll", place, true);
-        if (focus && document.activeElement === document.body)
-          trigger?.focus({ preventScroll: true });
-      };
-      // #endif
+      unbind(true);
+      if (on) bind();
     },
     { flush: "post" },
   );
-  onBeforeUnmount(() => release?.());
+  onActivated(() => {
+    if (!suspended) return;
+    suspended = false;
+    bind();
+  });
+  onDeactivated(() => {
+    suspended = true;
+    unbind(false);
+  });
+  onBeforeUnmount(() => {
+    suspended = true;
+    unbind(false);
+  });
+  // #endif
   return { root, panel };
 }
 export function jump(id?: string, smooth = true) {

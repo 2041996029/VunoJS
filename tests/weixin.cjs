@@ -2,8 +2,70 @@ const automator = require("miniprogram-automator");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const endpoint = "ws://127.0.0.1:19536";
+// 自动化端口由验收环境指定（避免占用其他工程正在使用的 19536）；未设置时沿用旧默认值。
+const endpoint = process.env.HN_WX_ENDPOINT || `ws://127.0.0.1:${process.env.HN_WX_PORT || 19536}`;
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+// 开发者工具首次编译/重编译期间 pageStack 可能为空，currentPage 会读取失败的页面元数据。
+const reloading = (error) => /rawPath.*getPageMetaByWebviewId/.test(error?.message || "");
+async function connect() {
+  const deadline = Date.now() + Number(process.env.HN_WX_CONNECT_TIMEOUT_MS || 30000);
+  let last;
+  while (Date.now() < deadline) {
+    try {
+      return await automator.connect({ wsEndpoint: endpoint });
+    } catch (error) {
+      last = error;
+      await sleep(500);
+    }
+  }
+  throw Error(`无法连接微信开发者工具自动化端口 ${endpoint}: ${last?.message}`);
+}
+async function waitReady(mini) {
+  const deadline = Date.now() + Number(process.env.HN_WX_READY_TIMEOUT_MS || 90000);
+  let last;
+  while (Date.now() < deadline) {
+    try {
+      const stack = await mini.pageStack();
+      if (stack.length) {
+        const current = await mini.currentPage();
+        if (current?.path) {
+          console.log(
+            "微信开发者工具已就绪",
+            endpoint,
+            "页面栈",
+            stack.map((page) => page.path).join(" > "),
+          );
+          try {
+            const info = await mini.systemInfo();
+            console.log(
+              "微信运行环境",
+              JSON.stringify({
+                mode: "devtools-touristappid",
+                SDKVersion: info.SDKVersion,
+                platform: info.platform,
+                model: info.model,
+                version: info.version,
+                system: info.system,
+                windowWidth: info.windowWidth,
+              }),
+            );
+          } catch (error) {
+            console.warn("未能读取基础库信息:", error.message.slice(0, 120));
+          }
+          return;
+        }
+      }
+    } catch (error) {
+      last = error;
+    }
+    await sleep(500);
+  }
+  throw Error(
+    "微信开发者工具初始页面未就绪（pageStack=" +
+      (last ? last.message.slice(0, 160) : "空") +
+      "）；确认工程已信任（cli auto --trust-project）、基础库可用且首次编译完成",
+  );
+}
 async function openExample(mini) {
   // 开发者工具重编译时可能已开放端口，但旧 WebView 的页面信息已经失效。
   for (let attempt = 0; ; attempt++) {
@@ -44,16 +106,17 @@ async function openExample(mini) {
       await page.waitFor(".lab-summary");
       return page;
     } catch (error) {
-      if (attempt >= 3 || !/rawPath.*getPageMetaByWebviewId/.test(error.message)) throw error;
+      if (attempt >= 20 || !reloading(error)) throw error;
       console.warn("微信页面正在重载，重新核对示例页面", attempt + 1);
-      await sleep(1200);
+      await sleep(1000);
     }
   }
 }
 async function check() {
   fs.mkdirSync("reports", { recursive: true });
-  const mini = await automator.connect({ wsEndpoint: endpoint });
+  const mini = await connect();
   try {
+    await waitReady(mini);
     await openExample(mini);
     const tap = async (root, selector, index = 0) => {
       const el = (await root.$$(selector))[index];
@@ -329,7 +392,8 @@ async function checkCatalog(mini, project, tap) {
   await page.waitFor(".cat-code");
   const text = async (selector) => (await page.$(selector)).text();
   assert.equal(await text(".cat-name"), "HnButton");
-  assert.match(await text(".cat-code"), /@vunojs\/uni\/HnButton.vue/);
+  // 组件中心展示的源码已随包名迁移为 @vunojs-ui/uni；此处只校正过期的包名断言。
+  assert.match(await text(".cat-code"), /@vunojs-ui\/uni\/HnButton\.vue/);
   await tap(page, ".cat-menu");
   const search = await page.$(".cat-search");
   await search.input("不存在");

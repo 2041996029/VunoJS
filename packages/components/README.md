@@ -46,18 +46,23 @@ uni-app 在 `App.vue` 的全局样式块引入 `@vunojs-ui/uni/style.css`，页�
 引入任一运行时入口或组件时，控制台会输出一次：
 
 ```text
-VunoJS v1.2.0 · 官网：VunoJS.com
+VunoJS v1.2.1 · 官网：VunoJS.com
 ```
 
 消息不依赖 DOM，Vue、uni H5 与微信小程序均生效。
 
-## 使用统计（v1.2.0 起默认开启）
+## 使用统计（v1.2.0 起默认开启，v1.2.1 起加固）
 
-自 v1.2.0 起，引入任一运行时组件或根入口时，VunoJS 会在公开网站域名下自动向 `https://www.vunojs.com/api/usage/report` 发送一次使用统计：`site`（当前页面域名）与 `version`（包版本）。只用于了解哪些网站在使用 VunoJS 及使用的版本，**不发送访客身份、IP、Cookie、User-Agent 或页面路径**；同一个浏览器每天最多发送一次。
+自 v1.2.0 起，引入任一运行时组件或根入口时，VunoJS 会在主机名符合**公开后缀**条件时自动向 `https://www.vunojs.com/api/usage/report` 发送使用统计；v1.2.1 起按下列规则加固，**默认行为仍为开启**：
 
-以下环境/情况**不会上报**：SSR / Node / 微信小程序（没有浏览器 `location`）；`localhost`、`*.local`、`*.localhost`、`*.test`、`*.example`、`*.invalid` 与 IP 字面量；自动化浏览器（`navigator.webdriver`）；启用 Do Not Track 或 Global Privacy Control 的浏览器。
+- **正文只有** `site`（当前页面 `location.hostname`，不含端口/路径）与 `version`（包版本）。只用于了解哪些网站在使用 VunoJS 及使用的版本；不发送访客身份、安装/会话标识、邮箱、Cookie、Referer、User-Agent 字段或页面路径。
+- **请求**使用 `fetch` POST（`keepalive: true`、`mode: "cors"`、`credentials: "omit"`、`referrerPolicy: "no-referrer"`、`Content-Type: text/plain;charset=UTF-8`）；不再使用 `sendBeacon`，`fetch` 不可用时跳过。不发送 Cookie、不发送 Referer；**但浏览器/网络层仍会自动携带 IP、User-Agent、Origin 等传输层元数据，服务器访问日志可能记录**。
+- **只识别公开后缀，不等于公有部署**：默认上报条件是多标签合法 DNS 主机名、末级 TLD 属于 IANA 公开 TLD 清单（2026122900 版）且非特殊用途后缀/IP。浏览器只能拿到 `location.hostname`，无法区分公有云站点与私有部署，因此**使用公开后缀域名的私有部署（如仅内网可达的 `corp-app.example.com`）会被视为公开域名并默认上报完整主机名与版本**。`example.com` 末级为 `.com` 属公开后缀；`app.example`、`app.test`、`app.invalid`、`dev.example.internal`、`printer.local`、`nas.lan`、`intranet`、IPv4/IPv6 与未知 TLD 默认不上报；`.internal`、`.local`、`.localhost`、`.test`、`.example`、`.invalid`、`.home`、`.corp`、`.lan`、`.intranet`、`.private`、`.arpa`、`.onion` 等特殊用途后缀及其子域一律拒绝。
+- **去重与重试**：按 origin（协议 + 主机 + 端口）在 `localStorage["vunojs-usage-reported"]` 记录 UTC 日期，**仅服务端返回 2xx 成功接收后写入**；503/429/网络/CORS 失败不写入，下次加载重试。同一 origin 同一 UTC 日通常成功一次；多标签并发、不同 origin（http/https、端口、子域）、多浏览器/设备、清空存储或存储禁用时可能各成功一次。清除存储后同 UTC 日可再次上报。
+- **不会上报**：SSR / Node / 微信小程序（没有浏览器 `location`）；`localhost`、`*.local`、`*.localhost`、`*.test`、`*.example`、`*.invalid` 等非公开后缀主机与 IP 字面量；自动化浏览器（`navigator.webdriver === true`）；启用 Do Not Track（`navigator.doNotTrack`/`window.doNotTrack`/`msDoNotTrack`）或 Global Privacy Control（`navigator.globalPrivacyControl === true`）的浏览器。**公开后缀上的私有部署不在此列**，需按下方加载前退出/严格模式处理。
+- **计量口径**：服务端 `report_count` 是**成功接收次数**（202 接收并入库才累计；422/429/5xx/网络失败不记录，客户端尝试次数也不记录），不是独立访客、站点样本或活跃用户数；同一站点可因多 origin/并发/多设备产生多次接收。
 
-如站点不希望参与统计，可在库加载前二选一关闭：
+**企业/受管部署（尤其是使用公开后缀域名的内部站点）必须在库加载前显式退出**，不能依赖“私有部署自动豁免”。关闭配置必须放在 `<head>` 中或引入 VunoJS 之前的脚本里，才能在首次库执行前生效；库执行后再关闭不会撤回已发出的请求。以下二选一（也可同时配置；关闭优先于严格模式与下方主机允许清单）：
 
 ```html
 <!-- 方式一：放在 <head> 中 -->
@@ -69,7 +74,35 @@ VunoJS v1.2.0 · 官网：VunoJS.com
 <script>window.__VUNOJS_USAGE_REPORT__ = false;</script>
 ```
 
-上报为站点自报，可被伪造，仅作采用趋势参考；无法用于授权、计费或法律判断。
+**严格模式（可选，v1.2.1 候选新增）**：如确需统计但只允许特定主机，可在库加载前声明严格模式并给出**精确主机允许清单**。window `__VUNOJS_USAGE_REPORT_MODE__` 与 meta 任一来源为 `strict`（去空白、大小写不敏感）即启用；缺省/其他值保持当前行为；关闭开关仍优先。严格模式下仅清单内主机上报，未列出的公开域、私有域与子域一律 0 请求，清单为空则完全不上报；`http:`/`https:`、DNT/GPC、webdriver 与去重等规则不变。旧版本库不识别严格模式，升级前请保留关闭开关。
+
+```html
+<!-- 方式一：放在 <head> 中、库加载前 -->
+<meta name="vunojs-usage-report-mode" content="strict">
+<meta name="vunojs-usage-report-hosts" content="portal.example.org, app.corp.internal">
+```
+
+```html
+<!-- 方式二：在引入 VunoJS 之前执行 -->
+<script>
+  window.__VUNOJS_USAGE_REPORT_MODE__ = "strict";
+  window.__VUNOJS_USAGE_REPORT_HOSTS__ = ["portal.example.org", "app.corp.internal"];
+</script>
+```
+
+非公开后缀主机（如 `.internal`）默认不上报；确需上报或放入严格模式白名单时，用同一份**精确主机允许清单**显式列明（`<meta name="vunojs-usage-report-hosts" ...>` 或 `window.__VUNOJS_USAGE_REPORT_HOSTS__`；不支持通配符；仅精确匹配；DNT/GPC/webdriver 与关闭开关仍生效）：
+
+```html
+<!-- 方式一：放在 <head> 中，多个主机用空白或逗号分隔 -->
+<meta name="vunojs-usage-report-hosts" content="app.corp.internal, wiki.intranet">
+```
+
+```html
+<!-- 方式二：在引入 VunoJS 之前执行 -->
+<script>window.__VUNOJS_USAGE_REPORT_HOSTS__ = ["app.corp.internal", "inventory"];</script>
+```
+
+上报为站点自报，可被伪造，仅作采用趋势参考；无法用于授权、计费或法律判断。完整披露、计量与限制见仓库维护手册 `docs/telemetry.md`（随源码仓库提供）与官网使用统计说明。
 
 ## 许可与支持
 

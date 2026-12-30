@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
+import { fill, settle } from "./wait.mjs";
 export async function checkRecords(p, kind, width) {
   const $ = (s) => p.locator(".records " + s);
   const tap = (el) => (width < 760 ? el.tap() : el.click());
@@ -19,10 +21,12 @@ export async function checkRecords(p, kind, width) {
           ].every((el) => el.scrollWidth <= el.clientWidth + 1),
       ),
     );
+  setStage("records:open");
   await tap(p.locator(".lab-records"));
   await total(13);
   assert.equal(await $(".rec-row").count(), 5);
-  await $(".rec-query input").fill("项目 1");
+  setStage("records:filter");
+  await fill(p, $(".rec-query input"), "项目 1", { label: "记录搜索" });
   await total(5);
   await click(".rec-period .hx-trigger");
   if ((await $(".hx-date-pane .hx-heading").innerText()) === "2028-03") await click(".hx-prev");
@@ -34,11 +38,11 @@ export async function checkRecords(p, kind, width) {
   assert.equal(await $(".rec-name").innerText(), "工作区项目 12");
   await click(".rec-pick");
   await $(".rec-count").waitFor();
-  await $(".rec-query input").fill("不存在");
+  await fill(p, $(".rec-query input"), "不存在", { label: "记录无结果搜索" });
   await $(".hx-empty").first().waitFor();
   assert.equal(await $(".rec-count").count(), 0);
   // uni H5 输入事件有 100ms 节流，等尾随事件到达后再重置，避免旧筛选回写。
-  await p.waitForTimeout(120);
+  await settle(p);
   await click(".rec-reset");
   await total(13);
   await click(".rec-pick");
@@ -61,9 +65,10 @@ export async function checkRecords(p, kind, width) {
   await total(5);
   await click(".rec-create");
   const field = $(".rec-input input");
-  await field.fill("   ");
+  setStage("records:create");
+  await fill(p, field, "   ", { label: "新记录名称（空格）" });
   assert(await $(".rec-form .hx-confirm").evaluate((el) => el.hasAttribute("disabled")));
-  await field.fill("夏日展览");
+  await fill(p, field, "夏日展览", { label: "新记录名称" });
   await click(".rec-kind .hx-trigger");
   await click(".hx-option", 2);
   await click(".hx-checkbox");
@@ -78,7 +83,7 @@ export async function checkRecords(p, kind, width) {
   await click(".rec-form .hx-cancel");
   assert.match(await first.innerText(), /设计 · 摄影/);
   await click(".rec-edit");
-  await field.fill("夏日展览修订");
+  await fill(p, field, "夏日展览修订", { label: "编辑记录名称" });
   await click(".hx-checkbox");
   await click(".rec-form .hx-confirm");
   await $(".rec-name").filter({ hasText: "夏日展览修订" }).waitFor();

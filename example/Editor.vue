@@ -26,7 +26,7 @@
           </button>
         </view>
         <view class="vw-grow"></view>
-        <text class="vw-demo">本地演示 · 离开后重置</text>
+        <text class="vw-demo editor-draft-state" role="status">{{ draftStateText }}</text>
         <HnButton class="content-back vw-back" label="返回项目" @click="back" />
         <HnAvatar class="vw-me" name="林青" :size="32" />
       </view>
@@ -42,12 +42,12 @@
           </view>
           <view class="vw-title" role="heading" aria-level="1">内容编辑</view>
           <text class="vw-desc"
-            >撰写文章、选择封面与发布设置；草稿保存在本机，离开前请记得保存。</text
+            >撰写文章、选择封面与发布设置；未保存的更改离开后不会保留，手动保存的草稿保存在本机。</text
           >
         </view>
         <view class="vw-head-actions editor-head-meta">
           <view class="editor-meta-item">
-            <HnIcon name="save" :size="15" /><text>草稿仅保存在本机</text>
+            <HnIcon name="save" :size="15" /><text>{{ draftMetaText }}</text>
           </view>
         </view>
       </view>
@@ -137,7 +137,7 @@
             <view class="editor-note">
               <HnIcon name="info" :size="15" />
               <text
-                >草稿仅保存在本机，离开前请保存；模拟发布不会对外发送，也不会清除草稿。</text
+                >手动保存的草稿仅保存在本机，离开前请保存；模拟发布不会对外发送，也不会清除草稿。</text
               >
             </view>
             <view class="content-actions editor-actions">
@@ -243,6 +243,16 @@ const published = ref(false),
   touched = ref(false);
 const notice = ref(""),
   failed = ref(false);
+// VUNO-UX-203：存储不可用时顶栏不能承诺“草稿已保存在本机”；只有成功写入/读取才显示本机草稿承诺。
+const storageFailed = ref(false);
+const draftStateText = computed(() =>
+  storageFailed.value
+    ? "本机存储不可用 · 未保存更改离开后不保留，当前无法保存草稿"
+    : "未保存更改离开后不保留 · 手动保存的草稿保存在本机",
+);
+const draftMetaText = computed(() =>
+  storageFailed.value ? "本机存储不可用，草稿未保存" : "手动保存的草稿保存在本机",
+);
 const count = computed(() => Array.from(article.value.body).length);
 const valid = computed(() => !!(article.value.title.trim() && article.value.body.trim()));
 const readMinutes = computed(() => Math.max(1, Math.ceil(count.value / 300)));
@@ -283,6 +293,7 @@ function restore() {
     notice.value = "已恢复本机草稿";
   } catch {
     failed.value = true;
+    storageFailed.value = true;
     notice.value = "无法读取本机草稿。请检查存储后重新进入，保存会覆盖原草稿。";
   }
 }
@@ -300,8 +311,10 @@ function save() {
     writeDraft(JSON.stringify(article.value));
     notice.value = "已保存到本机";
     failed.value = false;
+    storageFailed.value = false;
   } catch {
     failed.value = true;
+    storageFailed.value = true;
     notice.value = "保存失败，内容仍在本页。请检查存储空间后重试。";
   }
 }

@@ -1,8 +1,12 @@
-// VUNO-SEC-001 / VUNO-WX-001 回归守卫。
+// VUNO-SEC-001 / VUNO-WX-001 / VUNO-REL-002 回归守卫。
 // SEC-001：GHSA-93m4-6634-74q7（CVE-2025-62522）在 Windows 且开发服务器对外暴露时，
-//   可经反斜杠绕过 server.fs.deny 读取敏感文件。Vite 5.x 受影响区间为 >=5.2.6 <=5.4.20，
-//   修复版 5.4.21。DCloud 插件仍精确 peer 要求 vite@5.2.8，因此 uni 宿主用 overrides
-//   强制 5.4.21（DCloud 包保持原版本）；两个宿主开发服务器默认只绑定回环地址。
+//   可经反斜杠绕过 server.fs.deny 读取敏感文件；旧 5.x 受影响区间 >=5.2.6 <=5.4.20。
+// REL-002：GHSA-p4f5-76q4-ffq7（CVE-2026-140097，Vite 网络暴露开发服务器 RCE）与
+//   GHSA-mw96-cpmx-2vgc（CVE-2026-27606，Rollup 4 任意文件写）自 2026-12-30 起纳入守卫。
+//   lab、apps/vue、apps/uni 的 Vite 统一到 6.4.6（6.x 修复线），Rollup 统一到 4.59.0 以上
+//   （apps/vue 4.70.0 / apps/uni 4.71.1 / lab 4.71.1）。DCloud 插件仍精确 peer 要求 vite@5.2.8；
+//   uni 宿主用 overrides 强制 6.4.6 + rollup 4.71.1（DCloud 包保持原版本），三套构建与
+//   H5 / mp-weixin 构建已实测。两个宿主开发服务器默认只绑定回环地址并保留 fs.strict。
 // WX-001：HnBreadcrumb 当前项/分隔符、HnStatistic 趋势文本改用语义类，宿主样式不再用
 //   span / uni-text 标签选择器；编译后的 Admin/AdminPro.wxss 不得再含这类规则。
 // 注意：编译产物检查要求先执行 `pnpm run build` 与 `./build/clients.ps1`，避免读到旧产物误判通过。
@@ -17,17 +21,47 @@ const readJson = (relative) => JSON.parse(read(relative));
 const exists = (relative) => existsSync(resolve(lab, relative));
 
 // ---------- 版本与公告范围 ----------
-// 公告范围取自 GitHub Advisory API（2026-12-28 核对），5.x 修复版为 5.4.21。
-const VITE_PATCHED = "5.4.21";
-const VULNERABLE_RANGES = [
-  { min: "5.2.6", minInclusive: true, max: "5.4.20", maxInclusive: true, patched: "5.4.21" },
-  { min: "4.5.3", minInclusive: true, max: "5.0.0", maxInclusive: false, patched: "5.4.21" },
-  { min: "3.2.9", minInclusive: true, max: "4.0.0", maxInclusive: false, patched: "5.4.21" },
-  { min: "2.9.18", minInclusive: true, max: "3.0.0", maxInclusive: false, patched: "5.4.21" },
-  { min: "6.0.0", minInclusive: true, max: "6.4.0", maxInclusive: true, patched: "6.4.1" },
-  { min: "7.0.0", minInclusive: true, max: "7.0.7", maxInclusive: true, patched: "7.0.8" },
-  { min: "7.1.0", minInclusive: true, max: "7.1.10", maxInclusive: true, patched: "7.1.11" },
+// 公告范围取自 GitHub Advisory API：GHSA-93m4-6634-74q7（2026-12-28 核对）与
+// GHSA-p4f5-76q4-ffq7 / GHSA-mw96-cpmx-2vgc（2026-12-30 核对）。
+const VITE_PATCHED = "6.4.6";
+const ROLLUP_PATCHED = "4.59.0";
+const range = (min, max, maxInclusive = false, minInclusive = true) => ({
+  min,
+  minInclusive,
+  max,
+  maxInclusive,
+});
+const VITE_ADVISORIES = [
+  {
+    id: "GHSA-p4f5-76q4-ffq7",
+    ranges: [
+      range("4.0.0", "6.4.6"),
+      range("7.0.0", "7.3.8"),
+      range("8.0.0", "8.1.7"),
+      range("8.2.0", "8.2.5"),
+      range("8.3.0", "8.3.7"),
+    ],
+    fixed: "6.4.6（6.x）/ 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7",
+  },
+  {
+    id: "GHSA-93m4-6634-74q7",
+    ranges: [
+      range("5.2.6", "5.4.20", true),
+      range("4.5.3", "5.0.0"),
+      range("3.2.9", "4.0.0"),
+      range("2.9.18", "3.0.0"),
+      range("6.0.0", "6.4.0", true),
+      range("7.0.0", "7.0.7", true),
+      range("7.1.0", "7.1.10", true),
+    ],
+    fixed: "5.4.21 / 6.4.1 / 7.0.8 / 7.1.11",
+  },
 ];
+const ROLLUP_ADVISORY = {
+  id: "GHSA-mw96-cpmx-2vgc",
+  ranges: [range("4.0.0", "4.59.0"), range("3.0.0", "3.30.0"), range("0.0.0", "2.80.0")],
+  fixed: "4.59.0（4.x）/ 3.30.0 / 2.80.0",
+};
 const parseVersion = (version) => {
   const match = /^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/.exec(String(version).trim());
   assert(match, `无法解析版本号：${version}`);
@@ -39,12 +73,14 @@ const compareVersions = (a, b) => {
   for (let i = 0; i < 3; i++) if (left[i] !== right[i]) return left[i] - right[i];
   return 0;
 };
-const isVulnerableVite = (version) =>
-  VULNERABLE_RANGES.some((range) => {
+const isVulnerable = (version, ranges) =>
+  ranges.some((range) => {
     const low = compareVersions(version, range.min);
     const high = compareVersions(version, range.max);
     return (range.minInclusive ? low >= 0 : low > 0) && (range.maxInclusive ? high <= 0 : high < 0);
   });
+const isVulnerableVite = (version) =>
+  VITE_ADVISORIES.some((advisory) => isVulnerable(version, advisory.ranges));
 
 const APPS = ["vue", "uni"];
 for (const app of APPS) {
@@ -52,26 +88,78 @@ for (const app of APPS) {
   const lock = readJson(`apps/${app}/package-lock.json`);
   const locked = lock.packages?.["node_modules/vite"]?.version;
   assert(locked, `${app}：package-lock.json 缺少 node_modules/vite`);
-  assert(!isVulnerableVite(locked), `${app}：锁定的 vite@${locked} 仍落在 GHSA-93m4-6634-74q7 受影响区间`);
+  assert(
+    !isVulnerableVite(locked),
+    `${app}：锁定的 vite@${locked} 仍落在 Vite 公告（GHSA-p4f5-76q4-ffq7 / GHSA-93m4-6634-74q7）受影响区间`,
+  );
   assert.equal(pkg.devDependencies?.vite, locked, `${app}：package.json 的 vite 声明应锁定为 ${locked}`);
   assert.equal(lock.packages?.[""]?.devDependencies?.vite, locked, `${app}：锁文件根 devDependencies.vite 应为 ${locked}`);
+  // 锁内所有 rollup 实例（含嵌套，如 vite/node_modules/rollup）。
+  const rollups = Object.entries(lock.packages || {})
+    .filter(([key]) => key === "node_modules/rollup" || key.endsWith("/node_modules/rollup"))
+    .map(([, value]) => value.version);
+  assert(rollups.length > 0, `${app}：package-lock.json 缺少 rollup`);
+  for (const rollup of rollups)
+    assert(
+      !isVulnerable(rollup, ROLLUP_ADVISORY.ranges),
+      `${app}：锁定的 rollup@${rollup} 仍落在 ${ROLLUP_ADVISORY.id} 受影响区间（修复版 ${ROLLUP_ADVISORY.fixed}）`,
+    );
+  if (app === "uni") {
+    assert.equal(pkg.overrides?.rollup, pkg.devDependencies?.rollup, "uni：overrides.rollup 必须与 devDependencies.rollup 一致");
+    assert.equal(lock.packages?.["node_modules/rollup"]?.version, pkg.devDependencies?.rollup, "uni：直接 rollup 锁定版本与清单不一致");
+  }
   const installedFile = `apps/${app}/node_modules/vite/package.json`;
   if (exists(installedFile)) {
     const installed = JSON.parse(read(installedFile)).version;
     assert.equal(installed, locked, `${app}：已安装 vite@${installed} 与锁文件 vite@${locked} 不一致，请重新安装依赖`);
-    assert(!isVulnerableVite(installed), `${app}：已安装 vite@${installed} 仍落在 GHSA-93m4-6634-74q7 受影响区间`);
+    assert(!isVulnerableVite(installed), `${app}：已安装 vite@${installed} 仍落在 Vite 公告受影响区间`);
+  }
+  const installedRollupFile = `apps/${app}/node_modules/rollup/package.json`;
+  if (exists(installedRollupFile)) {
+    const installedRollup = JSON.parse(read(installedRollupFile)).version;
+    assert(
+      !isVulnerable(installedRollup, ROLLUP_ADVISORY.ranges),
+      `${app}：已安装 rollup@${installedRollup} 仍落在 ${ROLLUP_ADVISORY.id} 受影响区间`,
+    );
   }
 }
 
+// lab 工作区（pnpm 锁）：Vite 与 Rollup 所有实例同样不得命中公告区间。
+{
+  const text = read("pnpm-lock.yaml");
+  const versions = (name) => {
+    const found = new Set();
+    for (const line of text.split(/\r?\n/)) {
+      const match = new RegExp("^  " + name + "@([^:(]+)").exec(line);
+      if (match) found.add(match[1]);
+    }
+    return [...found];
+  };
+  const labVite = versions("vite");
+  const labRollup = versions("rollup");
+  assert(labVite.length > 0, "lab：pnpm-lock.yaml 缺少 vite");
+  assert(labRollup.length > 0, "lab：pnpm-lock.yaml 缺少 rollup");
+  for (const version of labVite)
+    assert(!isVulnerableVite(version), `lab：锁定的 vite@${version} 仍落在 Vite 公告受影响区间`);
+  for (const version of labRollup)
+    assert(
+      !isVulnerable(version, ROLLUP_ADVISORY.ranges),
+      `lab：锁定的 rollup@${version} 仍落在 ${ROLLUP_ADVISORY.id} 受影响区间`,
+    );
+}
+
 // ---------- DCloud 兼容记录 ----------
-// 实测记录：Windows / Node 24.19.0 / npm 11.17.0；@dcloudio/vite-plugin-uni 保持
-// 3.0.0-5030420261029002（peerDependencies.vite 精确要求 5.2.8），根 overrides 强制 vite 5.4.21 后
-// npm install 正常完成，H5 与 mp-weixin 构建均 DONE。DCloud 最新预览版仍要求 5.2.8，故不升级大版本。
+// 实测记录（2026-12-30）：Windows Node 24.19.0 / npm 11.17.0，Linux 容器 Node 24.23.0 / npm 11.21.3；
+// @dcloudio/vite-plugin-uni 保持 3.0.0-5030420261029002（peerDependencies.vite 精确要求 5.2.8），
+// uni 宿主 overrides 强制 vite 6.4.6 + rollup 4.71.1 后 npm ci 正常完成，lab build（Vite 6.4.6）、
+// apps/vue build、uni H5 与 mp-weixin 构建均退出 0。DCloud 插件本身未升级；其 peer 声明与
+// 实际 Vite 大版本不一致是本候选的已知兼容性取舍，DCloud 升级后需重新验证。
 const DCLOUD_COMPAT = {
   version: "3.0.0-5030420261029002",
   pluginPeerVite: "5.2.8",
   overrideVite: VITE_PATCHED,
-  verifiedAt: "2026-12-28",
+  overrideRollup: "4.71.1",
+  verifiedAt: "2026-12-30",
 };
 const uniPkg = readJson("apps/uni/package.json");
 for (const name of ["@dcloudio/uni-app", "@dcloudio/uni-components", "@dcloudio/uni-h5", "@dcloudio/uni-mp-weixin"]) {
@@ -81,6 +169,7 @@ for (const name of ["@dcloudio/uni-cli-shared", "@dcloudio/vite-plugin-uni"]) {
   assert.equal(uniPkg.devDependencies?.[name], DCLOUD_COMPAT.version, `uni：${name} 应保持 ${DCLOUD_COMPAT.version}`);
 }
 assert.equal(uniPkg.overrides?.vite, DCLOUD_COMPAT.overrideVite, `uni：overrides.vite 必须强制为 ${DCLOUD_COMPAT.overrideVite} 才能越过精确 peer`);
+assert.equal(uniPkg.overrides?.rollup, DCLOUD_COMPAT.overrideRollup, `uni：overrides.rollup 必须为 ${DCLOUD_COMPAT.overrideRollup}`);
 const uniLock = readJson("apps/uni/package-lock.json");
 const pluginLock = uniLock.packages?.["node_modules/@dcloudio/vite-plugin-uni"];
 assert.equal(pluginLock?.version, DCLOUD_COMPAT.version, "uni：锁文件的 DCloud 插件版本与兼容记录不一致");
@@ -230,8 +319,10 @@ for (const { file, classes } of COMPILED_WXML) {
 }
 
 console.log(
-  "SEC-001/WX-001 guard passed: vue+uni vite " +
+  "SEC-001/WX-001/REL-002 guard passed: lab+apps vite " +
     VITE_PATCHED +
-    " (overrides past DCloud peer 5.2.8), dev hosts loopback-only, " +
+    ", rollup >= " +
+    ROLLUP_PATCHED +
+    " (uni overrides past DCloud peer 5.2.8), dev hosts loopback-only, " +
     "breadcrumb/statistic use semantic classes, compiled Admin/AdminPro WXSS free of span/uni-text tag selectors",
 );

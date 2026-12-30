@@ -4,7 +4,9 @@
 
 用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。
 
-[v1.2.0 次版本](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 已发布至 npm（`@vunojs-ui/vue@1.2.0`、`@vunojs-ui/uni@1.2.0`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 与 [GitHub Pages](https://2041996029.github.io/VunoJS/)：新增**运行时内置使用统计并默认开启**——公开网站引用任一运行时组件或根入口时，浏览器自动上报当前页面域名与包版本，每浏览器每天最多一次；只覆盖升级到 1.2.0+ 的站点，旧版本不会自动上报。控制台标识更新为 `VunoJS v1.2.0 · 官网：VunoJS.com`；组件、文档与模板数量保持 117 / 126 / 8。
+> **v1.2.1 补丁正式版（2026-12-30）**：已发布至 npm（`@vunojs-ui/vue@1.2.1`、`@vunojs-ui/uni@1.2.1`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.1)、main/标签与 [GitHub Pages](https://2041996029.github.io/VunoJS/) / 生产官网 vunojs.com。本版按 2026-12-29 第二轮独立审查整改 24 项，并完成 2026-12-30 第三轮独立审查（`VunoJS-Audit-20261230-v121`）全部 13 项（3 P1 / 9 P2 / 1 P3）：统一混合浮层键盘/焦点协调、统一遥测“公开后缀”口径并新增加载前退出与严格模式、修复公开导出源标准构建、官网源清单比较纳入构建输入、发布门禁改为同轮结构化证据并把公开源构建列为必要门槛、补齐公开治理与依赖公告治理，以及搜索 Tab 顺序、Moments 锚点、邀请真实复制、候选/稳定安装命令、Tree 焦点与 ProTable 批量复核。保留使用统计默认开启；修复虚拟列表原地收缩空白、HnInputNumber 长按后首次键盘操作、HnNotification 原地修改 duration、HnYearMonthPicker 非法值、HnSwiper 非整数/NaN 索引、HnTree 焦点与 HnProTable 批量失效复核；组件、公共 API 与 117 / 126 / 8 数量保持不变。
+
+[v1.2.0 次版本](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 已发布至 npm（`@vunojs-ui/vue@1.2.0`、`@vunojs-ui/uni@1.2.0`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 与 [GitHub Pages](https://2041996029.github.io/VunoJS/)：新增**运行时内置使用统计并默认开启**——公开网站引用任一运行时组件或根入口时，浏览器自动上报当前页面域名与包版本（1.2.0 发布说明中的“每浏览器每天最多一次”为历史口径；实际按站点 origin 与 UTC 日去重，v1.2.1 起按公开后缀判定、仅 2xx 成功后写入，见下文“使用统计”）；只覆盖升级到 1.2.0+ 的站点，旧版本不会自动上报。控制台标识更新为 `VunoJS v1.2.0 · 官网：VunoJS.com`；组件、文档与模板数量保持 117 / 126 / 8。
 
 历史版本：
 
@@ -12,16 +14,13 @@
 
 [v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
 
-**版本要求**：接入、升级、官网与实时模板必须使用最新版框架（npm `latest` / 最新 GitHub Release，当前 v1.2.0）。不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
+**版本要求**：接入、升级、官网与实时模板必须使用最新已发布稳定版框架（npm `latest` / 最新 GitHub Release；当前已发布为 v1.2.1，2026-12-30）。未发布的本地候选只用于验收，不得当作已发布版本对外承诺；不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
 
-## 使用统计（v1.2.0 起默认开启）
+## 使用统计（v1.2.0 起默认开启，v1.2.1 起加固）
 
-自 v1.2.0 起，引入任一运行时组件或根入口时，VunoJS 会在**公开网站域名**下自动向 `https://www.vunojs.com/api/usage/report` 发送一次使用统计：
-
-- 发送内容只有 `site`（当前页面域名）与 `version`（包版本）；**不发送**访客身份、IP、Cookie、User-Agent 或页面路径。同一个浏览器每天最多一次。
-- SSR / Node / 微信小程序、`localhost`、`*.local`、`*.test`、`*.example`、`*.invalid`、IP 字面量、自动化浏览器（`navigator.webdriver`）与启用 DNT/GPC 的浏览器不上报。
-- 站点可在库加载前关闭：在 `<head>` 加入 `<meta name="vunojs-usage-report" content="off">`，或在引入 VunoJS 前执行 `window.__VUNOJS_USAGE_REPORT__ = false`。
-- 统计为站点自报，可被伪造，仅作采用趋势参考；不能用于授权、计费或法律判断。详见 npm 上的 [Vue 包说明](https://www.npmjs.com/package/@vunojs-ui/vue) 与 [uni 包说明](https://www.npmjs.com/package/@vunojs-ui/uni)。
+> **使用统计（v1.2.0 起默认开启，v1.2.1 起加固）**
+>
+> VunoJS 在 v1.2.0 起默认内置使用统计：引入任一运行时组件或根入口时，在主机名满足**公开后缀**条件时向 `https://www.vunojs.com/api/usage/report` 发送 `{"site":"<location.hostname>","version":"<包版本>"}`。v1.2.1 起：默认只对**公开后缀主机**（多标签合法 DNS 主机名且末级 TLD 属于 IANA 公开 TLD 清单；单标签、IP、`.internal`/`.local`/`.localhost`/`.test`/`.example`/`.invalid`/`.home`/`.corp`/`.lan`/`.intranet`/`.private`/`.arpa`/`.onion` 等特殊用途域与未知 TLD 默认不上报）上报。**该判定只能识别公开后缀，无法识别私有部署**：使用公开后缀域名的私有部署（如仅内网可达的 `corp-app.example.com`、`portal.corp.example.cn`、`intra.example.org`）仍会被视为公开后缀主机，并**默认上报完整主机名与版本**。企业/受管部署若要求不参与，必须在**库加载前**显式退出（`<meta name="vunojs-usage-report" content="off">` 或 `window.__VUNOJS_USAGE_REPORT__ = false`；`meta` 与全局变量只在库首次执行时读取，库执行后再关闭不会撤回已发出的请求），或改用非公开后缀（`.internal` 等，默认不上报），或在加载前声明**严格模式**（`<meta name="vunojs-usage-report-mode" content="strict">` 或 `window.__VUNOJS_USAGE_REPORT_MODE__ = "strict"`，仅允许显式主机允许清单内主机上报，清单为空时完全不上报；关闭开关优先于严格模式与允许清单）。显式主机允许清单（`window.__VUNOJS_USAGE_REPORT_HOSTS__` 或 `<meta name="vunojs-usage-report-hosts">`）仅按主机名精确匹配，不支持通配符/CIDR。请求使用 `fetch`（`keepalive: true`、`mode: "cors"`、`credentials: "omit"`、`referrerPolicy: "no-referrer"`），不使用 `sendBeacon`；按 origin 与 UTC 日在 `localStorage["vunojs-usage-reported"]` 去重，仅服务端 2xx 成功后写入，503/429/网络/CORS 失败不标记、下次加载重试。正文只有 `site`/`version`，不发送 Cookie/Referer；但 IP、User-Agent、Origin 等传输层元数据仍会被浏览器/网络层携带，服务器访问日志可能记录。SSR/Node/微信小程序、`navigator.webdriver`、DNT/GPC 浏览器不上报；严格模式与显式主机允许清单为 v1.2.1 新增，旧版本不识别，旧版本请使用关闭开关。服务端 `report_count` 为**成功接收次数**，不是独立访客、站点样本或活跃用户数；站点自报可被伪造，仅作采用趋势参考。完整披露、受管部署操作清单与限制见 [`docs/telemetry.md`](docs/telemetry.md)。
 
 只有升级到 1.2.0 及以上的站点才会自动上报；正在使用 1.1.3 或更早版本的站点不会出现，除非升级或另行登记。
 
@@ -77,14 +76,17 @@ pnpm install --frozen-lockfile
 pnpm run build
 ./build/clients.ps1
 pnpm run verify
+node tests/security-advisories.mjs          # 依赖公告静态门禁（CI 显式运行；--audit 可联网复核，发布前与每月复查）
 pnpm run preview
 ```
+
+公开 CI（`.github/workflows/ci.yaml`）在 Ubuntu 上以 Node 24 + pnpm 9.15.4 执行同一套安装、构建、依赖公告门禁与 `pnpm run verify`；Linux 上安装双包到示例宿主的步骤以等价 bash 命令实现（`build/clients.ps1` 内部使用 `npm.cmd`）。CI 需要 Chrome（`ubuntu-latest` 预装）运行浏览器回归，不运行微信开发者工具、真机或发布门禁。
 
 打开 [Vue 组件中心](http://127.0.0.1:4316/#/catalog) 或 [H5 组件中心](http://127.0.0.1:4317/#/pages/catalog/Catalog)。微信开发者工具导入 apps/uni/dist/build/mp-weixin。安装失败时检查当前 Node 版本、锁文件和注册表连接。宿主单独执行 npm ci 后需要重跑 clients.ps1。
 
 ## 在自己的工程使用
 
-推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 下载对应的 tgz 和 `SHA256SUMS`。
+推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.1) 下载对应的 tgz 和 `SHA256SUMS`。下列版本号为当前已发布稳定版 v1.2.1（2026-12-30）。
 
 ```sh
 # Vue 3 / PC Web
@@ -94,7 +96,7 @@ npm install @vunojs-ui/vue
 npm install @vunojs-ui/uni
 ```
 
-离线安装：下载 `vunojs-ui-vue-1.2.0.tgz` / `vunojs-ui-uni-1.2.0.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.2.0.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
+离线安装：下载 `vunojs-ui-vue-1.2.1.tgz` / `vunojs-ui-uni-1.2.1.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.2.1.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
 
 以下为普通 Vue 示例。
 
@@ -120,10 +122,17 @@ uni-app 请在 App.vue 的全局样式块导入 `@vunojs-ui/uni/style.css`，在
 
 ## 支持与弃用
 
-- **支持分支**：`main` 持续开发下一 minor；1.1.x 稳定线自 v1.2.0 正式发布日起至少 90 天继续接收 P0/P1 与安全修复；1.0.x 已结束常规支持。
-- **弃用窗口**：公开 API 的改名、行为变更或移除须至少提前 90 天且跨过一个已发布 minor 通知；CHANGELOG 与对应文档给出替代写法、迁移示例、通知版本、最早移除版本和停止支持日期。安全例外与顺延规则见[贡献说明](CONTRIBUTING.md)。
-- **责任轮值**：每个 minor/major 发布由 `Release owner` 与 `Backup` 两名维护者轮值，发布记录保留支持窗口、未决风险、制品校验与回滚信息。完整流程和核对示例见[贡献说明](CONTRIBUTING.md#支持周期)。
+- **支持分支**：`main` 持续开发下一 minor；**1.2.x 为当前稳定线**（已发布 v1.2.1，2026-12-30；v1.2.0 于 2026-12-29 发布），持续接收 P0/P1、安全修复与兼容补丁；**1.1.x 为上一稳定线**，自 v1.2.0 正式发布日（2026-12-29）起至少 90 天（至少至 2027-03-29，按 UTC+8 起算）继续接收 P0/P1 与安全修复；**1.0.x 已结束常规支持**，建议升级到 1.2.x。完整窗口、UTC+8 起算与分支状态表见[贡献说明](CONTRIBUTING.md#支持周期)，安全支持与响应目标见[安全策略](SECURITY.md)。
+- **弃用与破坏性版本规则**：公开 API 的改名、行为变更或移除须提前**至少 90 天**且**至少跨过一个已发布 minor** 通知；**通知版本本身与其后的第一个 minor 都不能移除旧 API**。最早移除版本为通知后的第二个 minor（例如通知于 v1.2.x，最早为 v1.4.0），且该版本发布日必须同时满足 90 天，否则顺延到再下一个 minor。**反例：v1.2.0 通知、v1.3.0 即移除不合规**，即使 v1.3.0 已晚于 90 天。补丁版本不新增/移除公共 API 或改变默认行为；1.x 稳定线上的破坏性变更只能进入满足上述窗口的 minor，新 major 按其发布说明与迁移指南承载。CHANGELOG 与对应文档给出替代写法、迁移示例、通知版本、最早移除版本和停止支持日期；安全例外与顺延规则见[贡献说明](CONTRIBUTING.md#弃用与移除)。
+- **责任轮值**：每个 minor/major 发布由 `Release owner` 与 `Backup` 两名不同维护者轮值；发布记录（支持窗口、弃用/移除清单、未决风险、制品校验与回滚）与 GitHub Release 说明保留双人字段。v1.2.1 发布记录：`Release owner` 为 `@2041996029`，`Backup` 为 npm 发布账号 `vuno-js`（两名不同维护者标识；公开记录不写真实第二人姓名或联系方式，不虚构人员）。后续发布同样需填写两名不同维护者标识并同步发布说明。字段、核对方式与完整流程见[贡献说明](CONTRIBUTING.md#发布责任轮值双维护者证据)。
+- **安全与依赖**：安全问题不要开公开 Issue；请按[安全策略](SECURITY.md)通过 [GitHub Security Advisories 私密报告](https://github.com/2041996029/VunoJS/security/advisories/new)提交；若该入口未启用，请在 GitHub 私下联系维护者 `@2041996029`，不要在公开 Issue/PR/Discussion 披露细节。依赖锁版本、公告归档、保留项责任与复查/升级计划见[依赖公告治理](docs/dependencies.md)；运行时使用统计的权威口径见[遥测说明](docs/telemetry.md)。
 
 ## 许可与反馈
 
-框架自有代码和随附主题 CSS 使用 MIT。Vuno 标志保留全部权利，仅获准随项目展示。`HnIcon` 与 `HnMotionIcon` 的图标全部为 Vuno 自研原创，不依赖任何第三方图标数据；图标随 Vuno JS 源码按 MIT 提供，详见随包 `THIRD_PARTY_NOTICES.md`；其余第三方依赖遵循各自许可。提交问题请附脱敏的最小复现、系统、浏览器或微信版本。不要上传账号信息、私钥、日志原件或用户照片。
+框架自有代码和随附主题 CSS 使用 MIT。Vuno 标志保留全部权利，仅获准随项目展示。`HnIcon` 与 `HnMotionIcon` 的图标全部为 Vuno 自研原创，不依赖任何第三方图标数据；图标随 Vuno JS 源码按 MIT 提供，详见随包 `THIRD_PARTY_NOTICES.md`；其余第三方依赖遵循各自许可。
+
+- **缺陷与功能建议**：使用[缺陷报告模板](.github/ISSUE_TEMPLATE/bug_report.yaml)或[功能建议模板](.github/ISSUE_TEMPLATE/feature_request.yaml)，附脱敏的最小复现、系统、浏览器或微信版本；不要上传账号信息、私钥、日志原件或用户照片。Pull Request 请按 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md) 填写。
+- **安全漏洞**：走[安全策略](SECURITY.md)的私下渠道，**不要在公开 Issue/PR/Discussion 披露细节**。
+- **行为准则**：参与项目即表示同意[行为准则](CODE_OF_CONDUCT.md)；违规举报走其中的私下渠道。
+- **CI**：[`.github/workflows/ci.yaml`](.github/workflows/ci.yaml) 在 `ubuntu-latest` 以 Node 24 + pnpm 9.15.4 运行 `pnpm install --frozen-lockfile` → `pnpm run build` → 在两个示例宿主安装当前双包并构建（Vue、uni H5/微信）→ `node tests/security-advisories.mjs` → `pnpm run verify`；权限仅 `contents: read`，不发布、不写回。CI 不运行微信开发者工具、真机或发布门禁，相关结果需另行记录。
+- **依赖与支持**：公告与保留项见[依赖公告治理](docs/dependencies.md)；支持窗口、弃用/移除与轮值见[贡献说明](CONTRIBUTING.md)；遥测见[遥测说明](docs/telemetry.md)。

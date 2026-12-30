@@ -24,42 +24,79 @@
 </template>
 <script setup lang="ts">
 import "./brand-console";
+type NoticeItem = {
+  key: string;
+  title: string;
+  message: string;
+  kind?: "success" | "error" | "info";
+  duration?: number;
+};
 const props = defineProps<{
-  items: {
-    key: string;
-    title: string;
-    message: string;
-    kind?: "success" | "error" | "info";
-    duration?: number;
-  }[];
+  items: NoticeItem[];
 }>();
 const emit = defineEmits<{ close: [key: string] }>();
 import { computed, watch, onBeforeUnmount } from "vue";
+const DEFAULT_DURATION = 4500;
 const queue = computed(() => Array.from(new Map(props.items.map((x) => [x.key, x])).values()));
-const timers = new Map<string, ReturnType<typeof setTimeout>>();
+// 有效时长：缺省 4500ms；非有限值、0 与负数都不自动关闭（持续展示，由手动 close 或宿主移除）。
+function lifetime(item: NoticeItem) {
+  const n = Number(item.duration ?? DEFAULT_DURATION);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+type Task = { item: NoticeItem; duration: number; timer?: ReturnType<typeof setTimeout> };
+// 逐 key 记住当前对象、有效时长与计时器；timer 为空表示「该对象/该时长已触发过或不自动关闭」。
+const tasks = new Map<string, Task>();
+let disposed = false;
 function remove(key: string) {
-  clearTimeout(timers.get(key));
-  timers.delete(key);
-  emit("close", key);
+  const task = tasks.get(key);
+  if (task?.timer !== undefined) {
+    clearTimeout(task.timer);
+    task.timer = undefined;
+  }
+  if (!disposed) emit("close", key);
+}
+function sync() {
+  // 同键保留最后一条；只有 duration 变化或对象替换（含新增/移除）才重建该 key 的计时器。
+  const latest = new Map<string, { item: NoticeItem; duration: number }>();
+  for (const item of props.items) latest.set(item.key, { item, duration: lifetime(item) });
+  for (const [key, task] of tasks) {
+    if (!latest.has(key)) {
+      if (task.timer !== undefined) clearTimeout(task.timer);
+      tasks.delete(key);
+    }
+  }
+  for (const [key, task] of tasks) {
+    const next = latest.get(key);
+    if (!next || next.item !== task.item || next.duration !== task.duration) {
+      if (task.timer !== undefined) clearTimeout(task.timer);
+      tasks.delete(key);
+    }
+  }
+  for (const [key, next] of latest) {
+    if (tasks.has(key)) continue;
+    if (next.duration > 0) {
+      const task: Task = { item: next.item, duration: next.duration };
+      task.timer = setTimeout(() => {
+        const current = tasks.get(key);
+        if (!current || current.timer !== task.timer) return;
+        // 只清 timer、保留条目：同一对象/时长不会因其它通知变化被重新计时。
+        current.timer = undefined;
+        if (!disposed) emit("close", key);
+      }, next.duration);
+      tasks.set(key, task);
+    } else {
+      tasks.set(key, { item: next.item, duration: next.duration });
+    }
+  }
 }
 watch(
-  queue,
-  (items, old) => {
-    for (const [k, t] of timers) {
-      if (!items.some((x) => x.key === k && old?.includes(x))) {
-        clearTimeout(t);
-        timers.delete(k);
-      }
-    }
-    for (const x of items) {
-      if (!timers.has(x.key) && (x.duration ?? 4500) > 0)
-        timers.set(
-          x.key,
-          setTimeout(() => remove(x.key), x.duration ?? 4500),
-        );
-    }
-  },
+  () => props.items.map((item) => ({ key: item.key, item, duration: lifetime(item) })),
+  sync,
   { immediate: true },
 );
-onBeforeUnmount(() => timers.forEach((t) => clearTimeout(t)));
+onBeforeUnmount(() => {
+  disposed = true;
+  for (const task of tasks.values()) if (task.timer !== undefined) clearTimeout(task.timer);
+  tasks.clear();
+});
 </script>

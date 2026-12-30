@@ -321,6 +321,17 @@ function sample(item, uni) {
   return code;
 }
 
+// DX-301：公开判别类型只在 Vue 根入口（index.ts 经 contracts.ts 收窄）生效。uni 单 SFC 直引的声明
+// 来自各 SFC 的 defineProps（string | string[]）；联合/条件类型在 defineProps 上会丢失运行时 props
+// 或让 InstanceType 退化为 never，无法稳定用于两个构建器。因此按入口在生成文档与组件中心如实披露
+// 差异，不对直引承诺判别；负例回归见 tests/component-boundaries.mjs。
+const entryTypeNotes = {
+  HnSelect:
+    "类型契约：经包根入口（Vue 工程从 @vunojs-ui/vue 导入；uni 工程整包导入 @vunojs-ui/uni 时同样经 index.ts/contracts.ts 收窄）时，multiple 与 modelValue 按判别联合收窄（multiple: true 要求 string[]，单选要求 string），错配值会被严格类型检查拒绝；uni 端直接引用单组件 @vunojs-ui/uni/HnSelect.vue 时 props 声明为 string | string[]，不按 multiple 判别，错配不会在编译期报错，需要在调用方或封装层自行约束。",
+  HnDatePicker:
+    "类型契约：经包根入口（Vue 工程从 @vunojs-ui/vue 导入；uni 工程整包导入 @vunojs-ui/uni 时同样经 index.ts/contracts.ts 收窄）时，range 与 modelValue 按判别联合收窄（range: true 要求 string[]，单日要求 string），错配值会被严格类型检查拒绝；uni 端直接引用单组件 @vunojs-ui/uni/HnDatePicker.vue 时 props 声明为 string | string[]，不按 range 判别，错配不会在编译期报错，需要在调用方或封装层自行约束。",
+};
+
 export function generateCatalog() {
   assert.deepEqual(
     examples.map((item) => item.name).sort(),
@@ -338,7 +349,13 @@ export function generateCatalog() {
       writeFileSync(dir + "/" + demo + ".vue", code + "\n");
       imports.push("import " + demo + ' from "./' + demo + '.vue"');
       demos.push("<" + demo + ' v-if="active === ' + index + '" :dark="dark" class="catalog-sample" />');
-      return { ...item, ...api(item.name), code };
+      const typeNote = entryTypeNotes[item.name];
+      return {
+        ...item,
+        ...api(item.name),
+        code,
+        ...(typeNote ? { platform: item.platform + typeNote } : {}),
+      };
     });
     writeFileSync(
       dir + "/entries.ts",

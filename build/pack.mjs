@@ -6,8 +6,8 @@ import {
   mkdirSync,
   readFileSync,
   writeFileSync,
-  copyFileSync,
   readdirSync,
+  chmodSync,
 } from "node:fs";
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
@@ -17,8 +17,19 @@ import { webTags } from "./web-tags.mjs";
 
 const source = resolve("packages/components");
 const read = (path) => readFileSync(path, "utf8");
+// 跨平台可复现（VUNO-REL-003）：所有写入包的文本统一 LF；文件清单与 sources.json
+// 按路径字典序排序，避免 Windows/Linux 的目录枚举顺序、检出换行（THIRD_PARTY_NOTICES
+// 为 CRLF）造成同版双包成员字节不同。二进制以外的包内容全部经 writeText 输出。
+const lf = (text) => text.replace(/\r\n/g, "\n");
+const writeText = (path, text) => writeFileSync(path, lf(text));
+// 以字节写文本：保留源文件字节（与 sources.json 的 SHA256 一致），同时不继承源文件模式。
+// 交叉构建时源目录可能位于 Windows 挂载（文件呈 0755）；若用 copyFileSync 会带入可执行位，
+// 使 Linux tgz 与 Windows tgz 的 tar 头不同（VUNO-REL-003 残留差异）。
+const writeBytes = (path, buffer) => writeFileSync(path, buffer);
 const { version } = JSON.parse(read("package.json"));
-const files = readdirSync(source).filter((file) => /\.(vue|ts|scss)$/.test(file));
+const files = readdirSync(source)
+  .filter((file) => /\.(vue|ts|scss)$/.test(file))
+  .sort();
 const hashes = Object.fromEntries(
   files.map((file) => [
     file,
@@ -105,14 +116,16 @@ await build({
 });
 const modules = files.filter((f) => !f.endsWith(".scss"));
 const declarations = modules.map((name) => name.replace(/\.ts$/, "") + ".d.ts");
-for (const name of declarations) copyFileSync(".cache/types/" + name, "dist/vue/" + name);
+// 声明文件按字节复制（TypeScript 已输出 LF；保留字节并统一由 chmod 规范模式）。
+for (const name of declarations)
+  writeBytes("dist/vue/" + name, readFileSync(".cache/types/" + name));
 mkdirSync("dist/uni", { recursive: true });
-for (const file of modules) copyFileSync(source + "/" + file, "dist/uni/" + file);
+for (const file of modules) writeBytes("dist/uni/" + file, readFileSync(source + "/" + file));
 for (const kind of ["vue", "uni"]) {
   const dir = "dist/" + kind;
-  copyFileSync("LICENSE", dir + "/LICENSE");
-  copyFileSync("THIRD_PARTY_NOTICES.md", dir + "/THIRD_PARTY_NOTICES.md");
-  copyFileSync(source + "/README.md", dir + "/README.md");
+  writeText(dir + "/LICENSE", read("LICENSE"));
+  writeText(dir + "/THIRD_PARTY_NOTICES.md", read("THIRD_PARTY_NOTICES.md"));
+  writeText(dir + "/README.md", read(source + "/README.md"));
   const meta = {
     name: "@vunojs-ui/" + kind,
     files: [
@@ -124,7 +137,7 @@ for (const kind of ["vue", "uni"]) {
       "base.css",
       "motion.css",
       ...(kind === "vue" ? ["index.js", ...declarations] : modules),
-    ],
+    ].sort(),
     version,
     description: "Vuno JS UI components for " + (kind === "vue" ? "Vue 3" : "uni-app"),
     keywords: [
@@ -166,11 +179,21 @@ for (const kind of ["vue", "uni"]) {
     main: kind === "vue" ? "./index.js" : "./index.ts",
   };
   if (kind === "vue") meta.types = "./index.d.ts";
-  writeFileSync(dir + "/package.json", JSON.stringify(meta, null, 2));
-  writeFileSync(dir + "/style.css", css);
-  writeFileSync(dir + "/base.css", baseCss);
-  writeFileSync(dir + "/motion.css", motionCss);
-  writeFileSync(dir + "/sources.json", JSON.stringify(hashes, null, 2));
+  writeText(dir + "/package.json", JSON.stringify(meta, null, 2) + "\n");
+  writeText(dir + "/style.css", css);
+  writeText(dir + "/base.css", baseCss);
+  writeText(dir + "/motion.css", motionCss);
+  writeText(
+    dir + "/sources.json",
+    JSON.stringify(
+      Object.fromEntries(Object.keys(hashes).sort().map((name) => [name, hashes[name]])),
+      null,
+      2,
+    ) + "\n",
+  );
+  // 显式规范文件模式（0644），不依赖 umask、源目录挂载属性或 npm pack 的平台缺省。
+  for (const name of [...meta.files, "package.json"])
+    chmodSync(resolve(dir, name), 0o644);
   const args = ["pack", "--json", "--pack-destination", "../../artifacts"];
   const windows = process.platform === "win32";
   const result = execFileSync(

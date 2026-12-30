@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+# 最低权限：只读取仓库内容，不写回、不发布、不访问密钥。
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and verify (Node 24, pnpm 9.15.4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm 9.15.4
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies from frozen lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages and generate sources
+        run: pnpm run build
+
+      # 等价于 lab/build/clients.ps1 的 Linux 步骤：用各自 npm 锁文件 npm ci，
+      # 安装刚构建的当前版本双包 tgz 到两个示例宿主，再分别构建（Vue；uni 的 H5 与微信小程序生产编译）。
+      - name: Install built tarballs into example hosts and build them
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          for kind in vue uni; do
+            echo "::group::apps/${kind}"
+            (
+              cd "apps/${kind}"
+              npm ci --no-audit --no-fund
+              npm install --no-save --no-audit --no-fund "../../artifacts/vunojs-ui-${kind}-${version}.tgz"
+              npm run build
+            )
+            echo "::endgroup::"
+          done
+
+      - name: Dependency advisory gate (static lock and document check)
+        run: node tests/security-advisories.mjs
+
+      # pnpm run verify 包含组件/契约/安全/遥测等回归；浏览器类测试需要 Chrome，
+      # ubuntu-latest 已预装 Chrome。CI 不运行微信开发者工具、真机或发布门禁步骤。
+      - name: Verify
+        run: pnpm run verify
+
+      - name: Dependency advisory gate (live registry audit)
+        if: github.event_name == 'workflow_dispatch'
+        run: node tests/security-advisories.mjs --audit

@@ -82,20 +82,41 @@ function select(node: TreeNode) {
       : [...new Set([...props.modelValue, ...ids])],
   );
 }
+// #ifdef H5
+/** 当前焦点是否仍属于本行展开交互：本行内（隐藏展开按钮/同行 treeitem），或尚未离开页面（body/无焦点）。 */
+function focusInRow(row: Element | null): boolean {
+  const active = document.activeElement;
+  if (!active || active === document.body) return true;
+  return !!row && row.contains(active);
+}
+// #endif
 /**
  * 视觉展开按钮是 aria-hidden + tabindex=-1 的辅助控件；鼠标点击后把焦点交还同行 treeitem，
  * 展开/折叠状态由 treeitem 自身报告，焦点不留在隐藏按钮里（也保持键盘位置连续）。
+ * VUNO-A11Y-401：懒加载挂起期间用户可能已把焦点移到其他输入框或弹层。只有发起与完成时焦点都还属于
+ * 本行（隐藏展开按钮/同行 treeitem）或尚未离开（body/无焦点）才交还同行 treeitem；焦点已被用户主动
+ * 移到其他控件、目标已脱离文档（节点替换/卸载）时都不抢焦点。成功与失败共用同一恢复路径。
  */
 async function expand(e: Event, node: TreeNode) {
   // #ifdef H5
-  const target =
-    e?.currentTarget instanceof Element
-      ? e.currentTarget.closest(".hx-tree-row")?.querySelector<HTMLElement>('[role="treeitem"]')
-      : null;
+  // uni H5 会把内置 button 上的模板事件包装成没有原生 target/currentTarget 的普通对象：
+  // 优先从事件取触发按钮所在行；取不到时按节点在可见行（rows）中的位置回查根内 DOM，保证
+  // uni H5 与普通 Vue 都能在未离开本行时把焦点交还同行 treeitem。
+  const source =
+    e?.currentTarget instanceof Element ? e.currentTarget : e?.target instanceof Element ? e.target : null;
+  let row: Element | null = source?.closest(".hx-tree-row") ?? null;
+  if (!row && rootEl) {
+    const at = rows.value.findIndex((item) => item.node === node);
+    row = (at >= 0 ? rootEl.querySelectorAll(".hx-tree-row")[at] : null) ?? null;
+  }
+  const target = row?.querySelector<HTMLElement>('[role="treeitem"]') ?? null;
+  // 发起时记录焦点归属：点击隐藏按钮后通常落在按钮（本行）或 body；若用户原本就在其他输入框则不接管。
+  const owned = focusInRow(row);
   // #endif
   await toggle(node);
   // #ifdef H5
-  target?.focus();
+  // 完成后再次确认焦点仍在原交互内：用户转移到其他输入框/弹窗时不抢回，保持其连续编辑。
+  if (owned && target?.isConnected && row?.isConnected && focusInRow(row)) target.focus();
   // #endif
 }
 /**

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
+import { fill, settle, waitValue } from "./wait.mjs";
 export async function checkContent(p, kind, width) {
   const $ = (s) => p.locator(".content-page " + s);
   const tap = (el) => (width < 760 ? el.tap() : el.click());
@@ -13,10 +15,12 @@ export async function checkContent(p, kind, width) {
       });
   }
   const open = async (name) => {
+    setStage("content:open:" + name);
     await tap(p.locator(".lab-" + name));
     await $("." + (name === "editor" ? "article-title" : "media-count")).waitFor();
   };
   async function back() {
+    setStage("content:back");
     await click(".content-back");
     await p.locator(".lab-editor").waitFor();
     await p.locator(".content-page").waitFor({ state: "hidden" });
@@ -24,13 +28,16 @@ export async function checkContent(p, kind, width) {
   await open("editor");
   const title = $(".article-title input"),
     body = $("textarea");
-  await title.fill(" ");
+  setStage("content:editor:validate");
+  await fill(p, title, " ", { label: "文章标题（空）" });
   await $(".article-publish[disabled]").waitFor();
-  await title.fill("山野日记");
-  await body.fill("  ");
+  await fill(p, title, "山野日记", { label: "文章标题" });
+  await fill(p, body, "  ", { label: "文章正文（空）", timeout: 15000 });
   await $(".article-publish[disabled]").waitFor();
-  await body.fill("山🌄\n<正文>");
+  // uni H5 760 的 textarea fill 在审查中曾达 2.8s；显式等待可编辑与回写，不缩短断言。
+  await fill(p, body, "山🌄\n<正文>", { label: "文章正文", timeout: 15000 });
   await has(".char-count", "7 字符");
+  setStage("content:editor:fields");
   await click(".article-kind .hx-trigger");
   await click(".hx-option", 1);
   await click(".article-date .hx-trigger");
@@ -65,10 +72,14 @@ export async function checkContent(p, kind, width) {
   await has(".article-state", "已模拟发布");
   await click(".hx-switch");
   await has(".article-state", "草稿");
-  await title.fill("未保存");
+  await fill(p, title, "未保存", { label: "文章标题（未保存）" });
   await back();
+  setStage("content:editor:recover");
   await open("editor");
   await has(".draft-notice", "已恢复");
+  await waitValue(title, "山野日记", 5000);
+  await waitValue(body, "山🌄\n<正文>", 5000);
+  await settle(p);
   assert.equal(await title.inputValue(), "山野日记");
   assert.equal(await body.inputValue(), "山🌄\n<正文>");
   await has(".article-kind", "旅行");

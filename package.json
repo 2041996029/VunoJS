@@ -1,15 +1,21 @@
 {
   "name": "vunojs-workspace",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.4",
   "scripts": {
-    "build": "node tests/registry.mjs && vue-tsc --project tsconfig.json && node build/pack.mjs && node build/example.mjs && node build/ledger.mjs",
-    "verify": "node build/ledger.mjs --check && node tests/registry.mjs --weixin && node tests/icons-original.mjs && vue-tsc -p apps/vue/tsconfig.json && node tests/contract.mjs && node tests/imports.mjs && node tests/style-budget.mjs --dist && node tests/security-wx.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/admin-pro-helpers.mjs && node tests/browser.mjs && node tests/audit.mjs && node tests/audit-extra.mjs && node tests/audit-overlay.mjs && node tests/audit-proform.mjs && node tests/audit-components.mjs && node tests/api-methods-table.mjs && node tests/brand-console.mjs && node tests/usage-report.mjs && node tests/input-sync.mjs && node tests/boot-fallback.mjs && node tests/a11y.mjs && node tests/motion-contrast.mjs && node tests/release-a11y.mjs",
+    "build": "node tests/registry.mjs && vue-tsc --project tsconfig.json && node build/pack.mjs && node build/example.mjs && node build/ledger.mjs && node build/site-source.mjs",
+    "verify": "node build/ledger.mjs --check && node tests/ledger-exports.mjs && node tests/table-bounds.mjs && node tests/registry.mjs --weixin && node tests/icons-original.mjs && vue-tsc -p apps/vue/tsconfig.json && node tests/contract.mjs && node tests/imports.mjs && node tests/style-budget.mjs --dist && node tests/security-wx.mjs && node tests/security-advisories.mjs && node tests/form-state.mjs && node tests/feedback.mjs && node tests/mp-logic.cjs && node tests/admin-pro-helpers.mjs && node tests/browser.mjs && node tests/audit.mjs && node tests/audit-extra.mjs && node tests/audit-overlay.mjs && node tests/overlay-mixed.mjs && node tests/audit-proform.mjs && node tests/audit-components.mjs && node tests/virtual-list-shrink.mjs && node tests/component-boundaries.mjs && node tests/component-findings.mjs && node tests/api-methods-table.mjs && node tests/brand-console.mjs && node tests/usage-report.mjs && node tests/input-sync.mjs && node tests/boot-fallback.mjs && node tests/a11y.mjs && node tests/motion-contrast.mjs && node tests/site-source.mjs && node tests/public-source.mjs && node tests/release-a11y.mjs",
     "ledger": "node build/ledger.mjs",
     "ledger:check": "node build/ledger.mjs --check",
     "ledger:approve": "node build/ledger.mjs --approve",
+    "site-source": "node build/site-source.mjs",
+    "perf:table": "node tests/table-perf.mjs",
+    "component-boundaries": "node tests/component-boundaries.mjs",
+    "verify:virtual-list": "node tests/virtual-list-shrink.mjs",
+    "release-gate": "node build/release-gate.mjs",
+    "verify:browser:rerun": "node tests/browser-rerun.mjs",
     "verify:firefox": "node tests/browser-engine.mjs firefox",
     "verify:webkit": "node tests/browser-engine.mjs webkit",
     "preview": "node build/preview.mjs",
@@ -23,14 +29,15 @@
     "playwright-core": "1.66.1",
     "sass": "1.83.4",
     "typescript": "5.7.3",
-    "vite": "5.4.21",
+    "vite": "6.4.6",
     "vue": "3.4.21",
     "vue-tsc": "2.2.10"
   },
   "pnpm": {
     "overrides": {
       "minimist": "1.2.8",
-      "jpeg-js": "0.4.4"
+      "jpeg-js": "0.4.4",
+      "minimatch": "11.0.31"
     }
   }
 }

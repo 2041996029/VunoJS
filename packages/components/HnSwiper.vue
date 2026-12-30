@@ -24,7 +24,15 @@ const props = defineProps<{
 const emit = defineEmits<{ "update:modelValue": [index: number] }>();
 import { computed, ref, watch, watchEffect } from "vue";
 import { swipe, reduced } from "./gesture";
-const index = computed(() => Math.max(0, Math.min(props.items.length - 1, props.modelValue)));
+// 索引规则：非有限值（NaN / ±Infinity）回退到 0；有限小数向零取整；再夹到 0…items.length-1。
+// 空数据时固定为 0（模板显示 0 / 0），不会产生 NaN 或越界内容。
+const index = computed(() => {
+  const count = props.items.length;
+  if (!count) return 0;
+  const raw = Number(props.modelValue);
+  const safe = Number.isFinite(raw) ? Math.trunc(raw) : 0;
+  return Math.max(0, Math.min(count - 1, safe));
+});
 // 用户暂停（含 prefers-reduced-motion 初始值）与非循环“到末页”分开：
 // 换数据或索引回到前面时由 atEnd 自动恢复，不再需要用户手动点播放。
 const paused = ref(reduced());

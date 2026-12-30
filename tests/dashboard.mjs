@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
 const expected = [25, 52, 37, 44, 70, 53, 84, 48, 54, 43, 76, 69, 81, 92];
 export async function checkDashboard(p, kind, width) {
   const $ = (s) => p.locator(".dashboard " + s);
@@ -33,6 +34,7 @@ export async function checkDashboard(p, kind, width) {
     assert.equal(await $(".dash-chart").count(), 0);
     assert.equal(await $(".dash-metric").count(), 0);
   };
+  setStage("dashboard:open");
   async function toggleDetails() {
     if (width >= 760) {
       const button = $(".dash-toggle.hx-btn,.dash-toggle .hx-btn");
@@ -42,6 +44,7 @@ export async function checkDashboard(p, kind, width) {
   }
   await tap(p.locator(".lab-dashboard"));
   await loading();
+  setStage("dashboard:initial-chart");
   await chart(14);
   assert.deepEqual(await $(".dash-number").allTextContents(), ["326", "8,639", "13", "6"]);
   if ([1440, 390, 320].includes(width))
@@ -62,6 +65,7 @@ export async function checkDashboard(p, kind, width) {
     [".dash-empty", "暂无概览数据"],
     [".dash-fail", "概览加载失败"],
   ]) {
+    setStage("dashboard:state:" + button);
     await click(button);
     await loading();
     await $(".hx-empty").filter({ hasText: message }).waitFor();
@@ -77,6 +81,7 @@ export async function checkDashboard(p, kind, width) {
   await chart(14);
   await click(".dash-refresh");
   await loading();
+  setStage("dashboard:back");
   await click(".dash-back");
   await p.locator(".lab-dashboard").waitFor();
 }

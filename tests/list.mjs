@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
+import { fill } from "./wait.mjs";
 
 export async function checkList(p, { click, tap, shot, expectRows }) {
   const $ = (s) => p.locator(s);
@@ -7,6 +9,7 @@ export async function checkList(p, { click, tap, shot, expectRows }) {
     assert.equal(await $(".selection-count").innerText(), "已选 " + n + " 项");
   const page = async (index, total) =>
     assert.equal(await $(".hx-page-count").innerText(), "第 " + index + " 页，共 " + total + " 页");
+  setStage("list:filter");
   await click(".hx-trigger");
   await tap($(".hx-option").nth(1));
   await expectRows(2);
@@ -85,7 +88,7 @@ export async function checkList(p, { click, tap, shot, expectRows }) {
   await expectRows(2);
   await page(2, 2);
   await click(".hx-pick");
-  await $("input").first().fill("春日");
+  await fill(p, $("input").first(), "春日", { label: "项目列表筛选" });
   await expectRows(1);
   await count(0);
   await page(1, 1);

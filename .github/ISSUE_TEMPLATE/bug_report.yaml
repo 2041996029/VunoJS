@@ -1,0 +1,98 @@
+name: 缺陷报告
+description: 报告可公开复现的缺陷（非安全问题）。安全漏洞请走私下渠道，勿在公开 Issue 披露。
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **安全漏洞请勿在此提交。** 请先阅读 [SECURITY.md](https://github.com/2041996029/VunoJS/blob/main/SECURITY.md)，通过 [GitHub Security Advisories 私密报告](https://github.com/2041996029/VunoJS/security/advisories/new) 或 GitHub 私下联系 @2041996029。
+        >
+        > 提交前请搜索已有 Issue，并**移除凭据、Cookie、私钥、真实 AppID、未脱敏日志、用户照片与个人数据**；最小复现请使用合成数据与占位值。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述与实际结果
+      description: 发生了什么？与期望有什么不同？请附脱敏后的最小复现。
+      placeholder: 使用时发生了什么，实际结果是什么。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 你期望的正确行为是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现步骤
+      description: 给出可运行的最简代码、命令或示例路由；只保留复现所需内容并脱敏。
+      placeholder: |
+        1. 安装的包与版本：
+        2. 页面/组件写法（最小代码）：
+        3. 操作步骤：
+        4. 实际结果：
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 包版本
+      description: "@vunojs-ui/vue 或 @vunojs-ui/uni 的版本；若从源码复现，请给出 tag/commit 与 lab/package.json 版本。"
+      placeholder: "@vunojs-ui/vue 1.2.0（或 main 上的候选导出树）"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 影响的平台
+      description: 请选择你实际复现的平台；未测试的平台请写在环境信息里。
+      options:
+        - 普通 Vue 3 / PC Web
+        - uni-app H5
+        - 微信小程序（编译或运行）
+        - 官网 / 文档站 / 组件中心
+        - 构建、类型或测试工具链
+        - 其他（在环境信息中说明）
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境信息
+      description: 操作系统、Node.js、包管理器、浏览器（含版本）或微信开发者工具与基础库、Vue/uni-app/DCloud 版本、是否 SSR。
+      placeholder: Windows 11 · Node 24 · pnpm 9.15.4 · Chrome 159 · Vue 3.5.46
+    validations:
+      required: true
+  - type: dropdown
+    id: reproduced-on
+    attributes:
+      label: 复现基准
+      description: 你在哪个版本上稳定复现？
+      options:
+        - 最新公开 main 或当前候选导出树
+        - 已发布稳定版（在版本中注明）
+        - 仅旧版本或历史分支
+        - 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或截图说明
+      description: 可选。粘贴脱敏后的控制台/构建错误；不要包含凭据、Cookie、私钥、真实 AppID、内部域名或用户数据。
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，未找到重复报告。
+          required: true
+        - label: 我已移除凭据、Cookie、私钥、真实 AppID 与任何个人数据；复现使用合成数据。
+          required: true
+        - label: 这不是安全问题；若是安全问题，我将按 SECURITY.md 走私下渠道，不在公开 Issue 披露细节。
+          required: true

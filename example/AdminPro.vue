@@ -120,7 +120,7 @@
                 v-if="section === 'team'"
                 class="ap-invite"
                 label="复制邀请链接"
-                @click="say('邀请链接已复制（演示）')"
+                @click="copyInviteLink"
               />
               <HnButton
                 v-if="section === 'settings'"
@@ -140,6 +140,15 @@
             title="已恢复初始演示数据"
             message="已保存的演示数据不可读，本次已载入初始样本；后续操作会重新写入当前浏览器。"
             @close="storageNotice = false"
+          />
+          <HnAlert
+            v-if="inviteCopyFailed && section === 'team'"
+            class="ap-invite-fallback"
+            kind="info"
+            title="未能写入剪贴板"
+            :message="'请手动选择并复制本地演示链接：' + inviteLink"
+            closable
+            @close="inviteCopyFailed = false"
           />
 
           <!-- 工作台 -->
@@ -931,6 +940,8 @@ import { customers, channels } from "./admin-pro-model";
 const navOpen = ref(false);
 const paletteOpen = ref(false);
 const resetDemoOpen = ref(false);
+const inviteLink = ref("");
+const inviteCopyFailed = ref(false);
 const meta = computed(() => pageMeta[section.value]);
 const userMenu = [
   { key: "profile", label: "个人资料" },
@@ -1029,6 +1040,62 @@ function logFor(o: Order) {
 }
 function roi(c: Campaign) {
   return c.spent ? (c.revenue / c.spent).toFixed(1) : "—";
+}
+
+// VUNO-UX-222：本地演示链接只指向当前文档的运营中台示例，不携带邀请参数，也不发送任何请求或邀请。
+function demoInviteLink() {
+  if (typeof location === "undefined") return "";
+  return location.origin + location.pathname + "#/admin-pro";
+}
+// #ifdef H5
+function copyInviteViaSelection(text: string) {
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") return false;
+  const previous = document.activeElement as HTMLElement | null;
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.top = "-1000px";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  try {
+    area.select();
+    area.setSelectionRange(0, text.length);
+    return document.execCommand("copy") === true;
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+    previous?.focus?.();
+  }
+}
+// #endif
+async function copyInviteLink() {
+  const link = demoInviteLink();
+  inviteLink.value = link;
+  inviteCopyFailed.value = false;
+  if (!link) {
+    inviteCopyFailed.value = true;
+    say("当前环境无法生成演示链接，请在浏览器中打开运营中台", "error");
+    return;
+  }
+  // #ifdef H5
+  if (typeof navigator !== "undefined" && typeof navigator.clipboard?.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(link);
+      say("已复制本地演示链接（仅本机演示，不会发送邀请）");
+      return;
+    } catch {
+      /* 剪贴板权限被拒绝或不可用：继续尝试选区复制；仍失败则给出可手选的链接。 */
+    }
+  }
+  if (copyInviteViaSelection(link)) {
+    say("已复制本地演示链接（仅本机演示，不会发送邀请）");
+    return;
+  }
+  // #endif
+  inviteCopyFailed.value = true;
+  say("复制失败：请手动复制下方显示的本地演示链接", "error");
 }
 
 function reportExport(ok: boolean, success: string) {
@@ -1169,6 +1236,7 @@ function onKey(e: KeyboardEvent) {
 }
 watch(section, () => {
   navOpen.value = false;
+  inviteCopyFailed.value = false;
 });
 onMounted(() => {
   if (typeof window !== "undefined") window.addEventListener("keydown", onKey);

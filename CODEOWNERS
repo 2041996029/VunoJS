@@ -1,0 +1,32 @@
+# VunoJS 公开仓库的默认负责人。
+# 公开仓库根即 lab 源码根；路径按公开仓库根匹配，不含本工作区的 lab/ 前缀。
+# 维护者标识：@2041996029（见 CODE_OF_CONDUCT.md 与 SECURITY.md 的私下渠道说明）。
+
+* @2041996029
+
+# 公开源码与构建/测试工具
+/packages/components/ @2041996029
+/example/ @2041996029
+/build/ @2041996029
+/tests/ @2041996029
+/apps/ @2041996029
+/theme/ @2041996029
+/brand/ @2041996029
+
+# 公开文档与治理
+/docs/ @2041996029
+/.github/ @2041996029
+/README.md @2041996029
+/CONTRIBUTING.md @2041996029
+/CHANGELOG.md @2041996029
+/SECURITY.md @2041996029
+/CODE_OF_CONDUCT.md @2041996029
+/CODEOWNERS @2041996029
+/THIRD_PARTY_NOTICES.md @2041996029
+/LICENSE @2041996029
+
+# 根配置与锁文件
+/package.json @2041996029
+/pnpm-lock.yaml @2041996029
+/pnpm-workspace.yaml @2041996029
+/tsconfig.json @2041996029

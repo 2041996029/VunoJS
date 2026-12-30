@@ -90,9 +90,39 @@ function applyScroll(n: number) {
   if (el) el.scrollTop = n;
 }
 
+function clampOffset(n: number) {
+  if (Number.isNaN(n)) return 0;
+  return Math.min(maxTop.value, Math.max(0, n));
+}
+
+/**
+ * maxTop 变化（原地或替换收缩、行高/容器高度变化）时统一回夹：
+ * 渲染用 top、受控 scrollTop 与真实滚动节点都以当前实际位置为准，只把越界偏移拉回上界。
+ * DOM 端优先读取节点当前 scrollTop，它包含尚未派发 scroll 事件的用户滚动；
+ * 容器被隐藏（无布局高度）时退回渲染用的 top，避免把已记住的位置当成 0。
+ * 用户位置仍在有效范围内时原样保留。
+ */
+function clampScroll() {
+  const el = scrollElement();
+  const n = clampOffset(el && el.clientHeight > 0 ? el.scrollTop : top.value);
+  const moved = top.value !== n;
+  top.value = n;
+  if (el) {
+    if (el.scrollTop !== n) el.scrollTop = n;
+    scrollTop.value = n;
+    return;
+  }
+  if (scrollTop.value !== n) scrollTop.value = n;
+  else if (moved) {
+    // 微信等没有可写 DOM 的端依赖 scroll-top 变化；受控值恰好已是目标值时写邻近值再回目标。
+    scrollTop.value = n > 0 ? n - 1 : 1;
+    void nextTick(() => (scrollTop.value = n));
+  }
+}
+
 /** 定位到第 index 行；同一 index 可以反复调用（props.index 值未变时也能重新定位）。 */
 function scrollTo(index: number) {
-  const n = Math.min(maxTop.value, Math.max(0, (Number(index) || 0) * row.value));
+  const n = clampOffset((Number(index) || 0) * row.value);
   top.value = n;
   const el = scrollElement();
   if (el) {
@@ -119,14 +149,15 @@ function checkShort() {
 }
 
 watch(target, (n) => applyScroll(n), { flush: "post" });
-// 任意 items 更新（含同条数替换）都视为一次数据更新：允许触底重试并回夹滚动位置。
+// 数据收缩、行高或容器高度变化都会改变 maxTop：统一在此回夹渲染窗口、受控值与真实节点。
+// 放在渲染前执行，保证本次绘制直接使用回夹后的 top/begin，不出现空白窗口；位置仍有效时不动。
+watch(maxTop, clampScroll);
+// 数组引用更新（含同条数替换）只重置触底门闩：数据更新后允许再次触底重试；
+// 是否自动补拉交由条数/高度变化与 more 上升沿分别评估，引用替换本身不直接触发补拉。
 watch(
   () => props.items,
   () => {
     armed = true;
-    top.value = Math.min(top.value, maxTop.value);
-    scrollTop.value = Math.min(scrollTop.value, maxTop.value);
-    checkShort();
   },
 );
 // 条数变化（含原地 push/splice）才推进数据修订号，并重新评估“不足一屏补拉”。
@@ -182,8 +213,16 @@ const visible = computed(() =>
   props.items.slice(begin.value, begin.value + Math.ceil(heightPx.value / row.value) + 7),
 );
 function scroll(e: { detail?: { scrollTop: number }; target?: { scrollTop: number } }) {
-  const y = e.detail?.scrollTop ?? e.target?.scrollTop ?? 0;
+  const raw = e.detail?.scrollTop ?? e.target?.scrollTop ?? 0;
+  // 收缩后可能收到按旧范围记录的偏移：渲染窗口一律限制在 [0, maxTop]。
+  const y = clampOffset(raw);
   top.value = y;
+  if (raw > maxTop.value) {
+    // 只把越界到上界之外的实际位置拉回；负值（回弹）仍只限制渲染窗口，不干扰节点惯性。
+    scrollTop.value = y;
+    const el = scrollElement();
+    if (el && el.scrollTop !== y) el.scrollTop = y;
+  }
   const gap = props.items.length * row.value - (y + heightPx.value);
   if (gap > row.value) armed = true;
   else if (gap <= row.value) maybeMore();

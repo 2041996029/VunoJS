@@ -5,6 +5,11 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
+import {
+  collectDeclarationValueExports,
+  collectSourceValueExports,
+  compareValueExports,
+} from "./ledger-exports.mjs";
 
 const lab = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -31,12 +36,30 @@ const { SECTIONS, TEMPLATE_REGISTRY } = await import(
   pathToFileURL(resolve(lab, "apps/vue/website/content/registry.mjs")).href
 );
 const indexSource = read("packages/components/index.ts");
-// 组件之外的公开功能导出（工具、组合式函数、中国地区数据等）也进入账本，防止漏记。
-const moduleExports = [
-  ...indexSource.matchAll(
-    /^export \{ ([A-Za-z][A-Za-z0-9]*)(?: as ([A-Za-z][A-Za-z0-9]*))? \} from "\.\/(?!Hn[A-Z])/gm,
-  ),
-].map((match) => match[2] || match[1]);
+// 组件之外的公开功能导出（工具、组合式函数、中国地区数据、动效图标数据等）也进入账本，
+// 防止漏记。用 TypeScript AST 展开 NamedExports（多行 / 单行多名称 / 重命名 /
+// type-only 过滤 / 混合导出），再与生成的 Vue 声明双向比对（VUNO-ARCH-501）。
+const moduleExports = collectSourceValueExports(indexSource);
+const declarationPath = ["dist/vue/index.d.ts", ".cache/types/index.d.ts"].find((path) =>
+  existsSync(resolve(lab, path)),
+);
+let moduleExportDiff = null;
+if (!declarationPath) {
+  problems.push(
+    "缺少 Vue 声明（dist/vue/index.d.ts 或 .cache/types/index.d.ts），无法双向核对模块导出；先运行 pnpm run build",
+  );
+} else {
+  const declarationExports = collectDeclarationValueExports(read(declarationPath));
+  moduleExportDiff = compareValueExports(moduleExports, declarationExports);
+  if (moduleExportDiff.missingInDeclaration.length)
+    problems.push(
+      "Vue 声明缺少 index.ts 已导出的模块值: " + moduleExportDiff.missingInDeclaration.join(", "),
+    );
+  if (moduleExportDiff.extraInDeclaration.length)
+    problems.push(
+      "Vue 声明存在 index.ts 未导出的模块值: " + moduleExportDiff.extraInDeclaration.join(", "),
+    );
+}
 
 assert.deepEqual(
   [...components].sort(),
@@ -143,6 +166,8 @@ const ledger = {
   pendingFiles,
   moduleCount: moduleExports.length,
   moduleExports,
+  moduleDeclaration: declarationPath || null,
+  moduleExportDiff,
   componentGroups: groups,
   componentNames: examples.map((item) => item.name),
 };
@@ -186,6 +211,7 @@ ${groupRows}
 - \`manifestEntries\`：\`repository/files.json\` 中列出的公开文件条目数（不含额外随发布携带的 README、CHANGELOG、CONTRIBUTING、theme/theme.css）。
 - \`pendingFiles\`：未写入 \`files.json\` 的待审文件。只有已登记组件（\`components\` 中 \`Hn*.vue\`）会随 build 自动补录；其他未知文件保持待审，\`--check\` 会失败，审核后运行 \`pnpm run ledger:approve\` 才批准入清单。
 - \`moduleExports\` / \`moduleCount\`：\`index.ts\` 中除 \`Hn*\` 组件之外、从 \`packages/components\` 模块导出的工具/组合式函数/数据（如 \`usePagination\`、\`chinaRegions\`）。新增模块导出自动进入账本，不占组件数。
+- \`moduleExportDiff\`：由 \`build/ledger-exports.mjs\` 用 TypeScript AST 解析 \`index.ts\` 的命名值导出（展开多行、单行多名称、重命名，过滤 \`type-only\` 与 \`Hn*\` 组件），并与生成的 Vue 声明（\`dist/vue/index.d.ts\`，缺失时回退 \`.cache/types/index.d.ts\`）双向差集；任一侧缺项都会让 \`build\` / \`--check\` 失败。解析器自测见 \`tests/ledger-exports.mjs\`。
 - \`componentGroups\` / \`componentNames\`：按组件中心示例的分组与顺序；新增时仍需人工确定标题、分类、示例与独立验收标签。
 
 ## 自动入账流程

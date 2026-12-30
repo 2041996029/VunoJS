@@ -1,5 +1,65 @@
 # Vuno JS 版本记录
 
+## 1.2.1（2026-12-30）
+
+> **Vuno JS 1.2.1 补丁正式版（2026-12-30）**：已发布至 npm（`@vunojs-ui/vue@1.2.1`、`@vunojs-ui/uni@1.2.1`）、GitHub Release、main/标签与 GitHub Pages/生产官网。按 2026-12-29 第二轮独立审查（VunoJS-Audit-20261229-v120）整改 24 项（3 P1 / 19 P2 / 1 P3 / 1 GAP），并完成 2026-12-30 第三轮独立审查（VunoJS-Audit-20261230-v121）全部 13 项（3 P1 / 9 P2 / 1 P3）整改：统一混合浮层键盘与焦点协调、明确遥测公开后缀边界并新增加载前退出与严格模式、修复公开导出源标准构建、官网源清单比较纳入构建输入、发布门禁改为同轮结构化证据并把公开源构建列为必要门槛、补齐公开治理与依赖公告治理，以及搜索 Tab 顺序、Moments 锚点、邀请真实复制、安装命令随已发布稳定版切换、Tree 焦点与 ProTable 批量复核。保留运行时使用统计默认开启，并按公开后缀判定、`fetch` 凭据/Referrer 策略与“成功接收”口径加固；修复虚拟列表原地收缩空白、HnInputNumber 长按后首次键盘操作、HnNotification 原地修改 duration、HnYearMonthPicker 非法值、HnSwiper 非整数/NaN 索引；补齐官网搜索语义与重开定位、Moments 失败重试与复用入口、编辑模板提示、快速开始链接、支持政策、预览 noindex、账本导出、跨系统可复现构建、官网源绑定、HnTable 数据边界、浏览器门禁与发布验收。组件、公共 API 与 117 组件 / 126 文档 / 8 模板数量保持不变。
+
+### 修复
+
+- **[lab / HnVirtualList]** 滚动到底后原地收缩（`splice`/`pop`/`length=`）不触发引用 watcher 时，由 `maxTop` 变化统一回夹渲染 `top`、受控 `scrollTop` 与真实滚动节点，`scroll` 偏移同样加限，数据更新与触底补拉分离。对应 VUNO-BIZ-001（P1）；四引擎（Chrome/Edge/Firefox/WebKit）+ uni H5 各 500 项回归通过，10000→1 行两帧内显示有效结果。
+- **[lab / HnInputNumber]** 长按移出或 `pointercancel` 后回收抑制态，区分长按尾部 click 与新的键盘/程序化激活；长按释放不再多加，独立键盘激活恰好一步。对应 VUNO-BIZ-002。
+- **[lab / HnNotification]** 按 key 同步有效时长与定时器，仅 duration 改变或对象替换时重建该 key 计时器；`duration=0` 持续显示，正时长只触发一次，手动 close/卸载清理。对应 VUNO-VUE-302。
+- **[lab / HnYearMonthPicker]** `dates.ts` 新增共享 `parseYearMonth`/`yearMonthKey`；非法 `modelValue` 只作当前年月锚点且不隐式回写，非法 `min/max` 回退默认区间，合法逆序端点排序，不再出现 NaN 年。对应 VUNO-VUE-304。
+- **[lab / HnSwiper]** 索引先 `Number.isFinite` 过滤并 `Math.trunc` 取整再夹界；NaN/±Infinity 归 0，事件负载始终为合法整数，空数据与循环/非循环导航保持。对应 VUNO-VUE-321。
+- **[lab / HnSelect、HnDatePicker、类型文档]** 评估跨构建器收敛不可稳定实现后，按审查验收在生成目录的 Vue/uni 入口契约中准确披露：Vue 根入口经 `contracts.ts` 判别 `multiple`/`range`，uni 单 SFC 直引保持 `string | string[]` 宽类型、不承诺拒绝错配；严格类型正反例覆盖合法值、错配与坏 label。对应 VUNO-DX-301。
+- **[官网 / 搜索]** 搜索框补全 `combobox`/`listbox`/`option`、`aria-activedescendant`、`aria-selected` 与 live region 播报当前项；重开/过滤/方向键后将当前候选滚入视口，Enter 打开视觉所见项，Esc 归还焦点，IME 组合期间不误触发。对应 VUNO-A11Y-201、VUNO-UX-201。
+- **[官网 / Moments]** 卡片加载失败显示中文提示与「重试本卡」「刷新页面」，保留来源/搜索词且不丢其它卡；144 项补复用等级（正式组件 31 / 变体 5 / 组合 52 / 视觉 27 / 实验 12 / 仅演示 17），可复用组合提供平台限定示例入口，其余明确仅演示。对应 VUNO-UX-202、VUNO-DX-201。
+- **[模板 / 内容编辑器]** 顶栏与元信息区分“未保存更改”和“手动保存的本机草稿”，存储失败时不承诺已保存；读取失败有明确提示。对应 VUNO-UX-203。
+- **[官网 / 快速开始与升级]** Vue 与 uni 分别提供 npm 发布页、固定版本 `npm pack` 命令与离线 tgz 名称，修复 uni 链接错指 Vue 包；升级区同时列出两个包。对应 VUNO-SITE-120。
+- **[官网 / 预览构建]** `preview` 模式为全部 HTML（文档、404 与实时模板宿主，128 份）注入 `noindex,nofollow` 并在构建/验证中断言；生产与 Pages 保持索引策略。对应 VUNO-SITE-122。
+- **[治理 / 支持政策]** 明确 1.2.x 为当前稳定、1.1.x 为上一稳定（至少至 2027-03-29）、1.0.x 常规支持结束；1.2.1 在发布前按“候选（未发布）”如实展示。对应 VUNO-SITE-121。
+- **[lab / 账本]** `build/ledger-exports.mjs` 用 TypeScript AST 解析 `index.ts` 全部命名值导出（多行/多名称/重命名/type-only/混合），与 Vue 声明双向比对；`moduleExports=13`（补齐 `motionIconCatalog`/`motionIconGroups`/`motionIconNames`），组件 117 不变。对应 VUNO-ARCH-501。
+
+### 修复（2026-12-30 第三轮独立审查 v121 · 13 项）
+
+- **[lab / 混合浮层（VUNO-OVERLAY-401，P1）]** `floating.ts` 与 `browser.ts` 改为同一打开顺序栈（`overlay`/`float` 统一顶层判定）：一次 Esc 只关栈顶 Dialog 并把焦点归还可用的触发点，再次 Esc 才关仍打开的 Popover；背景 Popover 不被顶层 Dialog 遮罩的 pointerdown 误关；方向键只在浮层内可导航按钮之间生效，`input`/`textarea`/`select`/`contenteditable` 与 IME 组合一律放行；`useFloat` 在 KeepAlive 失活/卸载时释放监听、激活且仍打开时重绑，下一路由首个 Esc 到达目标。新增 `tests/overlay-mixed.mjs`（Chrome + Edge）并复验 `audit-overlay` 42 场景、`audit`、`release-a11y`、`scroll-lock` 与独立 uni H5 探针。
+- **[lab / 遥测边界（VUNO-PRIV-002，P1）]** 保留默认开启；披露与判定统一为“公开后缀”口径——公开后缀 TLD 上的私有部署（如 `corp-app.example.com`）默认仍会上报完整主机名与版本，不能以 TLD 判定证明站点为公有部署。新增宿主声明的严格模式（`<meta name="vunojs-usage-report-mode" content="strict">` 或 `window.__VUNOJS_USAGE_REPORT_MODE__ = "strict"`，仅上报显式主机清单内的主机，清单为空不上报；关闭 > 严格模式 > 默认判定），并给出库加载前退出配置；同步 `docs/telemetry.md`、根/包/lab README、官网与后台披露。`tests/usage-report.mjs` 新增公开后缀私有主机默认上报、加载前关闭三种方式与 strict 用例。
+- **[lab / 公开导出源构建（VUNO-REL-005，P1）]** `site-source.mjs` 识别混合工作区与公开导出树：公开树打印 skip 并 exit 0、不写清单，混合目录仍严格校验；`release-gate.mjs` 先解析 `--help` 并按脚本位置解析 `package.json`/`releases` 目录；`candidate.mjs` 导出固定公开映射（README/CHANGELOG/CONTRIBUTING/SECURITY/CODE_OF_CONDUCT/CODEOWNERS、`.github/**`、`docs/telemetry.md`、`docs/dependencies.md`）。新增 `tests/public-source.mjs`（默认只读检查 + `--acceptance` 真实导出、冻结锁安装、标准构建、消费端离线安装/构建/Chrome 冒烟、文档链接检查）。
+- **[lab / 官网源清单（VUNO-REL-006，P2）]** `site-source` 清单升级 `vunojs-site-source/2`：影响产物的 `buildInputs`（`buildEnv`/`buildId`/`siteConfig` 来源、摘要与配置摘要）独立于工具元数据并参与 `--check` 比较，差异逐字段报告；新增 `tests/site-source.mjs` 覆盖 preview/buildId/外部配置负例，清单逐字节不被改写。
+- **[发布 / 同轮门禁（VUNO-QA-421，P2）]** 验收记录升级 `vunojs-acceptance/2`：每门槛增加同轮 `runId`、`toolVersions`、`exitCode`、`coverage`、`artifactSha256`、`evidenceFiles`（逐文件 sha256/bytes）与 `evidenceDigest`；`release-gate.mjs` 校验证据摘要、制品摘要、退出码、工具版本与 runId 一致并拒绝证据目录内未登记文件；必需门槛增至 14 项（新增 `public-source-build`）。`tests/release-gate.mjs` 自测覆盖新旧负例，`acceptance-finalize.mjs` 统一生成。
+- **[lab / HnTree 焦点（VUNO-A11Y-401，P2）]** 懒加载发起时记录焦点归属，加载成功/失败后仅当焦点仍在本行或未离开（body/原触发点）时才把焦点交还同行 treeitem；用户已移到其它输入框/弹层时不抢焦点。保留展开/收起、aria-expanded、↑↓/Home/End/←→ 与失败重试；新增 `tests/component-findings.mjs`（Vue + uni H5）。
+- **[lab / HnProTable 批量（VUNO-BIZ-401，P2）]** 刷新失败时禁用批量并提示“刷新失败，已选 N 项待确认”；当前结果为空且有选择时同样进入待确认并禁用；成功恢复后保留跨页选择并剔除可验证当前页已失效项；新增可选 `batchDisabled` 与 `verifyBatch(keys)`（仅返回 `true` 放行，异步期间与选择变化后旧载荷作废）；旧 `batch`/`select`/`refresh` 契约保持。文档见 `docs/components.md`。
+- **[官网 / 搜索（VUNO-A11Y-221，P2）]** 文档搜索 `role="option"` 候选全部 `tabindex="-1"` 移出 Tab 序列，方向键/Enter/Esc/鼠标/IME 与 `aria-activedescendant`/`aria-selected` 保持，焦点留在输入框。
+- **[官网 / Moments（VUNO-UX-221，P2）]** 挂载、同文档 `hashchange`、历史前进/后退共用同一锚点入口：按目标卡片切换来源、清除遮挡搜索词并在 DOM 更新后滚动；失效片段显示安全空态并保留当前视图；非 `#moment-` hash 不改视图；卸载移除监听并恢复滚动设置。
+- **[模板 / 运营中台邀请（VUNO-UX-222，P3）]** “复制邀请链接”改为真实复制指向当前文档的本地演示链接，仅在剪贴板写入（或选区复制）成功后提示，失败显示失败反馈与可手选链接；不发送邀请或请求，切分区清理提示；`tests/admin-pro.mjs` 增加三种剪贴板路径断言。
+- **[官网 / 候选安装命令（VUNO-SITE-221，P2）]** 候选模式下快速开始固定版本 `npm pack`/离线 tgz 改用已发布稳定版 v1.2.0（`stableVersion` 由 CHANGELOG 解析，正式发布后自动切换），本地候选 tgz 另列并说明不能通过 `npm pack` 获取；升级区与官网 verify 同步。
+- **[治理 / 公开入口与弃用（VUNO-GOV-002，P2）]** 新增公开 `SECURITY.md`（GitHub Security Advisories 私密入口与备用私下联系、响应目标）、`CODE_OF_CONDUCT.md`、`CODEOWNERS`、`.github/ISSUE_TEMPLATE/*`、`PULL_REQUEST_TEMPLATE.md` 与最低权限 `ci.yaml`；`docs/telemetry.md`、`docs/dependencies.md` 纳入公开导出；统一 `CONTRIBUTING.md` 弃用/移除规则（删除自相矛盾的 v1.2.0→v1.3.0 正例并给出反例、通知期跨 minor 计算与 Release owner/Backup 轮值记录），README 支持/反馈/遥测段同步。
+- **[供应链 / 依赖公告（VUNO-SEC-002，P2）]** 新增 `docs/dependencies.md` 公告归档与可达性分级（构建工具/浏览器运行时/H5/微信/可选 SSR）、责任人与复查频率、保留项升级计划；`lab` 增加 `minimatch@11.0.31` override，`apps/uni` 增加 14 项安全版本 overrides（`@babel/core`、`adm-zip`、`body-parser`、`cookie`、`esbuild`、`path-to-regexp`、`postcss`、`postcss-selector-parser`、`qs`、`send`、`source-map-js`、`ws`、`@intlify/core-base`、`@intlify/message-resolver`），39 个独立公告中 35 个退出命中范围；`phin`、`@vue/server-renderer`、`@intlify/core-base` 两项保留并记录边界与计划。新增 `tests/security-advisories.mjs`（静态门禁 + `--audit` 实时审计）。
+
+### 调整
+
+- **[lab / 遥测（默认开启不变）]** 运行时使用统计按公开后缀判定上报：多标签合法 DNS 主机名且末级 TLD 属于 IANA 公开 TLD 清单（2026122900 版 1434 项），拒绝单标签、IP、`.internal`/`.local`/`.test`/`.example`/`.invalid`/`.home`/`.corp`/`.lan`/`.intranet`/`.private`/`.arpa`/`.onion` 与未知 TLD。**该判定只识别后缀、不能证明站点为公有部署：公开后缀上的私有部署（如 `corp-app.example.com`）默认仍会上报完整主机名与版本**；受管部署须在库加载前退出（`<meta name="vunojs-usage-report" content="off">` 或 `window.__VUNOJS_USAGE_REPORT__ = false`）、改用非公开后缀，或用严格模式（`vunojs-usage-report-mode=strict` / `window.__VUNOJS_USAGE_REPORT_MODE__ = "strict"`，仅上报显式主机清单内的主机）。可用 `window.__VUNOJS_USAGE_REPORT_HOSTS__` 或 `<meta name="vunojs-usage-report-hosts">` 精确允许。请求改用 `fetch`（`keepalive: true`、`mode: "cors"`、`credentials: "omit"`、`referrerPolicy: "no-referrer"`），不再使用 `sendBeacon`；仅服务端 2xx 成功后写入 origin×UTC 日标记，503/429/网络失败下次加载重试。保留 meta/window/DNT/GPC/webdriver 退出并优先于严格模式与允许清单。披露区分正文 `{site,version}` 与传输层 IP/UA/Origin 及访问日志。对应 VUNO-PRIV-001（P1）、VUNO-OPS-001 与 VUNO-PRIV-002（P1）；详见 `docs/telemetry.md`。
+- **[服务端 / 计量口径]** `report_count` 明确为成功接收次数（事务写入成功并返回 202），不记录尝试/失败，`active30` 为近 30 天有成功接收的站点数而非活跃用户；`GET /api/usage` 新增机器可读 `observation`，后台文案与后台旧版接入代码同步改为 `fetch` 策略。
+- **[lab / 构建]** `pack.mjs` 统一文本 LF、排序 `files` 与 `sources`、按字节写入并统一包内文件模式 0644；Windows 两次重建与 Linux 容器重建双包逐字节相同（Vue SHA-256 `63503485…`、uni `98b99042…`）。对应 VUNO-REL-003。
+- **[lab / 工具链]** Vite 升级至 6.4.6、Rollup 至 4.71.1/4.70.0（`apps/uni` 经 `overrides` 跨 DCloud peer 5.2.8 约束，已验证 H5 与微信构建）；`security-wx.mjs` 守卫三套锁的全部 vite/rollup 实例。对应 VUNO-REL-002。
+- **[lab / HnTable 边界]** 业务模板默认分页全部 ≤100 行；新增 `tests/table-bounds.mjs` 与 `tests/table-perf.mjs`（`pnpm run perf:table`）；`docs/components.md` 与新增 `docs/performance.md` 记录非虚拟行边界、分页优先与测量方法（100/1000/10000 行约 2–13 / 20–28 / 230–237 ms）。不新增虚拟表格。对应 VUNO-PERF-001。
+- **[lab / 浏览器门禁]** 默认超时 2800→8000ms（WebKit 10000，`HN_TIMEOUT` 可覆盖，超时不是断言）、显式可编辑性/恢复等待、失败保留 trace/截图/诊断 JSON 并可用 `pnpm run verify:browser:rerun` 一键复跑；未删除或放宽行为断言。默认全套 10 组合连续 3 轮 EXIT 0、完整 `pnpm run verify` EXIT 0。对应 VUNO-QA-001。
+
+### 新增
+
+- **[发布 / 同版验收]** 新增 `lab/build/release-gate.mjs` 与 `lab/tests/release-gate.mjs`：按版本读取 `releases/<version>/acceptance.json`、双包 tgz 与 `SHA256SUMS`，校验版本/摘要/证据及 13 项门槛（Windows 构建与测试、Linux 构建与测试、Linux 生产静态服务、Chrome/Edge/Firefox/WebKit、微信开发者工具编译+运行+业务、关键业务场景、升级回滚、官网源绑定），任一缺失/失败/摘要不符只能发候选版。按用户决策，正式版同版验收可用本机真实浏览器与微信开发者工具替代实体真机并写明边界。对应 VUNO-REL-001（P1）。
+- **[发布 / 官网源绑定]** 新增 `lab/build/site-source.mjs`（`pnpm run site-source` / `--check`）生成 `lab/artifacts/site-source-1.2.1.json`：543 个网站/模板/内容/配置输入文件 SHA-256、8 模板逐项源绑定、构建环境/命令与 production/pages 双路径产物摘要。对应 VUNO-REL-004。
+- **[微信 / 验收]** `verify:wx` 与 `catalog-wx.cjs` 支持 `HN_WX_PORT`/`HN_WX_ENDPOINT`、连接重试与等待初始页面栈就绪；使用独立自动化端口与新工程 `cli auto --trust-project` 后，微信开发者工具运行与业务断言通过（根因：首次编译/重开工程时 pageStack 为空，`currentPage` 报 `rawPath` null）。对应 VUNO-WX-001。
+- **[测试]** 新增 `tests/virtual-list-shrink.mjs`、`tests/component-boundaries.mjs`（含 11 个 Vue/uni 夹具）、`tests/ledger-exports.mjs`、`tests/table-bounds.mjs`、`tests/table-perf.mjs`、`tests/stage.mjs`、`tests/wait.mjs`、`tests/browser-rerun.mjs`；`virtual-list-shrink` 与 `component-boundaries` 已纳入 `pnpm run verify`。
+
+### 文档与治理
+
+- 新增 `docs/telemetry.md`、`docs/performance.md`、`docs/dependencies.md`；更新 `docs/testing.md`、`docs/releases.md`、`docs/github.md`、`docs/components.md`、`docs/website-seo.md`、新增 `moments/REUSE.md` 复用映射；根 README、包 README、`lab/README.md`、`repository/README.md`/`CONTRIBUTING.md` 与官网快速开始/更新日志同步 1.2.1 候选状态、遥测披露、支持政策、安全/贡献/行为准则/Issue 与 PR 模板/CI 说明。公开治理文件由 `candidate.mjs` 固定映射导出，遥测与依赖权威文档纳入公开导出。
+
+### 验证
+
+- 1.2.1 完成 `pnpm run build`、`./build/clients.ps1`、`pnpm run verify`（含新增 `overlay-mixed`/`component-findings`/`security-advisories`/`site-source`/`public-source`）、`./tests/compile-weixin.ps1`、官网根/Pages/预览三模式构建与验证、`site-source --check`、公开导出树标准构建与消费端离线验收、微信开发者工具 `verify:wx` / `catalog-wx`、Chrome/Edge/Firefox/WebKit、Windows 与 Linux 双环境构建及升级回滚；证据归档于 `VunoJS-Remediation-20261230/`、`VunoJS-Remediation-20261230-v121/` 与 `releases/1.2.1/acceptance.json`（schema v2，14 项必需门槛，同轮可追溯）。1.2.1 已发布至 npm / GitHub Release / 线上站点（2026-12-30）；发布记录与线上验证见 `test-results/release-1.2.1/RELEASE-REPORT.md` 与仓库状态记录。
+
 ## 1.2.0（2026-12-29）
 
 > **Vuno JS 1.2.0 次版本**：新增运行时内置使用统计并默认开启——公开网站引用任一运行时组件或根入口时，浏览器自动向 VunoJS 官网 `POST /api/usage/report` 上报 `site`（当前页面域名）与 `version`（包版本），每个浏览器每天最多一次。只统计升级到 1.2.0+ 的站点，现有 1.1.3 及更早版本不会自动上报。组件、公共 API、样式与 117 个组件家族、126 篇文档、8 个页面模板保持不变。

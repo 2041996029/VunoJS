@@ -139,6 +139,73 @@ export async function checkAdminPro(p, width) {
   await ap.locator(".ap-remove-member").waitFor();
   await fits();
 
+  // VUNO-UX-222：邀请按钮真实复制当前文档的本地演示链接；只有写入成功才提示成功，
+  // 写入被拒绝且选区复制失败时给出手动复制入口；不发送邀请、不带邀请参数、不请求外部地址。
+  {
+    await ap.locator(".ap-invite").waitFor();
+    await p.evaluate(() => {
+      window.__apInviteCopied = null;
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text) => {
+            window.__apInviteCopied = text;
+          },
+        },
+      });
+    });
+    await press(ap.locator(".ap-invite").first());
+    await p.waitForFunction(() => document.querySelector(".hx-toast")?.textContent.includes("已复制本地演示链接"));
+    const copied = await p.evaluate(() => ({
+      text: window.__apInviteCopied,
+      expected: location.origin + location.pathname + "#/admin-pro",
+    }));
+    assert.equal(copied.text, copied.expected, "邀请按钮必须把本地演示链接真实写入剪贴板");
+    assert.match(copied.expected, /#\/admin-pro$/);
+    assert.match(copied.expected, /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\//, "邀请链接只指向当前本机演示，不指向外部地址");
+    assert.doesNotMatch(copied.expected, /[?&](?:invite|token|code)=/, "邀请链接不得携带真实邀请参数");
+    assert.equal(await ap.locator(".ap-invite-fallback").count(), 0, "成功复制时不显示手动复制入口");
+    assert.equal(await p.evaluate(() => window.__apInviteCopied), copied.text, "成功提示必须伴随已确认写入");
+
+    // 剪贴板 API 拒绝且选区复制失败：不得假报成功，给出手动复制链接。
+    await p.evaluate(() => {
+      navigator.clipboard.writeText = async () => {
+        throw new Error("denied");
+      };
+      window.__apExecOriginal = document.execCommand;
+      document.execCommand = () => false;
+    });
+    await press(ap.locator(".ap-invite").first());
+    await p.waitForFunction(() => document.querySelector(".hx-toast")?.textContent.includes("复制失败"));
+    await ap.locator(".ap-invite-fallback").waitFor();
+    const fallbackText = (await ap.locator(".ap-invite-fallback").innerText()).replace(/\s+/g, " ");
+    assert.match(fallbackText, /未能写入剪贴板/, "失败时说明未写入剪贴板");
+    assert.match(fallbackText, /请手动选择并复制本地演示链接/, "失败时提示手动复制");
+    assert(
+      fallbackText.includes(copied.expected),
+      "手动复制入口展示完整本地演示链接：" + fallbackText,
+    );
+
+    // 没有 clipboard API 时退回选区复制；只有 execCommand 返回 true 才提示成功，且写入同一本地链接。
+    await p.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+      document.execCommand = () => {
+        const area = document.querySelector("body > textarea");
+        window.__apSelectionCopied = area ? area.value : "";
+        return true;
+      };
+    });
+    await press(ap.locator(".ap-invite").first());
+    await p.waitForFunction(() => document.querySelector(".hx-toast")?.textContent.includes("已复制本地演示链接"));
+    assert.equal(await p.evaluate(() => window.__apSelectionCopied), copied.expected, "无 clipboard API 时选区复制写入同一本地演示链接");
+    assert.equal(await ap.locator(".ap-invite-fallback").count(), 0, "后续复制成功后手动复制入口收起");
+    // 恢复页面环境，避免覆盖用户剪贴板或影响后续用例。
+    await p.evaluate(() => {
+      if (window.__apExecOriginal) document.execCommand = window.__apExecOriginal;
+      delete navigator.clipboard;
+    });
+  }
+
   // 设置：深色与紧凑模式即时生效；滑块绑定订单每页条数。
   await go("系统设置");
   await title("系统设置");

@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { setStage } from "./stage.mjs";
+import { fill } from "./wait.mjs";
 export async function checkExpanded(p, name, kind) {
   const live = p.locator(".cat-live"),
     el = (s) => live.locator(s);
   const see = async (text) => live.filter({ hasText: text }).waitFor();
   const click = async (text) => live.getByText(text, { exact: true }).first().click();
+  setStage("catalog:expanded:" + name);
   switch (name) {
     case "HnMotionIcon": {
       assert.equal(await el(".hx-motion").count(), 6, "动效图标示例数量");
@@ -15,7 +18,13 @@ export async function checkExpanded(p, name, kind) {
         "动效关键帧",
       );
       await p.emulateMedia({ reducedMotion: "reduce" });
-      await p.waitForTimeout(80);
+      // 等待计算样式真正切换到减少动效终态，不用固定 sleep 猜测。
+      await p.waitForFunction(
+        () =>
+          getComputedStyle(
+            document.querySelector(".cat-live .hx-motion-paper-fold .hx-motion-part"),
+          ).animationName === "none",
+      );
       assert.equal(
         await el(".hx-motion-paper-fold .hx-motion-part")
           .first()
@@ -24,7 +33,13 @@ export async function checkExpanded(p, name, kind) {
         "减少动效静态定格",
       );
       await p.emulateMedia({ reducedMotion: "no-preference" });
-      await p.waitForTimeout(80);
+      await p.waitForFunction(() =>
+        /^hx-fold-/.test(
+          getComputedStyle(
+            document.querySelector(".cat-live .hx-motion-paper-fold .hx-motion-part"),
+          ).animationName,
+        ),
+      );
       assert.match(
         await el(".hx-motion-paper-fold .hx-motion-part")
           .first()
@@ -64,15 +79,15 @@ export async function checkExpanded(p, name, kind) {
       await el(".hx-btn").last().click();
       const input = el("input").first();
       await p.waitForFunction(() => document.querySelector(".cat-live input").value === "1");
-      await input.fill("bad");
+      await fill(p, input, "bad", { label: "InputNumber 非法文本" });
       await input.blur();
       await see("请输入有效数字");
-      await input.fill("");
+      await fill(p, input, "", { label: "InputNumber 清空" });
       await input.blur();
       assert.equal(await input.inputValue(), "");
       break;
     case "HnTextarea":
-      await el("textarea").fill("测试");
+      await fill(p, el("textarea"), "测试", { label: "Textarea 演示输入" });
       await see("2 / 120");
       break;
     case "HnRating":
@@ -96,6 +111,11 @@ export async function checkExpanded(p, name, kind) {
       await see("点击查看复制反馈");
       await el(".hx-btn-copy:not(.hx-copied)").waitFor();
       await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector(".cat-live .hx-btn-copy .hx-copy-line"))
+            .transitionDuration === "0s",
+      );
       assert.equal(
         await el(".hx-btn-copy").evaluate(
           (node) => getComputedStyle(node.querySelector(".hx-copy-line")).transitionDuration,
@@ -160,14 +180,22 @@ export async function checkExpanded(p, name, kind) {
       const viewport = p.viewportSize();
       await p.setViewportSize({ width: viewport.width, height: 300 });
       await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      await p.waitForTimeout(220);
+      await p.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector(".cat-live .hx-tide-wave")).animationPlayState ===
+          "paused",
+      );
       assert.equal(
         await el(".hx-tide-wave").first().evaluate((node) => getComputedStyle(node).animationPlayState),
         "paused",
       );
       await p.setViewportSize(viewport);
       await p.evaluate(() => window.scrollTo(0, 0));
-      await p.waitForTimeout(300);
+      await p.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector(".cat-live .hx-tide-wave")).animationPlayState ===
+          "running",
+      );
       assert.equal(
         await el(".hx-tide-wave").first().evaluate((node) => getComputedStyle(node).animationPlayState),
         "running",

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私下报告安全漏洞（请勿公开披露）
+    url: https://github.com/2041996029/VunoJS/security/advisories/new
+    about: 通过 GitHub Security Advisories 私密报告。若入口未启用，请在 GitHub 私下联系 @2041996029；不要在公开 Issue 披露漏洞细节、利用代码或受影响站点。
+  - name: 安全策略与支持版本
+    url: https://github.com/2041996029/VunoJS/blob/main/SECURITY.md
+    about: 受支持版本、响应目标、披露约定与非安全反馈渠道。
+  - name: 贡献指南、支持周期与弃用窗口
+    url: https://github.com/2041996029/VunoJS/blob/main/CONTRIBUTING.md
+    about: 提交规范、本地构建与 CI、支持窗口、弃用规则与双维护者轮值记录。
+  - name: 行为准则
+    url: https://github.com/2041996029/VunoJS/blob/main/CODE_OF_CONDUCT.md
+    about: 社区交流与私下举报渠道。
