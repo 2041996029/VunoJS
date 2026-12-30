@@ -1,0 +1,1 @@
+import{J as a,o,c as s,b as t,u as n,af as c,n as r,_}from"./index-DzsBeGcP.js";const l=a({__name:"DemoTooltip",props:{dark:{type:Boolean}},setup(e){return(p,m)=>(o(),s("div",{class:r(["hx-root demo-stack",{"hx-dark":e.dark}])},[t(n(c),{label:"保留时长",content:"默认保留最近七天的操作记录。"})],2))}}),f=_(l,[["__scopeId","data-v-b6660126"]]);export{f as default};
