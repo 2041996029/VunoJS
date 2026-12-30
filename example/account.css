@@ -333,7 +333,13 @@
   gap: 15px;
 }
 .account .reg-agree-hint {
+  display: block;
   margin-top: -8px;
+  min-height: 1.55em;
+  visibility: visible;
+}
+.account .reg-agree-hint-empty {
+  visibility: hidden;
 }
 
 .account-bio-head {

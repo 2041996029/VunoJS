@@ -124,7 +124,40 @@ export async function checkAccount(p, kind, width) {
   assert(await disabled(submit));
   await fill(p, $(".reg-confirm input"), "demo1234", { label: "确认密码" });
   assert(await disabled(submit), "registration without agreement should be disabled");
-  await click($(".reg-agree .hx-checkbox"));
+  // 2026-12-30 · 协议勾选/取消不得让下方内容上下抖动：提示行始终占位（隐藏时保留行高），提交按钮位置稳定。
+  const agree = $(".reg-agree .hx-checkbox");
+  const agreeHint = $(".reg-agree-hint");
+  const submitTop = () =>
+    submit.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return Math.round((rect.top + scrollY) * 100) / 100;
+    });
+  const stableTop = await submitTop();
+  assert.equal(await agreeHint.count(), 1, "agreement hint is rendered while unchecked");
+  assert(await agreeHint.isVisible(), "agreement hint is visible while unchecked");
+  await click(agree);
+  await p.waitForFunction(() => !document.querySelector(".account .hx-confirm")?.hasAttribute("disabled"));
+  const checkedTop = await submitTop();
+  assert(
+    Math.abs(checkedTop - stableTop) <= 1,
+    `agreement confirm keeps the submit button position stable (${stableTop} -> ${checkedTop})`,
+  );
+  assert.equal(await agreeHint.count(), 1, "agreement hint stays mounted when checked");
+  assert.equal(await agreeHint.getAttribute("aria-hidden"), "true", "checked agreement hides the hint from AT");
+  assert(
+    (await agreeHint.boundingBox()).height >= 12,
+    "checked agreement still reserves the hint line height",
+  );
+  await click(agree);
+  await p.waitForFunction(() => document.querySelector(".account .hx-confirm")?.hasAttribute("disabled"));
+  const uncheckedTop = await submitTop();
+  assert(
+    Math.abs(uncheckedTop - stableTop) <= 1,
+    `agreement cancel keeps the submit button position stable (${stableTop} -> ${uncheckedTop})`,
+  );
+  assert(await agreeHint.isVisible(), "agreement hint is visible again after cancel");
+  assert.equal(await agreeHint.getAttribute("aria-hidden"), null, "unchecked agreement exposes the hint to AT");
+  await click(agree);
   await p.waitForFunction(() => !document.querySelector(".account .hx-confirm")?.hasAttribute("disabled"));
   await capture("register");
   await click(submit);

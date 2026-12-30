@@ -253,10 +253,17 @@ function docsTests() {
     };
   }
   // 官网组件文档读取这两个生成目录；组件中心同时读取对应端的 entries。
-  const websiteData = readFileSync(join(lab, "apps", "vue", "website", "data.js"), "utf8");
-  assert(websiteData.includes("../src/catalog/entries.ts"), "官网未读取 Vue 生成目录");
-  assert(websiteData.includes("../../uni/src/pages/catalog/entries.ts"), "官网未读取 uni 生成目录");
-  passed("DX-301 生成目录（Vue/uni）与官网入口披露一致");
+  // 公开导出树（CI 与发布源码）不包含官网 apps/vue/website：官网专属断言只在混合工作区执行，
+  // 生成目录的 Vue/uni 披露检查在两种布局下都保留（公开构建仍会由 build/example.mjs 生成 entries）。
+  const websiteDataPath = join(lab, "apps", "vue", "website", "data.js");
+  if (existsSync(websiteDataPath)) {
+    const websiteData = readFileSync(websiteDataPath, "utf8");
+    assert(websiteData.includes("../src/catalog/entries.ts"), "官网未读取 Vue 生成目录");
+    assert(websiteData.includes("../../uni/src/pages/catalog/entries.ts"), "官网未读取 uni 生成目录");
+    passed("DX-301 生成目录（Vue/uni）与官网入口披露一致");
+  } else {
+    passed("DX-301 生成目录（Vue/uni）入口披露一致（公开导出树：跳过官网 data.js 核对）");
+  }
 }
 
 // ---------------------------------------------------------------- 夹具准备与构建

@@ -151,9 +151,13 @@
                 v-model="values.agree"
                 :disabled="busy"
               />
-              <text v-if="!values.agree.length" class="hx-hint reg-agree-hint">{{
-                errors.agree
-              }}</text>
+              <!-- 2026-12-30 · 协议提示行始终占位：勾选/取消只切换可见性，避免下方内容上下抖动。 -->
+              <text
+                class="hx-hint reg-agree-hint"
+                :class="{ 'reg-agree-hint-empty': !errors.agree }"
+                :aria-hidden="!errors.agree ? 'true' : undefined"
+                >{{ errors.agree }}</text
+              >
               <view v-if="failed" role="alert" class="hx-error account-alert">
                 <HnIcon name="circle-alert" :size="16" />
                 <view class="account-alert-copy">

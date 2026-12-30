@@ -13,13 +13,14 @@
 import { chromium } from "playwright-core";
 import { preview } from "vite";
 import { createRequire } from "node:module";
-import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const TRANSITION_MS = 100;
 const STEADY_MS = 350;
-const req = createRequire(resolve("../package.json"));
+// 以本文件位置解析依赖：lab/tests → lab/node_modules（内部工作区），tests → 仓库根 node_modules（公开导出树/CI）。
+// 旧写法 resolve("../package.json") 以 cwd 的上级为锚点，公开树 cwd 即仓库根时会指到仓库外而找不到 axe-core。
+const req = createRequire(import.meta.url);
 const axePath = req.resolve("axe-core/axe.min.js");
 const expectedCount = Object.keys(JSON.parse(readFileSync("tests/expected.json", "utf8"))).length;
 const browser = await chromium.launch({ channel: "chrome" });
