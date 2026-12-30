@@ -6,7 +6,7 @@
 
 ## 文档
 - [开发指南](https://2041996029.github.io/VunoJS/guide/): 从安装 Vuno JS、引入样式到创建第一个 HnSwitch 组件：Vue 3 与 uni-app 双包安装、SHA256 校验与运行步骤。
-- [组件](https://2041996029.github.io/VunoJS/components/): 浏览 Vuno JS 全部 117 个组件：基础、表单、反馈、列表、导航与数据展示分组，每个组件提供在线演示、API 说明及 Vue 3 / uni-app 源码。
+- [组件](https://2041996029.github.io/VunoJS/components/): 浏览 Vuno JS 全部 124 个组件：基础、表单、反馈、列表、导航与数据展示分组，每个组件提供在线演示、API 说明及 Vue 3 / uni-app 源码。
 - [图标](https://2041996029.github.io/VunoJS/icons/): 浏览 Vuno JS 图标库：210 个 Vuno 自研原创 24×24 线性图标，分 8 组，全部从零绘制、不依赖第三方图标库；支持中文、英文名与旧别名搜索、尺寸切换和一键复制；231 个名称开箱即用。
 - [动效图标](https://2041996029.github.io/VunoJS/motion-icons/): 浏览 Vuno JS 动效图标：18 个原创循环加载动效，与 210 个静态 HnIcon 分开维护；支持形态筛选、搜索、尺寸切换、暂停播放与一键复制 HnMotionIcon 代码。
 - [Moments](https://2041996029.github.io/VunoJS/moments/): UI Moments 144 个示例在 Vuno 中的全部复刻：36 个原创控件 + 18 个原创加载动效 + 90 个精选（36 Fluent UI + 54 Astryx）。按来源筛选，查看每个示例的 Vuno 落点与实时交互演示。
@@ -14,7 +14,7 @@
 - [模板](https://2041996029.github.io/VunoJS/examples/): Vuno JS 页面模板：管理后台、运营中台、登录、注册、工作台、项目详情、设置与编辑器首屏与说明，全部本地模拟，不连接真实后端。
 - [更新日志](https://2041996029.github.io/VunoJS/changelog/): Vuno JS 更新日志：各版本的组件、输入、可访问性、账本、官网与遥测披露更新记录。
 
-## 组件（117）
+## 组件（124）
 - [按钮 HnButton](https://2041996029.github.io/VunoJS/components/button/): 按钮 HnButton：Vue 端使用原生按钮，H5 与微信端使用 uni 按钮。均监听 click；variant="copy" 只负责复制反馈动效，copied 由宿主在剪贴板成功后设置。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [状态标签 HnTag](https://2041996029.github.io/VunoJS/components/tag/): 状态标签 HnTag：微信与浏览器共用主题色，状态需要同时提供文字。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
 - [输入框 HnInput](https://2041996029.github.io/VunoJS/components/input/): 输入框 HnInput：浏览器和微信输入事件结构不同，v-model 统一返回字符串；提交边界（失焦 / 确认）会先同步 H5 当前文本。 查看在线演示、Vue 3 与 uni-app 源码、属性事件与使用提示。
@@ -132,6 +132,13 @@
 - [色轮 HnHueOrbit](https://2041996029.github.io/VunoJS/components/hue-orbit/): 色轮 HnHueOrbit：真实色相选择器：饱和度固定 70%、亮度固定 55%，点击或拖动环形色块、或按方向键调色相（方向键 1°，Shift+方向键 10°，PageUp/PageDown 15°，Home/End 到 0°/359°），输出小写 #rrggbb。仅当 hex 实际变化时才触发 updat…
 - [融合水滴 HnMergeDrops](https://2041996029.github.io/VunoJS/components/merge-drops/): 融合水滴 HnMergeDrops：一颗大水滴与两颗小水滴（54px / 44px 触控目标）：H5 用 Pointer Events 拖动任意水滴并钳制在画板内；小水滴进入大水滴的融合距离后即合并（大水滴随融合数量放大），靠近但未接触时两滴之间会显示一条随距离变浓的水桥。键盘可聚焦水滴后用方向键移动、回车吸…
 - [涟漪画板 HnRipplePad](https://2041996029.github.io/VunoJS/components/ripple-pad/): 涟漪画板 HnRipplePad：H5 用 Pointer Events：按下出现种子圆点并随按住时长放大，松手按按压时长决定涟漪大小（约 1 秒达到最大），每次荡开三圈并自动淡出；最多同时保留 12 圈，超出丢弃最早的一圈。原生 button 支持空格或回车从中心触发；清空会释放所有定时器并重置状态文本。 …
+- [迷你趋势图 HnSparkline](https://2041996029.github.io/VunoJS/components/sparkline/): 迷你趋势图 HnSparkline：纯 computed 几何 + CSS mask（data URI）上色，无 canvas、无原始 svg 标签、无外部请求。tone 映射主题变量：default=accent、success、warning、danger、info=violet；height 20–20…
+- [面积趋势图 HnAreaChart](https://2041996029.github.io/VunoJS/components/area-chart/): 面积趋势图 HnAreaChart：每个系列一层 CSS mask（面积 + 折线同层，面积 alpha 0.16），颜色按色板取 --hn-accent/violet/success/warning/danger 或宿主传入的 hex/rgb()/hsl()/var(--hn-*)。网格线、y 轴刻度、x …
+- [环形占比图 HnDonut](https://2041996029.github.io/VunoJS/components/donut/): 环形占比图 HnDonut：conic-gradient 环形（无 SVG/canvas），中心显示总计与单位；颜色由 tone（同一套 --hn-* 映射）、安全自定义色或色板给出。图例为 色块 + 名称 + 计数 + 占比 四列文本，不只靠颜色；窄容器下图例自动换到环下方，390 不溢出。零值分段不进环形…
+- [横条排行 HnBarRank](https://2041996029.github.io/VunoJS/components/bar-rank/): 横条排行 HnBarRank：横向排行条：排名、名称、标签、数值全部是真实文本，横条仅为视觉辅助（aria-hidden），容器 role=list、行 role=listitem，读屏可逐行获取完整信息。默认按 value 降序（sort=false 保持传入顺序），limit 取前 N 条，show-ra…
+- [代码块 HnCodeBlock](https://2041996029.github.io/VunoJS/components/code-block/): 代码块 HnCodeBlock：纯文本转义渲染（不使用 v-html），HTML/脚本/模板语法按原文显示；差异模式逐行识别 +（新增）/ -（删除）/ 空格（上下文）前缀，同时显示符号、底色与左侧色条，并给读屏补充「新增：/删除：」文字；可横向与纵向滚动，缺省最大高度 360px，maxHeight 可传数…
+- [复制按钮 HnCopyButton](https://2041996029.github.io/VunoJS/components/copy-button/): 复制按钮 HnCopyButton：点击后真实调用 navigator.clipboard.writeText，Promise 成功后才显示「已复制」并发出 copied；失败或环境不支持时显示可读错误并发出 failed("unsupported" | "denied")，不伪造成功。manualFallb…
+- [可重复行 HnRepeatable](https://2041996029.github.io/VunoJS/components/repeatable/): 可重复行 HnRepeatable：v-model 为 RecordValues[]（每行一个对象）；默认 min 0、max 不限。行标题可取字符串前缀（自动加序号）、函数或默认“第 N 行”；每行默认用 fields 复用 HnDynamicForm 渲染，也可用 #row 静态作用域插槽（{ row, …
 
 ## 页面模板（8）
 - [管理后台](https://2041996029.github.io/VunoJS/examples/live/#/admin): 项目统计、团队分工、编辑与归档
@@ -146,19 +153,19 @@
 ## 常见问题
 
 ### Vuno JS 是免费的吗？
-Vuno JS 以 MIT 许可发布，源码与 v1.2.1 可在 GitHub 查看；npm 包 @vunojs-ui/vue 与 @vunojs-ui/uni 的可用版本、离线 tgz 与 SHA256SUMS 以 npm 发布页和 GitHub Release 实际发布记录为准。
+Vuno JS 以 MIT 许可发布，源码与 v1.3.0 可在 GitHub 查看；npm 包 @vunojs-ui/vue 与 @vunojs-ui/uni 的可用版本、离线 tgz 与 SHA256SUMS 以 npm 发布页和 GitHub Release 实际发布记录为准。
 
 ### 支持哪些平台？
 组件基于 Vue 3 编写，同一份 SFC 同时构建 @vunojs-ui/vue 与 @vunojs-ui/uni 两个包；支持普通 Vue 3 / PC Web、uni-app H5 与微信小程序。App 与旧 uni 七视图不在当前范围。
 
 ### 有多少组件和页面模板？
-当前提供 117 个组件、126 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
+当前提供 124 个组件、133 篇文档页面和 8 个页面模板（含登录与注册）。组件覆盖基础、表单、反馈、列表、导航、布局与数据展示等分组。
 
 ### 如何安装和升级？
-通过 npm 安装 @vunojs-ui/vue 或 @vunojs-ui/uni；也可从 GitHub Release 下载 v1.2.1 的 tgz 并核对 SHA256SUMS 离线安装。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
+通过 npm 安装 @vunojs-ui/vue 或 @vunojs-ui/uni；也可从 GitHub Release 下载 v1.3.0 的 tgz 并核对 SHA256SUMS 离线安装。升级前备份旧包与锁文件即可回退；1.1.2 起包名由 @vunojs/* 迁移为 @vunojs-ui/*。
 
 ### 示例数据来自哪里？
 组件示例与模板截图使用浏览器内存或本地存储的模拟数据，不连接真实后端；登录、注册、权限、上传与导出仅用于演示交互，请勿输入真实身份信息、密码或私人文件。
 
 ### 有可访问性和主题支持吗？
-支持 hx-root 作用域、深色模式与主题 CSS 变量；根主题 130 对文字色达到 4.5:1，组件中心 117 个演示在双端及 1440/390 两档、转场与稳态两段完成 936 次 axe 扫描（默认状态，0 违规）。
+支持 hx-root 作用域、深色模式与主题 CSS 变量；根主题 130 对文字色达到 4.5:1，组件中心 124 个演示在双端及 1440/390 两档、转场与稳态两段完成 992 次 axe 扫描（默认状态，0 违规）。

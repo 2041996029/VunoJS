@@ -1,0 +1,3 @@
+import{J as c,o as d,c as l,b as o,u as e,as as a,n as i,_ as p}from"./index-CfTcPjW9.js";const r=c({__name:"DemoCodeBlock",props:{dark:{type:Boolean}},setup(t){const n=['const endpoint = "https://example.invalid/api";','fetch(endpoint, { method: "POST" });'].join(`
+`),s=["@@ -1,3 +1,3 @@",' const api = "/v1";',"-const timeout = 3000;","+const timeout = 8000;"].join(`
+`);return(m,f)=>(d(),l("div",{class:i(["hx-root demo-stack",{"hx-dark":t.dark}])},[o(e(a),{code:e(n),language:"ts",label:"请求示例"},null,8,["code"]),o(e(a),{code:e(s),language:"diff",diff:"",label:"变更对比"},null,8,["code"])],2))}}),u=p(r,[["__scopeId","data-v-463f6ea2"]]);export{u as default};
