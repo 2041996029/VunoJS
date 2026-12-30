@@ -5,7 +5,7 @@
 // 若 style.scss 尚未 @use gap-overlays 则追加 _gap-overlays.scss，保证接线前后都能验证同一套规则。
 // 运行：在 lab 目录执行 `node tests/gap-overlays.mjs`。浏览器默认 Chrome，可用 HN_BROWSER 覆盖。
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "vite";
@@ -381,7 +381,10 @@ assert.match(BUNDLE, /hx-dialog-pane/, "夹具应包含 HnDialog 源码");
 assert.match(BUNDLE, /hx-popconfirm/, "夹具应包含 HnPopconfirm 源码");
 
 // ---------------------------------------------------------------- 样式：theme + style.scss (+ gap 分片兜底)
-const theme = readFileSync(resolve(lab, "../uni/src/styles/theme.css"), "utf8")
+const themePath = existsSync(resolve(lab, "theme/theme.css"))
+  ? resolve(lab, "theme/theme.css")
+  : resolve(lab, "../uni/src/styles/theme.css");
+const theme = readFileSync(themePath, "utf8")
   .replaceAll(".hn-root", ".hx-root")
   .replaceAll(".hn-dark", ".hx-dark");
 const stylePath = resolve(componentsDir, "style.scss");

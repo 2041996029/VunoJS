@@ -77,7 +77,9 @@ function startSourceServer() {
   const comp = join(lab, "packages", "components").replace(/\\/g, "/");
   const vueFile = join(lab, "node_modules", "vue", "dist", "vue.esm-browser.js").replace(/\\/g, "/");
   // 源码预检同样需要根主题变量（构建时由 pack.mjs 前置拼接）；只读引用现有 theme.css。
-  const themeFile = join(lab, "..", "uni", "src", "styles", "theme.css").replace(/\\/g, "/");
+  const themeFile = (existsSync(join(lab, "theme", "theme.css"))
+    ? join(lab, "theme", "theme.css")
+    : join(lab, "..", "uni", "src", "styles", "theme.css")).replace(/\\/g, "/");
   const themeCss = existsSync(themeFile)
     ? readFileSync(themeFile, "utf8").replaceAll(".hn-root", ".hx-root").replaceAll(".hn-dark", ".hx-dark")
     : "";

@@ -242,7 +242,10 @@ async function prepareFixture() {
   writeFileSync(join(dir, "main.js"), 'import { createApp } from "vue";\nimport App from "./App.vue";\nimport "./style.css";\ncreateApp(App).mount("#app");\n');
   writeFileSync(join(dir, "App.vue"), fixtureApp(imports));
   if (sourceMode) {
-    const theme = readFileSync(join(lab, "..", "uni", "src", "styles", "theme.css"), "utf8")
+    const themePath = existsSync(join(lab, "theme", "theme.css"))
+      ? join(lab, "theme", "theme.css")
+      : join(lab, "..", "uni", "src", "styles", "theme.css");
+    const theme = readFileSync(themePath, "utf8")
       .replaceAll(".hn-root", ".hx-root")
       .replaceAll(".hn-dark", ".hx-dark");
     const viz = sass.compile(join(source, "_gap-viz.scss")).css.replace(/^@charset "UTF-8";\s*/, "");
