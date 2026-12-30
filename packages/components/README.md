@@ -51,6 +51,20 @@ VunoJS v1.2.1 · 官网：VunoJS.com
 
 消息不依赖 DOM，Vue、uni H5 与微信小程序均生效。
 
+如需零控制台输出（产品后台、E2E 断言等），可在库加载前关闭标识日志（默认保持开启）：
+
+```html
+<!-- 方式一：放在 <head> 中、库加载前 -->
+<meta name="vunojs-console" content="off">
+```
+
+```html
+<!-- 方式二：在引入 VunoJS 之前执行 -->
+<script>window.__VUNOJS_CONSOLE__ = false;</script>
+```
+
+该开关只影响品牌标识日志，与下方的使用统计关闭开关相互独立；`off`/`false`/`0` 均视为关闭，`on`/`true` 或缺省保持输出。
+
 ## 使用统计（v1.2.0 起默认开启，v1.2.1 起加固）
 
 自 v1.2.0 起，引入任一运行时组件或根入口时，VunoJS 会在主机名符合**公开后缀**条件时自动向 `https://www.vunojs.com/api/usage/report` 发送使用统计；v1.2.1 起按下列规则加固，**默认行为仍为开启**：

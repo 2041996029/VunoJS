@@ -1,0 +1,412 @@
+// VUNO-08/09/10/19 选择原语、壳层状态与快捷范围的新增样式。
+// 由入口在 palette 之后、_core 之前加载；选择器保持足够优先级以覆盖旧分片（如 .hx-tag-error），
+// 且不依赖 _core 之后加载才能生效。全部类名 hx- 前缀、颜色/圆角/间距只用 --hn-* 变量。
+
+/* ---------- HnSelect / HnRadio / HnCheckbox 对象选项、分组与描述 ---------- */
+.hx-trigger-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.hx-trigger-row .hx-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hx-value.hx-value-placeholder {
+  color: var(--hn-muted);
+}
+.hx-inline.hx-select-clear {
+  flex: none;
+  min-height: var(--hn-touch);
+  padding: 0 10px;
+  border-radius: var(--hn-radius-control);
+  white-space: nowrap;
+}
+.hx-option-group,
+.hx-choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-option-group {
+  gap: 2px;
+}
+.hx-option-heading {
+  display: block;
+  padding: 8px 12px 2px;
+  color: var(--hn-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.hx-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: left;
+}
+.hx-option-label {
+  overflow-wrap: anywhere;
+}
+.hx-option-desc,
+.hx-choice-desc {
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.hx-option.hx-selected .hx-option-desc,
+.hx-choice.hx-checked .hx-choice-desc,
+.hx-choice.hx-indeterminate .hx-choice-desc {
+  color: inherit;
+}
+.hx-option-check {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.hx-option-check::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.hx-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: left;
+}
+.hx-choice-label {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- HnCheckbox 单布尔 / indeterminate / 三态全选 ---------- */
+.hx-checkbox.hx-check-single {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--hn-touch);
+  padding: 10px 14px;
+  border: 1px solid var(--hn-line);
+  border-radius: 8px;
+  background: var(--hn-surface);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.hx-checkbox.hx-check-single.hx-checked,
+.hx-checkbox.hx-check-single.hx-indeterminate {
+  color: var(--hn-accent);
+  border-color: currentColor;
+  background: var(--hn-selected);
+  font-weight: 550;
+}
+.hx-checkbox.hx-indeterminate .hx-mark {
+  color: var(--hn-surface);
+  border-color: var(--hn-accent);
+  background: var(--hn-accent);
+}
+.hx-options .hx-choice.hx-indeterminate {
+  color: var(--hn-accent);
+  border-color: currentColor;
+  background: var(--hn-selected);
+  font-weight: 550;
+}
+.hx-options .hx-choice.hx-indeterminate[disabled] {
+  background: var(--hn-field);
+  opacity: 0.7;
+}
+
+/* ---------- HnSegmented 对象选项 / 计数 / 图标 / 尺寸 ---------- */
+.hx-segments {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.hx-segments .hx-btn.hx-seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 0 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.hx-segments .hx-btn.hx-seg-sm {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.hx-seg-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hx-seg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hx-seg.hx-primary .hx-seg-badge {
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+}
+.hx-seg-icon {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.hx-segments-sm .hx-seg-icon {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 759px) {
+  .hx-segments .hx-btn.hx-seg-sm {
+    min-height: var(--hn-touch);
+  }
+}
+
+/* ---------- HnTag tone / dot / size / icon ---------- */
+.hx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.hx-tag.hx-tag-neutral {
+  background: var(--hn-field);
+  color: var(--hn-muted);
+}
+.hx-tag.hx-tag-info {
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-tag.hx-tag-success {
+  background: var(--hn-mint);
+  color: var(--hn-success);
+}
+.hx-tag.hx-tag-warning {
+  background: var(--hn-sand);
+  color: var(--hn-warning);
+}
+.hx-tag.hx-tag-danger,
+.hx-tag.hx-tag-error {
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-tag.hx-tag-violet {
+  background: var(--hn-lilac);
+  color: var(--hn-violet);
+}
+.hx-tag-dot {
+  display: block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.hx-tag-icon {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.hx-tag.hx-tag-sm {
+  gap: 4px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+.hx-tag.hx-tag-sm .hx-tag-dot {
+  width: 6px;
+  height: 6px;
+}
+.hx-tag.hx-tag-sm .hx-tag-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- HnAlert tone / 前缀 / actions / 紧凑 ---------- */
+.hx-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hx-alert-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hx-alert-title {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.hx-alert-prefix {
+  font-weight: 600;
+}
+.hx-alert-message {
+  color: var(--hn-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hx-alert-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.hx-inline.hx-alert-close {
+  flex: none;
+  min-height: 32px;
+  padding: 0 4px;
+}
+.hx-alert.hx-alert-neutral {
+  background: var(--hn-field);
+  border-left-color: var(--hn-edge);
+}
+.hx-alert.hx-alert-info {
+  background: var(--hn-selected);
+  border-left-color: var(--hn-accent);
+}
+.hx-alert.hx-alert-success {
+  background: var(--hn-mint);
+  border-left-color: var(--hn-success);
+}
+.hx-alert.hx-alert-warning {
+  background: var(--hn-sand);
+  border-left-color: var(--hn-warning);
+}
+.hx-alert.hx-alert-danger {
+  background: var(--hn-rose);
+  border-left-color: var(--hn-danger);
+}
+// 标题采用当前 tone 的强调色：浅/深主题下与柔色底均满足 4.5:1；正文保持 --hn-ink。
+.hx-alert.hx-alert-neutral .hx-alert-title {
+  color: var(--hn-muted);
+}
+.hx-alert.hx-alert-info .hx-alert-title {
+  color: var(--hn-accent);
+}
+.hx-alert.hx-alert-success .hx-alert-title {
+  color: var(--hn-success);
+}
+.hx-alert.hx-alert-warning .hx-alert-title {
+  color: var(--hn-warning);
+}
+.hx-alert.hx-alert-danger .hx-alert-title {
+  color: var(--hn-danger);
+}
+.hx-alert.hx-alert-compact {
+  gap: 8px;
+  padding: 8px 12px;
+  border-left-width: 3px;
+}
+.hx-alert.hx-alert-compact .hx-alert-main {
+  gap: 4px;
+}
+
+/* ---------- HnMenu badge / count ---------- */
+.hx-menu-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hx-menu-item.hx-primary .hx-menu-badge {
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+}
+.hx-menu-item .hx-menu-short {
+  line-height: 1;
+}
+
+/* ---------- HnSidebar header / footer ---------- */
+.hx-side-header,
+.hx-side-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-side-footer {
+  margin-top: auto;
+}
+
+/* ---------- HnBreadcrumb 对象项 / disabled ---------- */
+.hx-breadcrumb-disabled {
+  color: var(--hn-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- HnDatePicker 快捷范围 ---------- */
+.hx-date-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.hx-btn.hx-preset {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  background: var(--hn-field);
+  border-color: transparent;
+}
+@media (max-width: 759px) {
+  .hx-btn.hx-preset {
+    min-height: var(--hn-touch);
+  }
+}

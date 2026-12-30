@@ -1,12 +1,18 @@
 <template>
-  <view ref="root" class="hx-field"
-    ><text class="hx-label">{{ label }}</text
-    ><textarea
+  <view ref="root" class="hx-field">
+    <text class="hx-label"
+      >{{ label }}<text v-if="required" class="hx-required" aria-hidden="true"> *</text></text
+    >
+    <textarea
       ref="area"
       class="hx-control hx-area"
-      :aria-label="label"
+      :class="{ 'hx-invalid': message }"
+      :aria-label="description"
+      :aria-describedby="describedBy || undefined"
+      :aria-invalid="!!message"
+      :aria-required="required ? 'true' : undefined"
       :auto-height="autoHeight"
-      :maxlength="limit ?? -1"
+      :maxlength="maxLength"
       :disabled="disabled"
       :value="modelValue"
       :placeholder="placeholder"
@@ -15,13 +21,21 @@
       @input="input"
       @focus="focus"
       @blur="leave"
-    /><text class="hx-hint"
-      >{{ modelValue.length }}{{ limit != null ? " / " + limit : "" }}</text
-    ></view
-  >
+    />
+    <view class="hx-area-foot">
+      <view class="hx-area-notes">
+        <text v-if="message" :id="describedBy" class="hx-error" role="alert">{{ message }}</text>
+        <text v-else-if="hint" :id="describedBy" class="hx-hint">{{ hint }}</text>
+      </view>
+      <text class="hx-area-count">{{ length }}{{ limit != null ? " / " + limit : "" }}</text>
+    </view>
+  </view>
 </template>
 <script setup lang="ts">
 import "./brand-console";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useField } from "./field";
+import { useInputBoundary } from "./input-boundary";
 const props = defineProps<{
   modelValue: string;
   label: string;
@@ -29,14 +43,30 @@ const props = defineProps<{
   disabled?: boolean;
   autoHeight?: boolean;
   placeholder?: string;
+  required?: boolean;
+  resetKey?: string | number;
+  error?: string;
+  hint?: string;
 }>();
 const emit = defineEmits<{ "update:modelValue": [text: string] }>();
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useInputBoundary } from "./input-boundary";
+const { message, description, touch, describedBy } = useField(props);
+const length = computed(() => String(props.modelValue ?? "").length);
+/**
+ * 普通 Vue 省略 maxlength 即不限制；uni H5/微信的 textarea 默认 140，不显式传 -1 会继续截断
+ * 长文本（PEM 等）。只有运行在 uni 环境（全局 uni 存在）时才回退 -1，Vue 端不设置该属性。
+ */
+const maxLength = computed(() => {
+  if (props.limit != null) return props.limit;
+  return typeof (globalThis as { uni?: unknown }).uni !== "undefined" ? -1 : undefined;
+});
 let composing = false;
 const area = ref<unknown>();
 const root = ref<unknown>(null);
 const boundary = useInputBoundary({ root: () => root.value, value: () => props.modelValue });
+/** 未传 limit 时不裁剪；传了才按长度截断（与 maxlength 一起构成可预期的提交值）。 */
+function clip(text: string) {
+  return props.limit != null ? text.slice(0, props.limit) : text;
+}
 /** 先清内联高度再按 scrollHeight 写回；仅 H5 有真实 DOM，微信交给 textarea 的 auto-height。 */
 function fitArea() {
   // #ifdef H5
@@ -51,9 +81,10 @@ function input(e: Event) {
   if (props.disabled || composing) return;
   const text = boundary.readValue(e);
   if (boundary.late(text)) return;
-  if (text.slice(0, props.limit) === props.modelValue) return;
+  const next = clip(text);
+  if (next === props.modelValue) return;
   if (props.autoHeight) fitArea();
-  emit("update:modelValue", text.slice(0, props.limit));
+  emit("update:modelValue", next);
 }
 function composeStart() {
   composing = true;
@@ -67,9 +98,10 @@ function end(e: Event) {
 function sync(e: Event) {
   if (props.disabled) return;
   const text = boundary.readValue(e);
-  if (text.slice(0, props.limit) === props.modelValue) return;
+  const next = clip(text);
+  if (next === props.modelValue) return;
   if (props.autoHeight) fitArea();
-  emit("update:modelValue", text.slice(0, props.limit));
+  emit("update:modelValue", next);
 }
 function focus() {
   boundary.unmute();
@@ -78,6 +110,7 @@ function leave(e: Event) {
   composing = false;
   sync(e);
   boundary.mute();
+  touch();
 }
 let frame = 0;
 function scheduleFit() {

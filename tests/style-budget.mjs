@@ -35,6 +35,19 @@ const BASIC = [
   "mobile",
   "palette",
 ];
+// 缺口补齐分片晚于 core 加载：既保留旧基础分片顺序，又让公开的 --hn-z-* / 密度 token
+// 能覆盖 core、feedback、navigation 中的历史字面值；motion.css 不包含这些分片。
+const GAP = [
+  "gap-inputs",
+  "gap-forms",
+  "gap-tables",
+  "gap-viz",
+  "gap-overlays",
+  "gap-selection",
+  "gap-feedback",
+  "gap-extras",
+  "gap-theme",
+];
 const MOTION = [
   "moments",
   "motion-icons",
@@ -60,6 +73,15 @@ const BASIC_MARKERS = {
   business: ".hx-transfer",
   mobile: ".hx-tabbar",
   palette: ".hx-palette",
+  "gap-inputs": ".hx-input-wrap",
+  "gap-forms": ".hx-form-group",
+  "gap-tables": ".hx-table.hx-grid",
+  "gap-viz": ".hx-viz",
+  "gap-overlays": ".hx-dialog-close",
+  "gap-selection": ".hx-trigger-row",
+  "gap-feedback": ".hx-empty-description",
+  "gap-extras": ".hx-upload-native",
+  "gap-theme": ".hx-root.hx-compact",
   core: "--hx-control-height:",
 };
 const MOTION_MARKERS = {
@@ -75,17 +97,20 @@ const MOTION_MARKERS = {
   "moments-gestures-b": ".hx-snap",
   "moments-visual": ".hx-magnet",
 };
-// 基础组件自身的默认关键帧（Spinner / 进度条流光 / 跑马灯），不属于可选 Moments 动效；
+// 基础组件自身的默认关键帧（Spinner / 进度条流光 / 跑马灯 / 骨架流光），不属于可选 Moments 动效；
 // 它们各自已带 prefers-reduced-motion 降级，保留在 base.css 中。
-const BASIC_KEYFRAMES = ["hx-turn", "hx-move", "hx-marquee"];
+const BASIC_KEYFRAMES = ["hx-turn", "hx-move", "hx-marquee", "hx-skeleton-shimmer"];
 
-// 预算（字节，2026-12-28 实测后留出余量；改动样式时请同步更新测量值与这里的上限）。
+// 预算（字节；改动样式时请同步更新测量值与这里的上限）。
+// 2026-12-30 补齐 VunoJS 缺口清单：新增 9 个 gap-* 基础分片（输入/表单/表格/可视化/浮层/选择/
+// 反馈/扩展/主题密度），实测 full 264,802 B / gzip 43,506 B、base 101,496 B / gzip 18,637 B，
+// motion 未变（163,305 B / 25,306 B）；据此上调完整与基础预算及 base 占比，不再以旧基线强行压缩。
 const BUDGET = {
-  full: { raw: 216 * 1024, gzip: 36 * 1024 },
-  base: { raw: 48 * 1024, gzip: 10 * 1024 },
+  full: { raw: 280 * 1024, gzip: 46 * 1024 },
+  base: { raw: 108 * 1024, gzip: 20 * 1024 },
   motion: { raw: 176 * 1024, gzip: 28 * 1024 },
-  baseRawShare: 0.25,
-  baseGzipShare: 0.3,
+  baseRawShare: 0.4,
+  baseGzipShare: 0.45,
 };
 
 const read = (path) => readFileSync(path, "utf8");
@@ -112,8 +137,12 @@ const themePath = existsSync(resolve(lab, "theme/theme.css"))
 const theme = read(themePath).replaceAll(".hn-root", ".hx-root").replaceAll(".hn-dark", ".hx-dark");
 
 // 2. 入口结构：@use 顺序必须与约定的分层一致，不能把动效分片混入基础入口。
-assert.deepEqual(useList("style.scss"), [...BASIC, ...MOTION, "core"], "style.scss @use order");
-assert.deepEqual(useList("base.scss"), [...BASIC, "core"], "base.scss @use order");
+assert.deepEqual(
+  useList("style.scss"),
+  [...BASIC, ...MOTION, "core", ...GAP],
+  "style.scss @use order",
+);
+assert.deepEqual(useList("base.scss"), [...BASIC, "core", ...GAP], "base.scss @use order");
 assert.deepEqual(useList("motion.scss"), MOTION, "motion.scss @use order");
 
 // 3. 编译三个入口，并用分组编译交叉验证分层/顺序。
@@ -123,8 +152,12 @@ const motion = compileEntry("motion.scss");
 const full = theme + fullBody;
 const base = theme + baseBody;
 
-assert.equal(fullBody, compileGroup([...BASIC, ...MOTION, "core"]), "style.css = 基础+可选+核心（旧顺序）");
-assert.equal(baseBody, compileGroup([...BASIC, "core"]), "base.css = 基础+核心");
+assert.equal(
+  fullBody,
+  compileGroup([...BASIC, ...MOTION, "core", ...GAP]),
+  "style.css = 基础+可选+核心+缺口分片",
+);
+assert.equal(baseBody, compileGroup([...BASIC, "core", ...GAP]), "base.css = 基础+核心+缺口分片");
 assert.equal(motion, compileGroup(MOTION), "motion.css = 可选动效");
 assert(!/^@charset/.test(full) && !/^@charset/.test(base) && !/^@charset/.test(motion), "@charset 应已剥离");
 
@@ -157,7 +190,8 @@ assert(
   "motion.css 不应重复基础关键帧",
 );
 const motionIndex = full.indexOf(".hx-switch-ink");
-const coreIndex = full.indexOf("--hx-control-height:");
+// _gap-theme 在 core 之前也会声明紧凑密度下的 --hx-control-height；核心标记从动效之后开始找。
+const coreIndex = full.indexOf("--hx-control-height:", motionIndex);
 assert(motionIndex > 0 && coreIndex > 0 && motionIndex < coreIndex, "完整 style.css 必须保持 可选动效 → _core 的旧顺序");
 assert(!base.includes(".hx-switch-ink") && base.includes("--hx-control-height:"), "base.css 仅保留核心规则");
 

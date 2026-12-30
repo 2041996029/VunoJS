@@ -40,7 +40,7 @@
 //
 // REPORT_VERSION 必须与 lab/package.json 版本同步（tests/usage-report.mjs 校验）。
 const ENDPOINT = "https://www.vunojs.com/api/usage/report";
-const REPORT_VERSION = "1.2.1";
+const REPORT_VERSION = "1.3.0";
 const STORAGE_KEY = "vunojs-usage-reported";
 
 const IPV4_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
@@ -167,6 +167,7 @@ type VunoUsageGlobal = typeof globalThis & {
   __VUNOJS_USAGE_REPORT__?: boolean;
   __VUNOJS_USAGE_REPORT_HOSTS__?: unknown;
   __VUNOJS_USAGE_REPORT_MODE__?: unknown;
+  __VUNOJS_CONSOLE__?: unknown;
 };
 
 type VunoNavigator = Navigator & {
@@ -193,6 +194,37 @@ function isOptedOutByMeta(): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * 控制台标识开关：默认开启（与旧版一致，便于宿主确认所用版本）。
+ * 可在库加载前用 <meta name="vunojs-console" content="off"> 或
+ * window.__VUNOJS_CONSOLE__ = false 关闭；只影响品牌标识日志，不影响遥测关闭开关。
+ * 与遥测一样必须在首次执行前设置；SSR/Node/小程序没有 document 时按默认开启处理。
+ */
+export function isConsoleLogEnabled(): boolean {
+  try {
+    const configured = (globalThis as VunoUsageGlobal).__VUNOJS_CONSOLE__;
+    if (configured === false) return false;
+    if (typeof configured === "string") {
+      const value = configured.trim().toLowerCase();
+      if (value === "off" || value === "false" || value === "0") return false;
+    }
+  } catch {
+    // 配置读取失败按默认开启处理
+  }
+  try {
+    if (typeof document !== "undefined") {
+      const meta = document.querySelector('meta[name="vunojs-console"]');
+      if (meta) {
+        const value = String(meta.getAttribute("content") || "").trim().toLowerCase();
+        if (value === "off" || value === "false" || value === "0") return false;
+      }
+    }
+  } catch {
+    // 忽略 DOM 读取失败
+  }
+  return true;
 }
 
 /**

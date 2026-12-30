@@ -1,10 +1,12 @@
 # Vuno JS
 
-**<!--ledger:components-->117<!--/ledger:components--> 个组件家族 · <!--ledger:templates-->8<!--/ledger:templates--> 个页面模板 · Vue 3 / H5 / 微信小程序**
+**<!--ledger:components-->124<!--/ledger:components--> 个组件家族 · <!--ledger:templates-->8<!--/ledger:templates--> 个页面模板 · Vue 3 / H5 / 微信小程序**
 
 用一份 Vue 3 组件源码构建 PC Web、移动 H5 和微信小程序界面。
 
-> **v1.2.1 补丁正式版（2026-12-30）**：已发布至 npm（`@vunojs-ui/vue@1.2.1`、`@vunojs-ui/uni@1.2.1`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.1)、main/标签与 [GitHub Pages](https://2041996029.github.io/VunoJS/) / 生产官网 vunojs.com。本版按 2026-12-29 第二轮独立审查整改 24 项，并完成 2026-12-30 第三轮独立审查（`VunoJS-Audit-20261230-v121`）全部 13 项（3 P1 / 9 P2 / 1 P3）：统一混合浮层键盘/焦点协调、统一遥测“公开后缀”口径并新增加载前退出与严格模式、修复公开导出源标准构建、官网源清单比较纳入构建输入、发布门禁改为同轮结构化证据并把公开源构建列为必要门槛、补齐公开治理与依赖公告治理，以及搜索 Tab 顺序、Moments 锚点、邀请真实复制、候选/稳定安装命令、Tree 焦点与 ProTable 批量复核。保留使用统计默认开启；修复虚拟列表原地收缩空白、HnInputNumber 长按后首次键盘操作、HnNotification 原地修改 duration、HnYearMonthPicker 非法值、HnSwiper 非整数/NaN 索引、HnTree 焦点与 HnProTable 批量失效复核；组件、公共 API 与 117 / 126 / 8 数量保持不变。
+> **v1.3.0 次版本正式版（2026-12-30）**：已发布至 npm（`@vunojs-ui/vue@1.3.0`、`@vunojs-ui/uni@1.3.0`，`latest=1.3.0`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.3.0)、main/标签与 [GitHub Pages](https://2041996029.github.io/VunoJS/) / 生产官网 vunojs.com。本版按 `VUNOJS_GAP_LIST` 的 VUNO-01 至 VUNO-20 补齐组件侧能力：新增 **7 个组件**（`HnRepeatable`、`HnSparkline`、`HnAreaChart`、`HnDonut`、`HnBarRank`、`HnCodeBlock`、`HnCopyButton`），组件 **124** / 文档 **133** / 模板 **8**；强化输入语义与字段无障碍、类型化动态表单与重复行、表格列/状态与游标分页、离线 token 化图表、Dialog/Drawer/Popconfirm/Toast 浮层契约、对象 options 与选择原语、壳层/反馈/主题密度、`HnUpload` H5 原生选择、`icon-registry` 注册与安全校验、`HnCodeBlock`/`HnCopyButton`；控制台标识更新为 `VunoJS v1.3.0 · 官网：VunoJS.com`，并新增可关闭品牌日志的独立开关。全部为兼容新增，无已知破坏性变更；公开 API 与默认行为保持。GeoIP 世界地图与 LiteWAF 接入层 INT-01 至 INT-08 不在本包范围。
+
+[v1.2.1 补丁正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.2.1) 已发布至 npm（`@vunojs-ui/vue@1.2.1`、`@vunojs-ui/uni@1.2.1`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.1) 与 GitHub Pages / 生产官网：按两轮独立审查整改 37 项，统一混合浮层键盘/焦点协调、加固遥测公开后缀边界、修复公开导出源标准构建、补齐官网搜索无障碍、Moments 重试与治理文件；组件保持 117 / 126 / 8。
 
 [v1.2.0 次版本](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 已发布至 npm（`@vunojs-ui/vue@1.2.0`、`@vunojs-ui/uni@1.2.0`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.0) 与 [GitHub Pages](https://2041996029.github.io/VunoJS/)：新增**运行时内置使用统计并默认开启**——公开网站引用任一运行时组件或根入口时，浏览器自动上报当前页面域名与包版本（1.2.0 发布说明中的“每浏览器每天最多一次”为历史口径；实际按站点 origin 与 UTC 日去重，v1.2.1 起按公开后缀判定、仅 2xx 成功后写入，见下文“使用统计”）；只覆盖升级到 1.2.0+ 的站点，旧版本不会自动上报。控制台标识更新为 `VunoJS v1.2.0 · 官网：VunoJS.com`；组件、文档与模板数量保持 117 / 126 / 8。
 
@@ -14,7 +16,7 @@
 
 [v1.1.2 正式版](https://github.com/2041996029/VunoJS/releases/tag/v1.1.2) 已发布至 npm（`@vunojs-ui/vue`、`@vunojs-ui/uni`）与 GitHub Release：公开包名迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`，新增 npm 发布元数据与包 README，并包含 2026-12-28 深度审查全部 18 条记录修复与运行时控制台标识 `VunoJS · 官网：VunoJS.com`。
 
-**版本要求**：接入、升级、官网与实时模板必须使用最新已发布稳定版框架（npm `latest` / 最新 GitHub Release；当前已发布为 v1.2.1，2026-12-30）。未发布的本地候选只用于验收，不得当作已发布版本对外承诺；不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
+**版本要求**：接入、升级、官网与实时模板必须使用最新已发布稳定版框架（npm `latest` / 最新 GitHub Release；当前已发布为 v1.3.0，2026-12-30）。未发布的本地候选只用于验收，不得当作已发布版本对外承诺；不要固定旧版本或旧作用域 `@vunojs/*`；每次发布后同轮更新官网与实时演示、重拍模板截图；升级时替换导入、样式与子路径并重建锁文件。
 
 ## 使用统计（v1.2.0 起默认开启，v1.2.1 起加固）
 
@@ -43,10 +45,10 @@
 | 列表 | 4 | 表格、分页、虚拟列表、列表 |
 | 布局 | 6 | 响应式栅格、侧栏、分隔面板、弹性布局 |
 | 日期 | 3 | 日期选择、时间选择、日历、年月选择 |
-| 数据展示 | 12 | 标签、头像、徽章、进度、树、统计、时间线、描述、图片 |
+| 数据展示 | 18 | 标签、头像、徽章、进度、树、统计、时间线、描述、图片、Sparkline/AreaChart/Donut/BarRank 图表、CodeBlock 与 CopyButton |
 | 导航 | 9 | 菜单、下拉、标签页、面包屑、步骤、锚点、命令面板 |
 | 高级表单 | 5 | 级联、树形选择、异步搜索、动态表单、穿梭框 |
-| 高级业务 | 5 | ProTable、ProForm、上传队列、权限展示、搜索表单 |
+| 高级业务 | 6 | ProTable、ProForm、Repeatable 重复行、上传队列、权限展示、搜索表单 |
 | 移动端 | 9 | 底部导航、轮播、下拉刷新、滑动操作、通知栏、选择器 |
 | 互动 | 31 | UI Moments 原创互动：旋钮、长按确认、滚轮、挡位、手势、吸附、呼吸、视觉与颜色 |
 
@@ -86,7 +88,7 @@ pnpm run preview
 
 ## 在自己的工程使用
 
-推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.2.1) 下载对应的 tgz 和 `SHA256SUMS`。下列版本号为当前已发布稳定版 v1.2.1（2026-12-30）。
+推荐通过 npm 安装；也可从 [GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.3.0) 下载对应的 tgz 和 `SHA256SUMS`。下列版本号为当前已发布稳定版 v1.3.0（2026-12-30）。
 
 ```sh
 # Vue 3 / PC Web
@@ -96,7 +98,7 @@ npm install @vunojs-ui/vue
 npm install @vunojs-ui/uni
 ```
 
-离线安装：下载 `vunojs-ui-vue-1.2.1.tgz` / `vunojs-ui-uni-1.2.1.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.2.1.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
+离线安装：下载 `vunojs-ui-vue-1.3.0.tgz` / `vunojs-ui-uni-1.3.0.tgz` 与 `SHA256SUMS`，在项目根目录执行 `npm install ./vunojs-ui-vue-1.3.0.tgz`（或 uni 包）并核对摘要。**1.1.2 起公开包名由 `@vunojs/vue`、`@vunojs/uni` 迁移为 `@vunojs-ui/vue`、`@vunojs-ui/uni`**；升级需同步替换导入、样式与子路径，旧版本 1.1.1 仍可通过 GitHub Release 获取。
 
 以下为普通 Vue 示例。
 
@@ -116,15 +118,15 @@ const date = ref("")
 
 uni-app 请在 App.vue 的全局样式块导入 `@vunojs-ui/uni/style.css`，在页面使用 `import HnDatePicker from "@vunojs-ui/uni/HnDatePicker.vue"`，外层容器使用 view。切换深色时在 hx-root 同一节点添加 hx-dark。
 
-按需样式：`@vunojs-ui/vue` 与 `@vunojs-ui/uni` 均提供 `base.css`（主题 + 基础组件，不含 Moments/动效）与 `motion.css`（Moments/动效/MotionIcon）。只使用 Button、Input、Select、Table、Pagination 等基础组件时引入 `base.css` 即可；使用互动组件、`HnMotionIcon` 或 `variant="ink|pebble|leaf|tide|copy"` 等可选变体时按 `base.css` → `motion.css` 顺序引入；已有 `style.css` 接入保持不变。实测：完整 201,641 B / gzip 32,946 B，base 38,335 B / gzip 7,899 B，motion 163,305 B / gzip 25,306 B。
+按需样式：`@vunojs-ui/vue` 与 `@vunojs-ui/uni` 均提供 `base.css`（主题 + 基础组件，不含 Moments/动效）与 `motion.css`（Moments/动效/MotionIcon）。只使用 Button、Input、Select、Table、Pagination 等基础组件时引入 `base.css` 即可；使用互动组件、`HnMotionIcon` 或 `variant="ink|pebble|leaf|tide|copy"` 等可选变体时按 `base.css` → `motion.css` 顺序引入；已有 `style.css` 接入保持不变。实测：完整 265,427 B / gzip 43,545 B，base 102,121 B / gzip 18,578 B，motion 163,305 B / gzip 25,306 B。
 
-引入 `@vunojs-ui/vue` 根入口或任一 `@vunojs-ui/uni` 运行时组件/模块时，控制台会输出一次 `VunoJS · 官网：VunoJS.com`。该标识不依赖 DOM，Vue、uni H5 与微信小程序均生效，无需额外配置。
+引入 `@vunojs-ui/vue` 根入口或任一 `@vunojs-ui/uni` 运行时组件/模块时，控制台会输出一次 `VunoJS v1.3.0 · 官网：VunoJS.com`。该标识不依赖 DOM，Vue、uni H5 与微信小程序均生效，无需额外配置；如需关闭，可在加载前加入 `<meta name="vunojs-console" content="off">` 或设置 `window.__VUNOJS_CONSOLE__ = false`（不影响使用统计开关）。
 
 ## 支持与弃用
 
-- **支持分支**：`main` 持续开发下一 minor；**1.2.x 为当前稳定线**（已发布 v1.2.1，2026-12-30；v1.2.0 于 2026-12-29 发布），持续接收 P0/P1、安全修复与兼容补丁；**1.1.x 为上一稳定线**，自 v1.2.0 正式发布日（2026-12-29）起至少 90 天（至少至 2027-03-29，按 UTC+8 起算）继续接收 P0/P1 与安全修复；**1.0.x 已结束常规支持**，建议升级到 1.2.x。完整窗口、UTC+8 起算与分支状态表见[贡献说明](CONTRIBUTING.md#支持周期)，安全支持与响应目标见[安全策略](SECURITY.md)。
+- **支持分支**：`main` 持续开发下一 minor；**1.3.x 为当前稳定线**（已发布 v1.3.0，2026-12-30），自下一个 minor 正式发布日起至少保留 90 天，持续接收 P0/P1、安全修复与兼容补丁；**1.2.x 为上一稳定线**，自 v1.3.0 正式发布日（2026-12-30）起至少 90 天（至少至 2027-03-30，按 UTC+8 起算）继续接收 P0/P1 与安全修复；**1.1.x 维护线**按既承诺自 v1.2.0 发布日（2026-12-29）起至少至 2027-03-29 继续接收 P0/P1 与安全修复；**1.0.x 已结束常规支持**，建议升级到 1.3.x 或仍受支持的稳定线。完整窗口、UTC+8 起算与分支状态表见[贡献说明](CONTRIBUTING.md#支持周期)，安全支持与响应目标见[安全策略](SECURITY.md)。
 - **弃用与破坏性版本规则**：公开 API 的改名、行为变更或移除须提前**至少 90 天**且**至少跨过一个已发布 minor** 通知；**通知版本本身与其后的第一个 minor 都不能移除旧 API**。最早移除版本为通知后的第二个 minor（例如通知于 v1.2.x，最早为 v1.4.0），且该版本发布日必须同时满足 90 天，否则顺延到再下一个 minor。**反例：v1.2.0 通知、v1.3.0 即移除不合规**，即使 v1.3.0 已晚于 90 天。补丁版本不新增/移除公共 API 或改变默认行为；1.x 稳定线上的破坏性变更只能进入满足上述窗口的 minor，新 major 按其发布说明与迁移指南承载。CHANGELOG 与对应文档给出替代写法、迁移示例、通知版本、最早移除版本和停止支持日期；安全例外与顺延规则见[贡献说明](CONTRIBUTING.md#弃用与移除)。
-- **责任轮值**：每个 minor/major 发布由 `Release owner` 与 `Backup` 两名不同维护者轮值；发布记录（支持窗口、弃用/移除清单、未决风险、制品校验与回滚）与 GitHub Release 说明保留双人字段。v1.2.1 发布记录：`Release owner` 为 `@2041996029`，`Backup` 为 npm 发布账号 `vuno-js`（两名不同维护者标识；公开记录不写真实第二人姓名或联系方式，不虚构人员）。后续发布同样需填写两名不同维护者标识并同步发布说明。字段、核对方式与完整流程见[贡献说明](CONTRIBUTING.md#发布责任轮值双维护者证据)。
+- **责任轮值**：每个 minor/major 发布由 `Release owner` 与 `Backup` 两名不同维护者轮值；发布记录（支持窗口、弃用/移除清单、未决风险、制品校验与回滚）与 GitHub Release 说明保留双人字段。v1.3.0 发布记录：`Release owner` 为 `@2041996029`，`Backup` 为 npm 发布账号 `vuno-js`（两名不同维护者标识；公开记录不写真实第二人姓名或联系方式，不虚构人员）。后续发布同样需填写两名不同维护者标识并同步发布说明。字段、核对方式与完整流程见[贡献说明](CONTRIBUTING.md#发布责任轮值双维护者证据)。
 - **安全与依赖**：安全问题不要开公开 Issue；请按[安全策略](SECURITY.md)通过 [GitHub Security Advisories 私密报告](https://github.com/2041996029/VunoJS/security/advisories/new)提交；若该入口未启用，请在 GitHub 私下联系维护者 `@2041996029`，不要在公开 Issue/PR/Discussion 披露细节。依赖锁版本、公告归档、保留项责任与复查/升级计划见[依赖公告治理](docs/dependencies.md)；运行时使用统计的权威口径见[遥测说明](docs/telemetry.md)。
 
 ## 许可与反馈

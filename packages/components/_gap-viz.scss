@@ -1,0 +1,477 @@
+// 通用数据可视化（VUNO-06）：HnSparkline / HnAreaChart / HnDonut / HnBarRank。
+// 独立 partial，由 style.scss（完整包）与 base.scss（按需基础包）汇总；全部离线：
+// 无外部 URL、图片、字体、CDN 或第三方图表库。颜色取 --hn-* 主题变量或宿主传入的
+// 安全色值，随 .hx-dark 自动切换；SVG 仅作为 CSS mask 的 data URI 出现，模板只用 view/text。
+
+.hx-viz {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.hx-viz-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px dashed var(--hn-line);
+  border-radius: var(--hn-radius-control, 12px);
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.hx-viz-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.hx-viz-title {
+  min-width: 0;
+  color: var(--hn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hx-viz-unit {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.hx-viz-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ---------- HnSparkline ---------- */
+.hx-viz-spark {
+  gap: 6px;
+}
+.hx-viz-spark-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.hx-viz-label {
+  min-width: 0;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.hx-viz-spark-last {
+  margin-left: auto;
+  color: var(--hn-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-viz-spark-body {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.hx-viz-spark-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.hx-viz-spark-empty {
+  min-height: 48px;
+}
+.hx-viz-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- HnAreaChart ---------- */
+.hx-viz-area-empty {
+  min-height: 140px;
+}
+.hx-viz-area-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+.hx-viz-yaxis {
+  position: relative;
+  flex: none;
+  width: 46px;
+}
+.hx-viz-ytick {
+  position: absolute;
+  right: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(50%);
+}
+.hx-viz-area-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.hx-viz-plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.hx-viz-plot-inner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.hx-viz-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hn-line);
+  opacity: 0.85;
+}
+.hx-viz-area-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.hx-viz-xaxis {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  margin-top: 2px;
+}
+.hx-viz-xtick {
+  position: absolute;
+  top: 2px;
+  max-width: 16%;
+  overflow: hidden;
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+}
+.hx-viz-xtick-start {
+  transform: none;
+}
+.hx-viz-xtick-end {
+  transform: translateX(-100%);
+}
+
+/* ---------- 通用图例 ---------- */
+.hx-viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.hx-viz-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--hn-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hx-viz-legend-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- HnDonut ---------- */
+.hx-viz-donut-empty {
+  min-height: 96px;
+}
+.hx-viz-donut-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  width: 100%;
+  min-width: 0;
+}
+.hx-viz-donut-ring {
+  position: relative;
+  flex: none;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: var(--hn-line);
+}
+.hx-viz-donut-track {
+  background-color: var(--hn-line);
+}
+.hx-viz-donut-hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 62%;
+  height: 62%;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--hn-surface);
+  overflow: hidden;
+  line-height: 1.15;
+}
+.hx-viz-donut-caption {
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.hx-viz-donut-total {
+  max-width: 100%;
+  padding: 0 4px;
+  box-sizing: border-box;
+  color: var(--hn-ink);
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hx-viz-donut-unit {
+  max-width: 100%;
+  padding: 0 4px;
+  box-sizing: border-box;
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hx-viz-donut-legend {
+  display: flex;
+  flex: 1 1 170px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.hx-viz-donut-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.hx-viz-donut-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--hn-ink);
+  overflow-wrap: anywhere;
+}
+.hx-viz-donut-value {
+  flex: none;
+  color: var(--hn-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-viz-donut-pct {
+  flex: none;
+  min-width: 46px;
+  color: var(--hn-muted);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 零值分段保留在图例中但弱化：文字转 muted、色块降透明度，不只靠颜色表达。
+   百分比文字保持全不透明：12px 的 --hn-muted 本身仅约 5.7:1，再降透明度会跌破 4.5:1。 */
+.hx-viz-donut-item.hx-viz-zero .hx-viz-donut-name,
+.hx-viz-donut-item.hx-viz-zero .hx-viz-donut-value {
+  color: var(--hn-muted);
+  font-weight: 400;
+}
+.hx-viz-donut-item.hx-viz-zero .hx-viz-swatch {
+  opacity: 0.45;
+}
+
+/* ---------- HnBarRank ---------- */
+.hx-viz-rank-empty {
+  min-height: 88px;
+}
+.hx-viz-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.hx-viz-rank-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-viz-rank-no {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.hx-viz-rank-top {
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-viz-rank-main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.hx-viz-rank-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.hx-viz-rank-name {
+  flex: 1 1 80px;
+  min-width: 0;
+  color: var(--hn-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.hx-viz-rank-tag {
+  flex: none;
+  max-width: 100%;
+  height: 18px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: var(--hn-field);
+  color: var(--hn-muted);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hx-viz-rank-value {
+  flex: none;
+  margin-left: auto;
+  color: var(--hn-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hx-viz-rank-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--hn-line);
+}
+.hx-viz-rank-bar {
+  height: 100%;
+  border-radius: 8px;
+  transition: width var(--hn-normal, 200ms) ease;
+}
+.hx-viz-rank-row.hx-viz-zero .hx-viz-rank-value {
+  color: var(--hn-muted);
+  font-weight: 400;
+}
+.hx-viz-rank-row.hx-viz-zero .hx-viz-rank-track {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-viz-rank-bar {
+    transition: none;
+  }
+}
+@media (max-width: 560px) {
+  .hx-viz-title {
+    font-size: 13px;
+  }
+  .hx-viz-yaxis {
+    width: 40px;
+  }
+  .hx-viz-ytick {
+    font-size: 10px;
+  }
+  /* 5 个 x 轴刻度在窄屏只保留首/中/尾（隐藏奇数位），避免长标签重叠；容器宽度不足时仍可省略号截断。 */
+  .hx-viz-xtick {
+    max-width: 28%;
+  }
+  .hx-viz-xtick-minor {
+    display: none;
+  }
+  .hx-viz-donut-body {
+    gap: 12px 16px;
+  }
+  .hx-viz-donut-legend {
+    flex-basis: 100%;
+  }
+  .hx-viz-rank-head {
+    gap: 2px 6px;
+  }
+}

@@ -1,0 +1,439 @@
+/* 反馈/展示组件补齐（VUNO-11/20）：HnEmpty、HnResult、HnSkeleton、HnStatistic、
+   HnProgress、HnDescriptions、HnTabs 的新增结构样式。
+   只使用 .hx-* 类与 --hn-* 变量，不含全局标签选择器；不依赖 motion.css，
+   可随 base.css 单独分发（tide / leaf 变体本身仍由 motion.css 提供动效）。
+   接入：base.scss 与 style.scss 中 @use "./gap-theme" 与 "./gap-feedback"。
+   与 _core.scss/_navigation.scss 的重叠属性均已用更高特异性（如 .hx-empty.hx-empty-compact、
+   .hx-progress .hx-meter-tide .hx-fill）声明，不依赖 @use 先后顺序。
+   HnSkeleton 的 hx-skeleton-shimmer 为 base 层关键帧，需同步 tests/style-budget.mjs 的 BASIC_KEYFRAMES。 */
+
+/* ── HnEmpty ─────────────────────────────────────────────── */
+.hx-empty {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  border-radius: var(--hn-radius-md, 12px);
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-empty-error .hx-empty-icon {
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-empty .hx-empty-label {
+  color: var(--hn-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+// 错误态沿用 .hx-error 的危险色与 13px；放在标签规则之后，避免被 ink 覆盖。
+.hx-empty .hx-error {
+  color: var(--hn-danger);
+}
+.hx-empty-description {
+  margin-top: 6px;
+  color: var(--hn-muted);
+  font-size: var(--hn-f-13, 13px);
+  line-height: var(--hn-line-height-base, 1.55);
+  overflow-wrap: anywhere;
+}
+.hx-empty-error-detail {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-radius-sm, 8px);
+  background: var(--hn-field);
+  color: var(--hn-ink);
+  font-size: var(--hn-f-13, 13px);
+  line-height: 1.6;
+}
+.hx-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 12px;
+}
+// 同时覆盖 _list.scss 中 .hx-empty .hx-recover 的 12px 上外边距（按钮现在由 .hx-empty-actions 排布）。
+.hx-empty .hx-empty-actions .hx-btn {
+  margin: 0;
+  max-width: 100%;
+}
+// 双类选择器保证压过 _core.scss 的 .hx-empty padding:32px（顺序无关）。
+.hx-empty.hx-empty-compact {
+  padding: 16px 12px;
+}
+.hx-empty-compact .hx-empty-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+}
+.hx-empty-compact .hx-empty-actions {
+  margin-top: 8px;
+}
+
+/* ── HnResult ────────────────────────────────────────────── */
+.hx-result {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-result-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--hn-radius-md, 12px);
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-result-error .hx-result-icon {
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-result-forbidden .hx-result-icon,
+.hx-result-warning .hx-result-icon {
+  background: var(--hn-sand);
+  color: var(--hn-warning);
+}
+.hx-result-success .hx-result-icon {
+  background: var(--hn-mint);
+  color: var(--hn-success);
+}
+// 状态先用文字表达（已完成/操作失败/无权限/需要注意/处理中/提示），再用语义色强化，不只靠颜色。
+.hx-result .hx-result-status {
+  font-weight: 600;
+}
+.hx-result .hx-result-status-success {
+  color: var(--hn-success);
+}
+.hx-result .hx-result-status-error {
+  color: var(--hn-danger);
+}
+.hx-result .hx-result-status-forbidden,
+.hx-result .hx-result-status-warning {
+  color: var(--hn-warning);
+}
+.hx-result .hx-result-status-loading {
+  color: var(--hn-accent);
+}
+.hx-result-title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hx-result-description {
+  max-width: 60ch;
+  color: var(--hn-muted);
+  font-size: var(--hn-f-14, 14px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hx-result-details {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-radius-md, 12px);
+  background: var(--hn-field);
+  color: var(--hn-ink);
+  font-size: var(--hn-f-13, 13px);
+  line-height: 1.6;
+}
+.hx-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.hx-result-actions .hx-btn {
+  max-width: 100%;
+}
+.hx-result.hx-result-compact {
+  padding: 14px;
+  gap: 10px;
+}
+
+/* ── HnSkeleton ──────────────────────────────────────────── */
+.hx-skeleton {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-skeleton-title {
+  font-weight: var(--hn-font-weight-semibold, 600);
+  line-height: var(--hn-line-height-tight, 1.3);
+}
+.hx-skeleton-description {
+  margin-top: var(--hn-space-1, 4px);
+  color: var(--hn-muted);
+  font-size: var(--hn-font-size-sm, 13px);
+  line-height: var(--hn-line-height-base, 1.55);
+}
+.hx-skeleton-compact .hx-placeholder {
+  height: var(--hn-skeleton-height, 12px);
+  margin: 12px 0;
+}
+// 仅用 CSS 关键帧做流光，不依赖 JS 计时器；减少动效时停用（退回 _list.scss 的静态占位底色）。
+@media (prefers-reduced-motion: no-preference) {
+  .hx-skeleton .hx-placeholder {
+    background: linear-gradient(
+      90deg,
+      var(--hn-skeleton-bg, var(--hn-field)) 25%,
+      var(--hn-skeleton-highlight, var(--hn-line)) 37%,
+      var(--hn-skeleton-bg, var(--hn-field)) 63%
+    );
+    background-size: 400% 100%;
+    animation: hx-skeleton-shimmer 1.6s ease infinite;
+  }
+}
+@keyframes hx-skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ── HnStatistic ─────────────────────────────────────────── */
+.hx-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hx-stat-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.hx-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--hn-radius-sm, 8px);
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+}
+.hx-stat-label {
+  min-width: 0;
+}
+.hx-stat-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  min-width: 0;
+}
+.hx-stat-prefix,
+.hx-stat-unit,
+.hx-stat-suffix {
+  flex: none;
+  color: var(--hn-muted);
+  font-size: var(--hn-font-size-sm, 13px);
+  line-height: 1.4;
+}
+.hx-stat-suffix {
+  font-weight: 500;
+}
+.hx-stat-description {
+  overflow-wrap: anywhere;
+}
+
+/* ── HnProgress ──────────────────────────────────────────── */
+// 颜色经 --hx-progress-color 由 tone 决定；阈值达标时默认转 success，显式 tone 优先。
+.hx-progress {
+  --hx-progress-color: var(--hn-accent);
+  --hx-progress-track: var(--hn-progress-track, var(--hn-line));
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.hx-progress-tone-accent {
+  --hx-progress-color: var(--hn-accent);
+}
+.hx-progress-tone-success {
+  --hx-progress-color: var(--hn-success);
+}
+.hx-progress-tone-warning {
+  --hx-progress-color: var(--hn-warning);
+}
+.hx-progress-tone-danger {
+  --hx-progress-color: var(--hn-danger);
+}
+// 默认线性条：高度走 --hn-progress-height（compact 下为 6px）；tide 轨道保留 moments 的 field 底色。
+.hx-progress .hx-meter:not(.hx-meter-tide) {
+  height: var(--hn-progress-height, 8px);
+  background: var(--hx-progress-track);
+}
+.hx-progress .hx-meter-tide {
+  height: 18px;
+}
+.hx-progress .hx-fill {
+  background: var(--hx-progress-color);
+}
+// 覆盖 _moments.scss 的 .hx-meter-tide .hx-fill（background-color: accent），保留水位渐变。
+.hx-progress .hx-meter-tide .hx-fill {
+  background-color: var(--hx-progress-color);
+}
+// 用语义类而非 text/span 标签选择器：Vue 端 text→span、uni H5→uni-text、微信→text。
+.hx-progress .hx-progress-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-progress-sm {
+  gap: 6px;
+  font-size: var(--hn-f-12, 12px);
+}
+.hx-progress-sm .hx-meter:not(.hx-meter-tide) {
+  height: var(--hn-progress-height-sm, 6px);
+  min-width: 64px;
+}
+.hx-progress-sm .hx-meter-tide {
+  height: 12px;
+  min-width: 96px;
+}
+.hx-progress-sm .hx-ring {
+  width: 44px;
+  height: 44px;
+}
+.hx-progress-sm .hx-ring:after {
+  width: 34px;
+  height: 34px;
+}
+
+/* ── HnDescriptions ──────────────────────────────────────── */
+.hx-desc-item,
+.hx-desc-value {
+  min-width: 0;
+}
+.hx-desc-label {
+  overflow-wrap: anywhere;
+}
+.hx-desc-value {
+  overflow-wrap: anywhere;
+}
+.hx-desc .hx-desc-mono {
+  font-family: var(--hn-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+// 值语义 tone：仅赋予颜色，文本本身（如「运行中」）仍由宿主内容表达，不只靠颜色。
+.hx-desc .hx-desc-tone-muted {
+  color: var(--hn-muted);
+}
+.hx-desc .hx-desc-tone-accent,
+.hx-desc .hx-desc-tone-info {
+  color: var(--hn-accent);
+}
+.hx-desc .hx-desc-tone-success {
+  color: var(--hn-success);
+}
+.hx-desc .hx-desc-tone-warning {
+  color: var(--hn-warning);
+}
+.hx-desc .hx-desc-tone-danger {
+  color: var(--hn-danger);
+}
+.hx-desc .hx-desc-tone-violet {
+  color: var(--hn-violet);
+}
+.hx-desc-empty {
+  grid-column: 1 / -1;
+  padding: 24px 8px;
+  text-align: center;
+  color: var(--hn-muted);
+  font-size: var(--hn-f-13, 13px);
+  overflow-wrap: anywhere;
+}
+
+/* ── HnTabs ──────────────────────────────────────────────── */
+.hx-tabs {
+  min-width: 0;
+  max-width: 100%;
+}
+.hx-tabs > .hx-segments {
+  max-width: 100%;
+}
+// 标签按钮：图标 + 文本 + 计数/徽标；间距与换行只影响内容，不改变 .hx-btn 的按钮语义。
+.hx-tabs .hx-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.hx-tabs .hx-tab-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+// 计数/徽标是文本而非纯色点：未选中 selected+accent（5.47:1/6.36:1），
+// 选中态 surface+ink（17.74:1/14.61:1），明暗主题均 ≥ 4.5:1。
+.hx-tabs .hx-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: var(--hn-radius-pill, 999px);
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hx-tabs .hx-tab-btn.hx-primary .hx-tab-badge {
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+}
+.hx-tabs .hx-tab-close {
+  flex: none;
+  margin: 0;
+}
+// 关闭按钮位于 tablist 之外（避免 aria-required-children 违规），在标签条下方单独一行。
+.hx-tab-closers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.hx-tab-closers .hx-tab-close {
+  flex: none;
+  margin: 0;
+}

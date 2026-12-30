@@ -1,0 +1,277 @@
+/* VUNO-05：表格、列表-详情与游标分页。hx- 前缀，--hn-* 变量，明暗主题自动跟随。
+   本片放在 palette 之后、core 之前；需要压过 _core/_list 的规则均使用更高选择器优先级。 */
+
+/* ---------- HnTable：结构、固定表头与滚动容器 ---------- */
+.hx-table.hx-grid {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.hx-table.hx-grid .hx-table-viewport {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.hx-table.hx-grid.hx-table-sticky .hx-table-viewport {
+  overflow-y: auto;
+}
+.hx-table.hx-grid.hx-table-sticky .hx-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--hn-surface);
+}
+.hx-table.hx-grid.hx-table-scroll .hx-tr {
+  flex-wrap: nowrap;
+  min-width: var(--hx-table-min-width, 0px);
+}
+
+/* 操作列：固定宽度靠右；无操作列时最后的数据列恢复普通弹性列，不再被旧 :last-child 规则收窄。 */
+.hx-table.hx-grid .hx-tr > .hx-td.hx-actions {
+  flex: none;
+  width: 88px;
+  text-align: right;
+}
+.hx-table.hx-grid.hx-no-actions .hx-tr > .hx-td:last-child:not(.hx-pick-cell) {
+  flex: 1 1 0;
+  width: auto;
+}
+.hx-table.hx-grid .hx-tr > .hx-td.hx-align-left {
+  text-align: left;
+}
+.hx-table.hx-grid .hx-tr > .hx-td.hx-align-center {
+  text-align: center;
+}
+.hx-table.hx-grid .hx-tr > .hx-td.hx-align-right {
+  text-align: right;
+}
+
+/* ---------- HnTable：行激活、悬停与焦点 ---------- */
+.hx-table.hx-grid .hx-tr.hx-clickable {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .hx-table.hx-grid .hx-tr.hx-clickable:hover {
+    background: var(--hn-selected);
+  }
+}
+.hx-table.hx-grid .hx-tr.hx-active {
+  background: var(--hn-selected);
+  box-shadow: inset 3px 0 0 var(--hn-accent);
+}
+.hx-table.hx-grid .hx-tr.hx-clickable:focus-visible {
+  outline: 2px solid var(--hx-focus-color, var(--hn-accent));
+  outline-offset: -2px;
+  border-radius: var(--hn-radius-control);
+}
+
+/* ---------- HnTable：排序表头 ---------- */
+.hx-table.hx-grid .hx-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.hx-table.hx-grid .hx-sort:hover {
+  color: var(--hn-accent);
+}
+.hx-table.hx-grid .hx-sort:focus-visible {
+  outline: 2px solid var(--hx-focus-color, var(--hn-accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.hx-table.hx-grid .hx-sort-mark {
+  font-size: 11px;
+  color: var(--hn-muted);
+}
+.hx-table.hx-grid .hx-sort-active,
+.hx-table.hx-grid .hx-sort-active .hx-sort-mark {
+  color: var(--hn-accent);
+}
+
+/* ---------- HnTable：密度 ---------- */
+.hx-table.hx-grid.hx-table-dense .hx-tr {
+  padding: 6px 0;
+  gap: 8px;
+}
+.hx-table.hx-grid.hx-table-dense .hx-head {
+  padding: 8px 0;
+}
+.hx-table.hx-grid.hx-table-dense .hx-td {
+  font-size: 13px;
+}
+
+/* ---------- HnTable：加载 / 空 / 错误状态行（仍是 table > row > cell） ---------- */
+.hx-table.hx-grid .hx-state-row .hx-td.hx-empty {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+  padding: 28px 12px;
+  text-align: center;
+}
+.hx-table.hx-grid .hx-state-row .hx-state-error {
+  color: var(--hn-danger);
+}
+.hx-table.hx-grid .hx-state-retry {
+  margin: 0;
+}
+
+/* ---------- HnTable：移动端 stack 与 scroll ---------- */
+@media (max-width: 759px) {
+  .hx-table.hx-grid.hx-table-stack .hx-tr > .hx-td {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  .hx-table.hx-grid.hx-table-stack .hx-tr > .hx-td.hx-mobile-hidden {
+    display: none;
+  }
+  .hx-table.hx-grid.hx-table-stack .hx-tr > .hx-td.hx-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  /* scroll：窄屏仍是表格布局，横向滚动发生在 .hx-table-viewport 内部，页面本身不溢出。 */
+  .hx-table.hx-grid.hx-table-scroll .hx-tr {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: 10px 0;
+    gap: 12px;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-head {
+    display: flex;
+    padding: 12px 0;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-tr > .hx-td {
+    display: block;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    text-align: left;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-tr > .hx-td.hx-pick-cell {
+    display: flex;
+    flex: none;
+    align-items: center;
+    width: var(--hn-touch);
+    margin: 0;
+    text-align: center;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-tr > .hx-td.hx-actions {
+    display: block;
+    flex: none;
+    width: 88px;
+    text-align: right;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-td.hx-align-left {
+    text-align: left;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-td.hx-align-center {
+    text-align: center;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-td.hx-align-right {
+    text-align: right;
+  }
+  .hx-table.hx-grid.hx-table-scroll .hx-mobile-label {
+    display: none;
+  }
+}
+
+/* ---------- HnProTable：工具区、插槽与状态 ---------- */
+.hx-schema.hx-pro-table {
+  min-width: 0;
+}
+.hx-schema.hx-pro-table .hx-pro-search {
+  display: flex;
+  min-width: 0;
+}
+.hx-schema.hx-pro-table .hx-pro-search .hx-control {
+  width: 100%;
+  box-sizing: border-box;
+}
+.hx-pro-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+.hx-pro-tools {
+  flex-wrap: wrap;
+}
+.hx-pro-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 12px;
+  color: var(--hn-muted);
+  text-align: center;
+}
+.hx-pro-state-error .hx-pro-state-text {
+  color: var(--hn-danger);
+}
+.hx-pro-retry {
+  margin: 0;
+}
+@media (max-width: 759px) {
+  .hx-pro-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- HnPagination：游标模式（页码模式沿用 _list 规则） ---------- */
+.hx-pagination .hx-page-groups {
+  display: contents;
+}
+.hx-pagination.hx-pagination-cursor {
+  justify-content: center;
+}
+.hx-pagination.hx-pagination-cursor .hx-cursor-group {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hx-pagination.hx-pagination-cursor .hx-cursor-nav {
+  min-height: var(--hn-touch);
+  padding: 0 16px;
+}
+.hx-pagination.hx-pagination-cursor .hx-cursor-status {
+  flex: 1 1 140px;
+  min-width: 0;
+  text-align: center;
+  color: var(--hn-muted);
+}
+@media (max-width: 759px) {
+  .hx-pagination.hx-pagination-cursor .hx-cursor-group {
+    justify-content: center;
+  }
+  .hx-pagination.hx-pagination-cursor .hx-cursor-status {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .hx-pagination.hx-pagination-cursor .hx-cursor-nav {
+    flex: 1 1 0;
+  }
+}

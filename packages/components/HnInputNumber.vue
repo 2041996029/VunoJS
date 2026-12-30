@@ -1,7 +1,9 @@
 <template>
-  <view ref="root" class="hx-field"
-    ><text class="hx-label">{{ label }}</text
-    ><view class="hx-line"
+  <view ref="root" class="hx-field">
+    <text class="hx-label"
+      >{{ label }}<text v-if="required" class="hx-required" aria-hidden="true"> *</text></text
+    >
+    <view class="hx-line"
       ><button
         v-for="d in [-1, 1]"
         :key="d"
@@ -24,8 +26,12 @@
         {{ d === 1 ? "＋" : "−" }}</button
       ><input
         class="hx-control hx-num"
-        :aria-label="label"
-        :aria-invalid="!!error"
+        :class="{ 'hx-invalid': message }"
+        :aria-label="description"
+        :aria-describedby="describedBy || undefined"
+        :aria-invalid="!!message"
+        :aria-required="required ? 'true' : undefined"
+        :placeholder="placeholder"
         :value="raw"
         :disabled="disabled"
         @input="input"
@@ -33,11 +39,14 @@
         @blur="leave"
         @confirm="boundaryCommit"
         @keydown.enter="boundaryCommit" /></view
-    ><text v-if="error" class="hx-error" role="alert">{{ error }}</text></view
+    ><text v-if="message" :id="describedBy" class="hx-error" role="alert">{{ message }}</text
+    ><text v-else-if="hint" :id="describedBy" class="hx-hint">{{ hint }}</text
+    ><text v-else-if="required && !disabled" class="hx-hint" aria-hidden="true">&#160;</text></view
   >
 </template>
 <script setup lang="ts">
 import "./brand-console";
+import { useField } from "./field";
 const props = defineProps<{
   modelValue: number | null;
   label: string;
@@ -46,6 +55,11 @@ const props = defineProps<{
   min?: number;
   max?: number;
   disabled?: boolean;
+  required?: boolean;
+  resetKey?: string | number;
+  error?: string;
+  hint?: string;
+  placeholder?: string;
 }>();
 const emit = defineEmits<{
   "update:modelValue": [value: number | null];
@@ -56,9 +70,16 @@ import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { useInputBoundary } from "./input-boundary";
 import { inputText } from "./platform";
 const raw = ref(""),
-  error = ref("");
+  parseError = ref("");
 const root = ref<unknown>(null);
 const boundary = useInputBoundary({ root: () => root.value, value: () => raw.value });
+// 内部“请输入有效数字”先于外部业务 error；两者都优先于 hint，统一由 describedBy 关联错误元素。
+// 必填空值以草稿 raw 判断：有效草稿在失焦提交前 modelValue 仍是旧值，不应继续显示“不能为空”。
+const { message, description, touch, describedBy } = useField(
+  props,
+  () => parseError.value,
+  () => raw.value.trim() === "",
+);
 const low = computed(() => props.min ?? -Number.MAX_SAFE_INTEGER),
   high = computed(() => props.max ?? Number.MAX_SAFE_INTEGER);
 let lastValid = true;
@@ -70,20 +91,33 @@ function setValid(valid: boolean) {
 function isNumericDraft(text: string) {
   return !text || (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text) && Number.isFinite(+text));
 }
+/** required 时空值不可提交；disabled 时不显示必填错误，也不影响 validity 的旧行为。 */
+function missingRequired(text: string) {
+  return !!props.required && !props.disabled && !text;
+}
+function draftValid(text: string) {
+  return isNumericDraft(text) && !missingRequired(text);
+}
 watch(
   () => props.modelValue,
   (v) => {
     raw.value = v == null ? "" : String(v);
-    error.value = "";
-    setValid(true);
+    parseError.value = "";
+    setValid(draftValid(raw.value.trim()));
   },
   { immediate: true },
+);
+watch(
+  () => props.resetKey,
+  () => {
+    parseError.value = "";
+  },
 );
 function input(e: Event) {
   const text = inputText(e);
   if (boundary.late(text)) return;
   raw.value = text;
-  setValid(isNumericDraft(raw.value.trim()));
+  setValid(draftValid(raw.value.trim()));
 }
 function save(v: number | null) {
   if (props.disabled) return;
@@ -93,17 +127,17 @@ function save(v: number | null) {
       : Math.min(
           high.value,
           Math.max(low.value, +v.toFixed(Math.min(12, Math.max(0, props.precision ?? 8)))),
-        );
+  );
   raw.value = n === null ? "" : String(n);
-  error.value = "";
-  setValid(true);
+  parseError.value = "";
+  setValid(draftValid(raw.value.trim()));
   if (n !== props.modelValue) emit("update:modelValue", n);
 }
 function commit() {
   const s = raw.value.trim();
   if (!s) return save(null);
   if (!isNumericDraft(s)) {
-    error.value = "请输入有效数字";
+    parseError.value = "请输入有效数字";
     setValid(false);
     return;
   }
@@ -113,7 +147,7 @@ function syncRaw(e: Event) {
   // 失焦 / 确认时 uni H5 的最后一次 input 可能仍在 100ms 节流窗口里；读当前 DOM 草稿再提交。
   const text = boundary.readValue(e);
   raw.value = text;
-  setValid(isNumericDraft(text.trim()));
+  setValid(draftValid(text.trim()));
 }
 function boundaryCommit(e: Event) {
   if (props.disabled) return;
@@ -128,12 +162,16 @@ function leave(e: Event) {
   syncRaw(e);
   commit();
   boundary.mute();
+  touch();
 }
-/** 提交前校验草稿；不改变已提交的 modelValue，但会显示错误并更新 validity。 */
+/** 提交前校验草稿；不改变已提交的 modelValue，但会显示错误并更新 validity。required 时空值也返回 false。 */
 function validate(): boolean {
-  const valid = isNumericDraft(raw.value.trim());
-  error.value = valid ? "" : "请输入有效数字";
+  const s = raw.value.trim();
+  const missing = missingRequired(s);
+  const valid = isNumericDraft(s) && !missing;
+  parseError.value = valid || missing ? "" : "请输入有效数字";
   setValid(valid);
+  if (missing) touch();
   return valid;
 }
 let timer: ReturnType<typeof setTimeout> | undefined;

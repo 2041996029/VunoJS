@@ -88,7 +88,7 @@ assert.deepEqual(
   assert.deepEqual(diff.declaration, ["a", "b", "extraInDeclaration"]);
 }
 
-// 8) 真实源码 index.ts：13 个模块值导出，含三个动效图标数据导出。
+// 8) 真实源码 index.ts：17 个模块值导出，含三个动效图标数据导出与 4 个图标注册 API。
 const sourceText = readFileSync("packages/components/index.ts", "utf8");
 const sourceExports = collectSourceValueExports(sourceText);
 const expected = [
@@ -102,12 +102,20 @@ const expected = [
   "motionIconCatalog",
   "motionIconGroups",
   "motionIconNames",
+  "registerIconAliases",
+  "registerIcons",
+  "resetIcons",
+  "unregisterIcons",
   "useForm",
   "usePagination",
   "useTask",
 ];
-assert.deepEqual(sourceExports, expected, "index.ts 模块值导出应为 13 个（含 motionIcon* 三项）");
-assert.equal(sourceExports.length, 13);
+assert.deepEqual(
+  sourceExports,
+  expected,
+  "index.ts 模块值导出应为 17 个（含 motionIcon* 三项与 4 个图标注册 API）",
+);
+assert.equal(sourceExports.length, 17);
 
 // 9) 真实 Vue 声明：优先 dist/vue/index.d.ts，其次 vue-tsc 输出 .cache/types/index.d.ts。
 const declarationPath = ["dist/vue/index.d.ts", ".cache/types/index.d.ts"].find((path) => existsSync(path));

@@ -1,36 +1,148 @@
 <template>
-  <view class="hx-schema"
-    ><HnDynamicForm
+  <view class="hx-schema hx-pro-form">
+    <HnDynamicForm
       ref="form"
-      :fields="fields"
       v-model="values"
+      :fields="fields"
       :disabled="busy || loading || !ready"
       :show-errors="submitted"
-    /><slot /><text v-if="message" role="status">{{ message }}</text
-    ><button v-if="!ready" class="hx-btn" :disabled="loading" @click="load">
-      {{ loading ? "读取中" : "重新读取" }}</button
-    ><view v-else class="hx-space"
-      ><button class="hx-btn hx-primary" :disabled="busy" @click="send">
-        {{ busy ? "保存中" : "保存" }}</button
-      ><button class="hx-btn" :disabled="busy" @click="reset">重置</button></view
-    ></view
-  >
+      :groups="groups"
+      :columns="columns"
+      :errors="fieldErrors"
+    >
+      <template #field="scope">
+        <slot
+          name="field"
+          :field="scope.field"
+          :value="scope.value"
+          :error="scope.error"
+          :set-value="scope.setValue"
+          :flush="scope.flush"
+          :disabled="scope.disabled"
+          :readonly="scope.readonly"
+        >
+          <input
+            class="hx-control"
+            :value="slotText(scope.value)"
+            :disabled="!!scope.disabled || !!scope.readonly"
+            :readonly="!!scope.readonly"
+            :aria-label="scope.field.label"
+            @input="onSlotInput(scope, $event)"
+          />
+        </slot>
+      </template>
+    </HnDynamicForm>
+    <slot />
+    <slot name="summary" />
+    <text
+      v-if="message"
+      class="hx-form-message"
+      :class="{ 'hx-form-message-error': messageIsError }"
+      role="status"
+      >{{ message }}</text
+    >
+    <button v-if="!ready" class="hx-btn" :disabled="loading" @click="load">{{
+      loading ? loadingLabel : readLabel
+    }}</button>
+    <view v-else class="hx-space hx-form-actions">
+      <button class="hx-btn hx-primary" :disabled="busy" @click="send">{{
+        busy ? savingLabel : submitLabel
+      }}</button>
+      <button v-if="!hideReset" class="hx-btn" :disabled="busy" @click="reset">{{
+        resetLabel
+      }}</button>
+      <button
+        v-if="showCancelButton"
+        class="hx-btn hx-form-cancel"
+        :disabled="busy || loading"
+        @click="cancel"
+        >{{ cancelLabel }}</button
+      >
+      <slot
+        name="actions"
+        :busy="busy"
+        :loading="loading"
+        :ready="ready"
+        :submit="send"
+        :reset="reset"
+        :reload="load"
+        :cancel="cancel"
+      />
+    </view>
+  </view>
 </template>
 <script setup lang="ts">
 import "./brand-console";
-const props = defineProps<{
-  fields: FieldSpec[];
-  read: () => Promise<RecordValues>;
-  save: (data: RecordValues) => Promise<void>;
-  validate?: (data: RecordValues) => Promise<string>;
-  /** 记录身份；变化时作废进行中的读取/校验/保存并重新载入。 */
-  recordKey?: string | number;
-}>();
 import HnDynamicForm from "./HnDynamicForm.vue";
-import { ref, onMounted, onBeforeUnmount, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useForm } from "./form";
-import { problems, shown, type RecordValues, type FieldSpec } from "./schema";
 import { useTask } from "./task";
+import { inputText } from "./platform";
+import {
+  cloneRecord,
+  materializeDefaults,
+  problems,
+  sameFieldValue,
+  shown,
+  type FieldSpec,
+  type FieldValue,
+  type FormGroupSpec,
+  type ProFormSave,
+  type RecordValues,
+  type ValidationResult,
+} from "./schema";
+
+const props = withDefaults(
+  defineProps<{
+    fields: FieldSpec[];
+    read: () => Promise<RecordValues>;
+    save: ProFormSave;
+    /** 表单级异步校验；返回字符串（旧）或 `{ message?, fields? }` 回填字段错误。 */
+    validate?: (data: RecordValues) => Promise<ValidationResult> | ValidationResult;
+    /** 记录身份；变化时作废进行中的读取/校验/保存并重新载入。 */
+    recordKey?: string | number;
+    groups?: FormGroupSpec[];
+    columns?: number;
+    /** 宿主提供的字段级错误（如服务端校验）；用户修改对应字段后自动清除该字段提示。 */
+    serverErrors?: Record<string, string>;
+    submitLabel?: string;
+    savingLabel?: string;
+    resetLabel?: string;
+    loadingLabel?: string;
+    readLabel?: string;
+    cancelLabel?: string;
+    hideReset?: boolean;
+    /** 显示取消按钮并发出 cancel 事件（不修改草稿，由宿主决定后续动作）。 */
+    cancelable?: boolean;
+    /** cancelable 的别名。 */
+    showCancel?: boolean;
+  }>(),
+  {
+    submitLabel: "保存",
+    savingLabel: "保存中",
+    resetLabel: "重置",
+    loadingLabel: "读取中",
+    readLabel: "重新读取",
+    cancelLabel: "取消",
+    hideReset: false,
+    cancelable: false,
+    showCancel: false,
+    columns: 1,
+  },
+);
+const emit = defineEmits<{ cancel: [] }>();
+
+type SlotScope = {
+  field: FieldSpec;
+  value: FieldValue;
+  error: string;
+  setValue: (value: FieldValue) => void;
+  flush: () => void;
+  disabled: boolean;
+  readonly: boolean;
+};
+type Issue = { message: string; fields: Record<string, string> };
+
 const task = useTask();
 const { values, busy, begin, reset: resetValues, submit } = useForm<RecordValues>({}, (v) =>
   problems(props.fields, v),
@@ -40,25 +152,55 @@ const loading = ref(false),
   message = ref(""),
   submitted = ref(false),
   form = ref<{ flush?: () => void } | null>(null);
+// 服务端错误分两层：serverErrors 是宿主回填；internalErrors 来自 validate 返回值或 save 抛出的结构化错误。
+// 用户修改字段后按字段清除；重置/重读时重新同步宿主错误并清空内部错误。
+const externalErrors = ref<Record<string, string>>({});
+const internalErrors = ref<Record<string, string>>({});
+const fieldErrors = computed<Record<string, string>>(() => ({
+  ...externalErrors.value,
+  ...internalErrors.value,
+}));
+const showCancelButton = computed(() => !!(props.cancelable || props.showCancel));
+const messageIsError = computed(() => !!message.value && message.value !== "已保存并回读");
 const SAVE_TIMEOUT_MESSAGE = "保存超时，结果待确认；草稿已保留";
 const RULES_CHANGED_INVALID = "校验规则已更新，草稿已保留，请补全后重试";
 const RULES_CHANGED_VALID = "校验规则已更新，草稿已保留，请重新保存";
 const RECHECK_INVALID = "保存前校验未通过，草稿已保留，请补全后重试";
+const DEFAULT_FIELD_MESSAGE = "请检查标出的字段";
+
 type Context = {
   key: string | number | undefined;
   read: () => Promise<RecordValues>;
-  validate?: (data: RecordValues) => Promise<string>;
-  save: (data: RecordValues) => Promise<void>;
+  validate?: (data: RecordValues) => Promise<ValidationResult> | ValidationResult;
+  save: ProFormSave;
 };
 type RuleField = {
   key: string;
   label: string;
   group: string;
   required: boolean;
-  when: readonly [string, string] | null;
+  type: string;
+  when: string | null;
   validate: FieldSpec["validate"] | null;
 };
 type RuleSnapshot = RuleField[];
+
+function validateText(fn: unknown) {
+  if (typeof fn !== "function") return "";
+  try {
+    return Function.prototype.toString.call(fn);
+  } catch {
+    return "";
+  }
+}
+// when 快照：对象用字段+值序列化，谓词用函数源码；等价重建（新对象/新函数但内容相同）不算规则变化。
+function whenKey(field: FieldSpec): string | null {
+  const when = field.when;
+  if (!when) return null;
+  if (typeof when === "function") return "fn:" + validateText(when);
+  const equals = Array.isArray(when.equals) ? [...when.equals] : when.equals;
+  return "eq:" + when.field + ":" + JSON.stringify(equals);
+}
 // 只记录当前真正显示的字段及其校验规则；隐藏的条件字段不参与本次操作代次。
 function ruleSnapshot(fields: FieldSpec[], data: RecordValues): RuleSnapshot {
   return shown(fields, data).map((field) => ({
@@ -66,17 +208,10 @@ function ruleSnapshot(fields: FieldSpec[], data: RecordValues): RuleSnapshot {
     label: field.label,
     group: field.group ?? "",
     required: !!field.required,
-    when: field.when ? ([field.when.field, field.when.equals] as const) : null,
+    type: field.type ?? "text",
+    when: whenKey(field),
     validate: field.validate ?? null,
   }));
-}
-function validateText(fn: FieldSpec["validate"] | null) {
-  if (!fn) return "";
-  try {
-    return Function.prototype.toString.call(fn);
-  } catch {
-    return "";
-  }
 }
 // 语义比较：父组件重建等价的 fields 数组（新对象、新数组，甚至内容相同的新校验函数）不算规则变化。
 function sameRules(a: RuleSnapshot, b: RuleSnapshot) {
@@ -88,11 +223,8 @@ function sameRules(a: RuleSnapshot, b: RuleSnapshot) {
       field.label === other.label &&
       field.group === other.group &&
       field.required === other.required &&
-      (field.when === other.when ||
-        (field.when !== null &&
-          other.when !== null &&
-          field.when[0] === other.when[0] &&
-          field.when[1] === other.when[1])) &&
+      field.type === other.type &&
+      field.when === other.when &&
       (field.validate === other.validate ||
         (field.validate !== null &&
           other.validate !== null &&
@@ -103,8 +235,62 @@ function sameRules(a: RuleSnapshot, b: RuleSnapshot) {
 function hasProblems(fields: FieldSpec[], data: RecordValues) {
   return Object.values(problems(fields, data)).some(Boolean);
 }
+function parseValidation(raw: unknown): Issue {
+  if (typeof raw === "string") return { message: raw, fields: {} };
+  if (raw && typeof raw === "object") {
+    const value = raw as { message?: unknown; fields?: unknown };
+    const fields: Record<string, string> = {};
+    if (value.fields && typeof value.fields === "object") {
+      for (const [key, item] of Object.entries(value.fields as Record<string, unknown>)) {
+        if (typeof item === "string" && item) fields[key] = item;
+      }
+    }
+    const text = typeof value.message === "string" ? value.message : "";
+    if (text || Object.keys(fields).length) {
+      return { message: text || DEFAULT_FIELD_MESSAGE, fields };
+    }
+  }
+  return { message: "", fields: {} };
+}
+// save 抛出 `{ fields }` 时回填字段错误；普通 Error 保持旧文案与行为。
+function failureFields(error: unknown): Record<string, string> | null {
+  if (!error || typeof error !== "object") return null;
+  const value = (error as { fields?: unknown }).fields;
+  if (!value || typeof value !== "object") return null;
+  const fields: Record<string, string> = {};
+  for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof item === "string" && item) fields[key] = item;
+  }
+  return Object.keys(fields).length ? fields : null;
+}
 let revision = 0;
 let disposed = false;
+// 最近一次已知字段值：用于识别“用户改了哪个字段”，只清除该字段的服务端/回填错误。
+let lastValues: RecordValues = cloneRecord(values.value);
+function applyBaseline(data: RecordValues) {
+  begin(data);
+  lastValues = cloneRecord(values.value);
+}
+watch(
+  () => values.value,
+  (next) => {
+    const previous = lastValues;
+    lastValues = cloneRecord(next);
+    for (const key of Object.keys({ ...previous, ...next })) {
+      if (sameFieldValue(previous[key], next[key])) continue;
+      if (Object.hasOwn(externalErrors.value, key)) delete externalErrors.value[key];
+      if (Object.hasOwn(internalErrors.value, key)) delete internalErrors.value[key];
+    }
+  },
+  { deep: true },
+);
+watch(
+  () => props.serverErrors,
+  (next) => {
+    externalErrors.value = { ...(next || {}) };
+  },
+  { deep: true, immediate: true },
+);
 function currentContext(): Context {
   return { key: props.recordKey, read: props.read, validate: props.validate, save: props.save };
 }
@@ -135,8 +321,24 @@ function waitIdle() {
 function reset() {
   if (busy.value || loading.value) return;
   resetValues();
+  lastValues = cloneRecord(values.value);
   submitted.value = false;
+  internalErrors.value = {};
+  externalErrors.value = { ...(props.serverErrors || {}) };
   if (message.value !== SAVE_TIMEOUT_MESSAGE) message.value = "";
+}
+function cancel() {
+  if (busy.value || loading.value) return;
+  emit("cancel");
+}
+function slotText(value: unknown) {
+  if (value == null) return "";
+  if (Array.isArray(value)) return value.join(",");
+  return String(value);
+}
+function onSlotInput(scope: SlotScope, event: Event) {
+  if (!scope || scope.disabled || scope.readonly) return;
+  scope.setValue(inputText(event));
 }
 onBeforeUnmount(() => {
   disposed = true;
@@ -185,10 +387,12 @@ async function load() {
       if (token === revision) loading.value = false;
       return;
     }
-    begin(result.value);
+    applyBaseline(materializeDefaults(props.fields, result.value));
     ready.value = true;
     message.value = "";
     submitted.value = false;
+    internalErrors.value = {};
+    externalErrors.value = { ...(props.serverErrors || {}) };
   } else if (result.status === "timeout") {
     message.value = "读取超时，请重试";
   } else if (result.status === "failure") {
@@ -202,39 +406,48 @@ async function send() {
   form.value?.flush?.();
   submitted.value = true;
   message.value = "";
+  internalErrors.value = {};
   const token = ++revision;
   const context = currentContext();
-  const ok = await submit(async (data) => {
+  const ok = await submit(async (snapshot) => {
+    const data = materializeDefaults(props.fields, snapshot);
     // 操作开始时取样有效字段与规则签名；异步校验完成后、save 前按当前规则复核。
     const rules = ruleSnapshot(props.fields, data);
     const result = await task.run(async () => {
-      const issue = await context.validate?.(data);
-      if (!stillActive(token, context)) return "";
+      const raw = await context.validate?.(data);
+      if (!stillActive(token, context)) return { message: "", fields: {} };
+      const issue = parseValidation(raw);
       const rulesChanged = !sameRules(rules, ruleSnapshot(props.fields, data));
       if (rulesChanged) {
-        if (hasProblems(props.fields, data)) return RULES_CHANGED_INVALID;
-        if (!issue) return RULES_CHANGED_VALID;
+        if (hasProblems(props.fields, data)) return { message: RULES_CHANGED_INVALID, fields: {} };
+        if (!issue.message && !Object.keys(issue.fields).length) {
+          return { message: RULES_CHANGED_VALID, fields: {} };
+        }
         return issue;
       }
-      if (issue) return issue;
+      if (issue.message || Object.keys(issue.fields).length) return issue;
       // 校验函数可能只改了闭包状态而源码未变：即使签名相同，save 前仍按当前规则复核一次。
-      if (hasProblems(props.fields, data)) return RECHECK_INVALID;
-      if (!stillActive(token, context)) return "";
+      if (hasProblems(props.fields, data)) return { message: RECHECK_INVALID, fields: {} };
+      if (!stillActive(token, context)) return { message: "", fields: {} };
       await context.save(data);
-      return "";
+      return { message: "", fields: {} };
     });
     if (!stillActive(token, context)) return;
     if (result.status === "success") {
-      message.value = result.value;
+      internalErrors.value = { ...result.value.fields };
+      message.value = result.value.message;
       return;
     }
     if (result.status === "timeout") {
       // 令仍挂起的校验在恢复后失效；此时写请求可能已经发出，必须由宿主幂等/版本校验。
       revision++;
+      internalErrors.value = {};
       message.value = SAVE_TIMEOUT_MESSAGE;
       return;
     }
     if (result.status === "failure") {
+      const fields = failureFields(result.error);
+      if (fields) internalErrors.value = fields;
       message.value = "保存失败，草稿已保留";
       return;
     }
@@ -256,10 +469,12 @@ async function readBack(token: number, context: Context) {
   }
   loading.value = false;
   if (result.status === "success") {
-    begin(result.value);
+    applyBaseline(materializeDefaults(props.fields, result.value));
     ready.value = true;
     message.value = "已保存并回读";
     submitted.value = false;
+    internalErrors.value = {};
+    externalErrors.value = { ...(props.serverErrors || {}) };
   } else if (result.status === "timeout") {
     message.value = "读取超时，请重试";
   } else if (result.status === "failure") {

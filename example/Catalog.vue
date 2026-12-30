@@ -85,7 +85,9 @@
             <view v-if="!api">
               <view class="cat-note">先在应用入口引入 PACKAGE_STYLE</view>
               <view v-if="message" class="cat-message" role="status">{{ message }}</view>
-              <text class="cat-code" user-select selectable>{{ entry.code }}</text>
+              <!-- 用 view 而非 text：uni H5 的 text 会把源码里的 \n 转义还原成换行，
+                   导致含 `.join("\\n")` 的示例代码显示与复制不一致。 -->
+              <view class="cat-code" user-select selectable>{{ entry.code }}</view>
             </view>
             <view v-else class="cat-contract">
               <view class="cat-subhead">属性</view>

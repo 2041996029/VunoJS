@@ -1,0 +1,406 @@
+// VUNO-07 浮层契约补充样式（hx- 前缀 / --hn-* 变量）。
+// 尺寸/位置/Toast 选择器带足上下文，不依赖加载顺序。层级规则里 `.hx-shade`（Dialog 等）保持
+// (0,1,0)，宿主用 class 提高 z-index（如 audit-overlay 的 .hx-root .z-high）时仍能覆盖；
+// 抽屉单独用 `.hx-shade.hx-drawer` 覆盖基础层。样式入口应把本分片放在 core/navigation/feedback
+// 之后，这样宿主覆盖 --hn-z-* 也立即生效（未后置时默认值仍与旧值兼容）。
+// 说明：uni 只复制 .vue/.ts，本分片不进入微信包；微信端由既有 _core/_navigation/feedback 规则负责。
+.hx-root {
+  // 层级 token：模态层默认 drawer < dialog，但 bindOverlay 会按打开顺序把后开的层抬到更高；
+  // 下拉/浮层与 Toast 始终高于模态层，Loading 介于两者之间。
+  --hn-z-drawer: 1090;
+  --hn-z-dialog: 1100;
+  --hn-z-loading: 1200;
+  --hn-z-dropdown: 1250;
+  --hn-z-toast: 1300;
+  --hn-dialog-sm: 320px;
+  --hn-dialog-md: 400px;
+  --hn-dialog-lg: 560px;
+  --hn-dialog-wide: 840px;
+  --hn-drawer-sm: 320px;
+  --hn-drawer-md: 420px;
+  --hn-drawer-lg: 560px;
+  --hn-drawer-bottom: 640px;
+  --hn-toast-top: 18px;
+  --hn-toast-bottom: 24px;
+  --hn-toast-side: 12px;
+}
+
+// ---------------------------------------------------------------- 层级
+.hx-shade {
+  z-index: var(--hn-z-dialog, 1100);
+}
+.hx-shade.hx-drawer {
+  z-index: var(--hn-z-drawer, 1090);
+}
+.hx-loading-mask {
+  z-index: var(--hn-z-loading, 1200);
+}
+.hx-float,
+.hx-tour,
+.hx-notices {
+  z-index: var(--hn-z-dropdown, 1250);
+}
+.hx-toast {
+  z-index: var(--hn-z-toast, 1300);
+}
+
+// ---------------------------------------------------------------- HnDialog
+.hx-pane.hx-dialog-pane {
+  position: relative;
+  min-width: 0;
+}
+.hx-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-dialog-head .hx-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+// 给右上角关闭按钮留出位置，长标题换行时不与按钮重叠。
+.hx-dialog-head.hx-dialog-head-close {
+  padding-right: 34px;
+}
+.hx-inline.hx-dismiss.hx-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+}
+.hx-pane.hx-dialog-sm {
+  max-width: var(--hn-dialog-sm, 320px);
+}
+.hx-pane.hx-dialog-md {
+  max-width: var(--hn-dialog-md, 400px);
+}
+.hx-pane.hx-dialog-lg {
+  max-width: var(--hn-dialog-lg, 560px);
+}
+.hx-pane.hx-dialog-wide {
+  max-width: var(--hn-dialog-wide, 840px);
+}
+.hx-dialog-pane.hx-dialog-fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+// 全屏时只滚动正文，标题、错误与操作栏固定可见。
+.hx-dialog-fullscreen .hx-message {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 12px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.hx-dialog-fullscreen > .hx-actions,
+.hx-dialog-fullscreen > .hx-dialog-footer,
+.hx-dialog-fullscreen > .hx-dialog-error,
+.hx-dialog-fullscreen > .hx-dialog-head {
+  flex: none;
+}
+.hx-error.hx-dialog-error {
+  display: block;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--hn-danger);
+  border-radius: var(--hn-radius-control);
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+  line-height: 1.5;
+}
+.hx-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--hn-line);
+  padding-top: 16px;
+}
+.hx-dialog-footer .hx-btn {
+  min-width: 82px;
+}
+
+// ---------------------------------------------------------------- HnDrawer
+.hx-drawer-sheet.hx-drawer-sm {
+  --hx-drawer-w: var(--hn-drawer-sm, 320px);
+}
+.hx-drawer-sheet.hx-drawer-md {
+  --hx-drawer-w: var(--hn-drawer-md, 420px);
+}
+.hx-drawer-sheet.hx-drawer-lg {
+  --hx-drawer-w: var(--hn-drawer-lg, 560px);
+}
+.hx-drawer-sheet.hx-drawer-full {
+  --hx-drawer-w: 100vw;
+}
+.hx-shade.hx-drawer .hx-drawer-sheet.hx-drawer-full {
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+}
+.hx-shade.hx-drawer .hx-drawer-sheet {
+  width: min(var(--hx-drawer-w, var(--hn-drawer-md, 420px)), 100vw);
+  max-width: 100vw;
+  min-width: 0;
+}
+.hx-shade.hx-drawer-bottom .hx-drawer-sheet {
+  width: min(var(--hx-drawer-w, var(--hn-drawer-bottom, 640px)), 100vw);
+  max-width: 100vw;
+}
+.hx-drawer-head .hx-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-drawer-body {
+  flex: 1 1 auto;
+}
+// 有 footer 时正文不再重复叠加底部安全区，footer 自身承担安全区。
+.hx-drawer-sheet.hx-has-footer .hx-drawer-body {
+  padding-bottom: 16px;
+}
+.hx-drawer-footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hn-line);
+  background: var(--hn-surface);
+}
+.hx-drawer-footer .hx-btn {
+  min-width: 82px;
+}
+@media (max-width: 759px) {
+  // 移动端侧边抽屉全宽、全高；底部抽屉全宽并占满视口高度。
+  .hx-shade.hx-drawer .hx-drawer-sheet {
+    width: 100vw;
+    max-width: 100vw;
+    border-radius: 0;
+  }
+  .hx-shade.hx-drawer-bottom .hx-drawer-sheet {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100%;
+    max-height: 100%;
+  }
+  .hx-drawer-footer {
+    padding-inline: 16px;
+  }
+}
+
+// ---------------------------------------------------------------- HnPopconfirm
+.hx-float.hx-popconfirm {
+  width: min(340px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: min(80vh, 560px);
+  padding: 16px;
+  gap: 10px;
+  z-index: var(--hn-z-dropdown, 1250);
+}
+.hx-popconfirm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-popconfirm-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--hn-selected);
+  color: var(--hn-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hx-popconfirm-danger .hx-popconfirm-indicator {
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+}
+.hx-popconfirm-head .hx-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-popconfirm-message {
+  color: var(--hn-ink);
+  overflow-wrap: anywhere;
+}
+.hx-popconfirm-desc {
+  color: var(--hn-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.hx-popconfirm-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--hn-ink);
+}
+.hx-popconfirm-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--hn-radius-control);
+  background: var(--hn-field);
+}
+.hx-popconfirm-node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.hx-popconfirm-node-label {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.hx-popconfirm-node-detail {
+  color: var(--hn-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.hx-popconfirm-impact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--hn-warning);
+  border-radius: var(--hn-radius-control);
+  background: var(--hn-sand);
+  color: var(--hn-ink);
+}
+.hx-popconfirm-impact-title {
+  color: var(--hn-warning);
+  font-size: 12px;
+  font-weight: 650;
+}
+.hx-popconfirm-impact-text {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.hx-popconfirm-impact-danger {
+  border-left-color: var(--hn-danger);
+  background: var(--hn-rose);
+}
+.hx-popconfirm-impact-danger .hx-popconfirm-impact-title {
+  color: var(--hn-danger);
+}
+.hx-error.hx-popconfirm-error {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--hn-radius-control);
+  background: var(--hn-rose);
+  color: var(--hn-danger);
+  line-height: 1.5;
+}
+.hx-popconfirm-actions {
+  gap: 8px;
+  margin-top: 2px;
+}
+.hx-popconfirm-actions .hx-btn {
+  min-width: 76px;
+}
+// 危险确认：实心 danger 底 + 表面色文字（明暗主题都保持对比度）；禁用时回落到通用禁用态。
+.hx-popconfirm .hx-btn.hx-destructive:not([disabled]) {
+  background: var(--hn-danger);
+  border-color: transparent;
+  color: var(--hn-surface);
+}
+
+// ---------------------------------------------------------------- HnToast
+// 位置规则都用 .hx-toast.hx-toast-* 双类，避免被 feedback.scss 的 `.hx-toast` / 移动端 `.hx-toast` 覆盖。
+.hx-toast.hx-toast-top,
+.hx-toast.hx-toast-top-left,
+.hx-toast.hx-toast-top-right {
+  top: calc(var(--hn-toast-top, 18px) + var(--hx-toast-shift, 0px) + env(safe-area-inset-top));
+}
+.hx-toast.hx-toast-bottom,
+.hx-toast.hx-toast-bottom-left,
+.hx-toast.hx-toast-bottom-right {
+  top: auto;
+  bottom: calc(
+    var(--hn-toast-bottom, 24px) + var(--hx-toast-shift, 0px) + env(safe-area-inset-bottom)
+  );
+}
+.hx-toast.hx-toast-top-left,
+.hx-toast.hx-toast-bottom-left {
+  left: calc(var(--hn-toast-side, 12px) + env(safe-area-inset-left));
+  right: auto;
+  transform: none;
+}
+.hx-toast.hx-toast-top-right,
+.hx-toast.hx-toast-bottom-right {
+  right: calc(var(--hn-toast-side, 12px) + env(safe-area-inset-right));
+  left: auto;
+  transform: none;
+}
+.hx-toast.hx-toast-top-left,
+.hx-toast.hx-toast-top-right,
+.hx-toast.hx-toast-bottom-left,
+.hx-toast.hx-toast-bottom-right {
+  max-width: min(420px, calc(100vw - 24px));
+}
+.hx-toast-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hx-toast-warning .hx-toast-symbol {
+  background: var(--hn-sand);
+  color: var(--hn-warning);
+}
+// 根节点不拦截点击（保持旧行为）；只有操作按钮可交互并进入 Tab 顺序。
+.hx-toast-action {
+  flex: none;
+  pointer-events: auto;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--hn-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hx-toast-action:focus-visible {
+  outline: 2px solid var(--hx-focus-color, var(--hn-accent));
+  outline-offset: 2px;
+}
+@media (max-width: 759px) {
+  // 保持旧移动端安全距离；底部/角落位置使用较紧凑的边距。
+  .hx-toast.hx-toast-top,
+  .hx-toast.hx-toast-top-left,
+  .hx-toast.hx-toast-top-right {
+    top: calc(52px + var(--hx-toast-shift, 0px) + env(safe-area-inset-top));
+  }
+  .hx-toast.hx-toast-bottom,
+  .hx-toast.hx-toast-bottom-left,
+  .hx-toast.hx-toast-bottom-right {
+    top: auto;
+    bottom: calc(20px + var(--hx-toast-shift, 0px) + env(safe-area-inset-bottom));
+  }
+  .hx-dialog-pane.hx-dialog-fullscreen {
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  }
+}

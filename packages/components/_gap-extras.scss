@@ -1,0 +1,235 @@
+// VUNO-13 / VUNO-17 / VUNO-18 新增样式：HnUpload 原生选择器、HnCopyButton、HnCodeBlock。
+// 只使用 hx- 前缀与 --hn-* / --hx-* 变量；暗色跟随 hx-root.hx-dark，390 窄屏随容器折行。
+
+// ---------------------------------------------------------------- HnUpload
+.hx-upload {
+  position: relative;
+}
+// H5 原生 <input type="file">：视觉隐藏但仍由按钮触发，不进入 Tab 顺序与可访问树（按钮提供可访问名称）。
+.hx-upload-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.hx-upload-pick,
+.hx-upload-start {
+  align-self: flex-start;
+  flex: none;
+}
+.hx-upload-hint {
+  max-width: 100%;
+}
+
+// ---------------------------------------------------------------- 视觉隐藏（读屏可读）
+.hx-copy-live,
+.hx-code-live,
+.hx-code-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------- HnCopyButton
+.hx-copy {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.hx-copy-btn {
+  flex: none;
+}
+.hx-copy-done {
+  color: var(--hn-success);
+  border-color: var(--hn-success);
+}
+.hx-copy-error {
+  flex-basis: 100%;
+  min-width: 0;
+  max-width: 420px;
+}
+.hx-copy-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-basis: 100%;
+  width: min(100%, 420px);
+  min-width: 0;
+}
+.hx-copy-manual-hint {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--hn-muted);
+  overflow-wrap: anywhere;
+}
+.hx-copy-area {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--hn-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.hx-copy-area:focus-visible {
+  outline: 2px solid var(--hx-focus-color, var(--hn-accent));
+  outline-offset: -2px;
+}
+
+// ---------------------------------------------------------------- HnCodeBlock
+.hx-code {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.hx-code-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.hx-code-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hn-ink);
+  overflow-wrap: anywhere;
+}
+.hx-code-lang {
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--hn-muted);
+  background: var(--hn-field);
+  border: 1px solid var(--hn-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.hx-code-copy {
+  margin-left: auto;
+  flex: none;
+  font-size: 13px;
+  padding: 0 12px;
+}
+.hx-code-copied {
+  color: var(--hn-success);
+  border-color: var(--hn-success);
+}
+.hx-code-scroll {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--hn-field);
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-radius-control);
+  color: var(--hn-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.hx-code-scroll:focus-visible {
+  outline: 2px solid var(--hx-focus-color, var(--hn-accent));
+  outline-offset: -2px;
+}
+.hx-code-body {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding: 12px 14px;
+}
+.hx-code-body .hx-code-text {
+  display: block;
+  white-space: pre;
+}
+.hx-code-lines {
+  width: max-content;
+  min-width: 100%;
+  padding: 8px 0;
+}
+.hx-code-line {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 0 14px 0 8px;
+}
+.hx-code-mark {
+  flex: none;
+  width: 2ch;
+  text-align: center;
+  font-weight: 700;
+  color: var(--hn-muted);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hx-code-text {
+  white-space: pre;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--hn-ink);
+}
+.hx-code-line .hx-code-text {
+  flex: none;
+}
+// 差异行同时用符号、底色与左侧色条区分（不只靠颜色）。
+.hx-code-line-add {
+  background: var(--hn-mint);
+  box-shadow: inset 3px 0 0 var(--hn-success);
+}
+.hx-code-line-add .hx-code-mark {
+  color: var(--hn-success);
+}
+.hx-code-line-remove {
+  background: var(--hn-rose);
+  box-shadow: inset 3px 0 0 var(--hn-danger);
+}
+.hx-code-line-remove .hx-code-mark {
+  color: var(--hn-danger);
+}
+.hx-code-error {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 759px) {
+  .hx-code-scroll {
+    max-height: 300px;
+    font-size: 12.5px;
+  }
+  .hx-code-text {
+    font-size: 12.5px;
+  }
+  .hx-code-head {
+    align-items: flex-start;
+  }
+}

@@ -78,6 +78,7 @@ export { default as HnCascader } from "./HnCascader.vue";
 export { default as HnTreeSelect } from "./HnTreeSelect.vue";
 export { default as HnSearchSelect } from "./HnSearchSelect.vue";
 export { default as HnDynamicForm } from "./HnDynamicForm.vue";
+export { default as HnRepeatable } from "./HnRepeatable.vue";
 export { default as HnTransfer } from "./HnTransfer.vue";
 export { default as HnProTable } from "./HnProTable.vue";
 export { default as HnProForm } from "./HnProForm.vue";
@@ -127,6 +128,46 @@ export { default as HnJellyCube } from "./HnJellyCube.vue";
 export { default as HnHueOrbit } from "./HnHueOrbit.vue";
 export { default as HnMergeDrops } from "./HnMergeDrops.vue";
 export { default as HnRipplePad } from "./HnRipplePad.vue";
+export { default as HnSparkline } from "./HnSparkline.vue";
+export { default as HnAreaChart } from "./HnAreaChart.vue";
+export { default as HnDonut } from "./HnDonut.vue";
+export { default as HnBarRank } from "./HnBarRank.vue";
+export { default as HnCodeBlock } from "./HnCodeBlock.vue";
+export { default as HnCopyButton } from "./HnCopyButton.vue";
+export {
+  registerIcons,
+  registerIconAliases,
+  unregisterIcons,
+  resetIcons,
+} from "./icon-registry";
+export type { IconNameInput } from "./icon-registry";
+export type {
+  FieldSpec,
+  FieldValue,
+  FieldOption,
+  FieldType,
+  FieldValidate,
+  FieldWhen,
+  FormGroupSpec,
+  ValidationResult,
+  ProFormRead,
+  ProFormSave,
+  ProFormValidate,
+  FormSerialize,
+  RecordValues,
+  Row,
+  LocalFile,
+  UploadItem,
+} from "./schema";
+export type {
+  HnSelectValue,
+  HnSelectOption,
+  HnSelectProps,
+  HnSelectComponent,
+  HnDatePreset,
+  HnDatePickerProps,
+  HnDatePickerComponent,
+} from "./contracts";
 export { chinaRegions } from "./china-regions";
 export { iconCatalog } from "./icons";
 export { iconGroups } from "./icons";

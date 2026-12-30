@@ -115,5 +115,12 @@
   "HnJellyCube": "hn-jelly-cube",
   "HnHueOrbit": "hn-hue-orbit",
   "HnMergeDrops": "hn-merge-drops",
-  "HnRipplePad": "hn-ripple-pad"
+  "HnRipplePad": "hn-ripple-pad",
+  "HnSparkline": "hn-sparkline",
+  "HnAreaChart": "hn-area-chart",
+  "HnDonut": "hn-donut",
+  "HnBarRank": "hn-bar-rank",
+  "HnCodeBlock": "hn-code-block",
+  "HnCopyButton": "hn-copy-button",
+  "HnRepeatable": "hn-repeatable"
 }

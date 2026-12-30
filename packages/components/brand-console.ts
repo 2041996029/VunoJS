@@ -4,8 +4,9 @@
 // 只依赖全局 console，不依赖 Vue、DOM 或浏览器 API；SSR、Node、微信小程序中均可安全执行。
 // 每个模块实例只执行一次（由模块缓存保证）；不使用会破坏重复加载的全局标志。
 import "./usage-report";
+import { isConsoleLogEnabled } from "./usage-report";
 
-const BRAND_MESSAGE = "VunoJS v1.2.1 · 官网：VunoJS.com";
+const BRAND_MESSAGE = "VunoJS v1.3.0 · 官网：VunoJS.com";
 
 type ConsoleLike = {
   info?: (...data: unknown[]) => void;
@@ -13,7 +14,7 @@ type ConsoleLike = {
 };
 
 try {
-  if (typeof console !== "undefined" && console) {
+  if (isConsoleLogEnabled() && typeof console !== "undefined" && console) {
     const output: ConsoleLike = console as unknown as ConsoleLike;
     if (typeof output.info === "function") {
       output.info(BRAND_MESSAGE);

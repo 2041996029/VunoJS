@@ -3,7 +3,13 @@
     <text class="hx-label"
       >{{ label }}<text v-if="required" class="hx-required" aria-hidden="true"> *</text></text
     >
-    <view class="hx-otp-slots" role="group" :aria-label="description" :style="slotStyle">
+    <view
+      class="hx-otp-slots"
+      role="group"
+      :aria-label="description"
+      :aria-describedby="describedBy || undefined"
+      :style="slotStyle"
+    >
       <input
         v-for="(char, i) in chars"
         :key="i"
@@ -11,9 +17,11 @@
         :class="{ 'hx-invalid': message }"
         :value="char"
         :aria-label="label + ' 第 ' + (i + 1) + ' 位，共 ' + len + ' 位'"
+        :aria-describedby="describedBy || undefined"
         :aria-invalid="!!message"
         :inputmode="numeric ? 'numeric' : 'text'"
         :autocomplete="i === 0 ? 'one-time-code' : 'off'"
+        :text-content-type="i === 0 ? 'one-time-code' : undefined"
         :disabled="disabled"
         @input="input(i, $event)"
         @focus="focused = i"
@@ -21,8 +29,8 @@
         @keydown="keys(i, $event)"
       />
     </view>
-    <text v-if="message" class="hx-error" role="alert">{{ message }}</text>
-    <text v-else-if="hint" class="hx-hint">{{ hint }}</text>
+    <text v-if="message" :id="describedBy" class="hx-error" role="alert">{{ message }}</text>
+    <text v-else-if="hint" :id="describedBy" class="hx-hint">{{ hint }}</text>
   </view>
 </template>
 <script setup lang="ts">
@@ -48,7 +56,7 @@ const emit = defineEmits<{
   "update:modelValue": [value: string];
   complete: [value: string];
 }>();
-const { message, description, touch } = useField(props);
+const { message, description, touch, describedBy } = useField(props);
 const len = computed(() => Math.max(1, Math.min(12, Math.trunc(Number(props.length)) || 6)));
 const chars = ref<string[]>(Array(len.value).fill(""));
 const focused = ref(-1);

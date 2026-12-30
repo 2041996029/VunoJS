@@ -1,5 +1,25 @@
 # Vuno JS 版本记录
 
+## 1.3.0（2026-12-30）
+
+> **Vuno JS 1.3.0 次版本正式版（2026-12-30 发布）**：已发布至 npm（`@vunojs-ui/vue@1.3.0`、`@vunojs-ui/uni@1.3.0`）、[GitHub Release](https://github.com/2041996029/VunoJS/releases/tag/v1.3.0)、main/标签与 [GitHub Pages](https://2041996029.github.io/VunoJS/) / 生产官网 vunojs.com。按 VUNOJS_GAP_LIST 的 VUNO-01 至 VUNO-20 补齐 VunoJS 组件侧能力：新增 7 个组件、9 个回归脚本与 9 个样式分片，组件 117→**124**、文档 **133**、模板 **8**；控制台标识更新为 `VunoJS v1.3.0 · 官网：VunoJS.com`，使用统计上报版本 `1.3.0`。LiteWAF 接入层 INT-01 至 INT-08 与 GeoIP 世界地图不在本轮范围。全部变更按兼容新增处理，无已知破坏性变更；旧 API 与默认行为保留。
+
+### 新增
+
+- **输入语义**：`HnInput` 支持 `type`（password 显隐）、`name/id/autocomplete/inputmode/autofocus/readonly`，`limit` 不再默认 64；`HnTextarea`/`HnInputNumber` 补字段态与 aria 关联；`useField` 的 label/hint/error 语义分离；`HnOtpInput` 补 `one-time-code`。
+- **复杂表单与重复行**：`FieldSpec` 类型化字段、对象 options、分组/折叠/两列、默认值/谓词/校验；`HnDynamicForm` 渲染对应控件与静态 `#field` 插槽；`HnProForm` 自定义文案/取消/actions/serverErrors/结构化校验回填；新增 `HnRepeatable`。
+- **表格与分页**：`HnTable` 列宽/对齐/排序/行点击/键盘激活/加载错误空态/固定表头/dense/stack-scroll，`showActions=false` 可关闭操作列；`HnProTable` 插槽与游标模式；`HnPagination` 游标模式。
+- **可视化**：新增离线 `HnSparkline`、`HnAreaChart`、`HnDonut`、`HnBarRank`；GeoIP 地图留在接入层。
+- **浮层/反馈/选择/壳层**：Dialog size/beforeClose/异步确认/footer/关闭按钮，Drawer size/footer，Popconfirm 富内容与异步，Toast 位置/action/queue，`--hn-z-*`；Empty/Result/Skeleton/Statistic/Progress/Descriptions/Tabs 扩展；Select/Checkbox/Radio 对象 options 与数值/布尔值，单布尔/indeterminate/checkAll，Segmented 对象 options/badge，Tag/Alert tone，Menu badge/href、Sidebar 插槽、Breadcrumb 对象项，DatePicker presets。
+- **文件/图标/代码**：`HnUpload` 可选择省略 choose 并用 H5 原生 picker（只返回元数据）；`icon-registry` 注册 API 与安全校验；`HnCodeBlock`、`HnCopyButton`。
+- **主题与开关**：公开 `--hn-*` 契约与 `.hx-compact`；控制台标识可用 meta/`__VUNOJS_CONSOLE__` 关闭（默认仍开启，使用统计开关独立）。
+- **测试与类型**：`index.ts` 导出 Field/Form/Select/Date/Upload 类型；新增 9 个 gap 回归并接入 `pnpm run verify`；组件中心新增 7 个示例。
+
+### 修复/验证
+
+- 修复 uni H5 `<text>` 还原源码 `\n` 导致的代码展示/复制不一致（组件中心 `.cat-code` 改 `view`）；重锚微信 `mp-logic` 字段；Donut 零值对比度与表单下拉可访问名；HnSkeleton/Select/DatePicker 占位类冲突；HnTable Boolean 默认值。样式预算与顺序随 9 个 `gap-*` 分片更新；账本 359 项。
+- 同版 14 项发布门槛（Windows/Linux 构建与测试、Chrome/Edge/Firefox/WebKit、微信开发者工具编译/运行、业务场景、升级回滚、官网/模板源绑定与公开源码构建）在 1.3.0 制品上通过；组件/站点基线为 124 组件 / 133 文档 / 8 模板、992 次 axe 扫描 0 违规。未覆盖实体真机、系统 WebView、读屏器、实体触控与真实后端。
+
 ## 1.2.1（2026-12-30）
 
 > **Vuno JS 1.2.1 补丁正式版（2026-12-30）**：已发布至 npm（`@vunojs-ui/vue@1.2.1`、`@vunojs-ui/uni@1.2.1`）、GitHub Release、main/标签与 GitHub Pages/生产官网。按 2026-12-29 第二轮独立审查（VunoJS-Audit-20261229-v120）整改 24 项（3 P1 / 19 P2 / 1 P3 / 1 GAP），并完成 2026-12-30 第三轮独立审查（VunoJS-Audit-20261230-v121）全部 13 项（3 P1 / 9 P2 / 1 P3）整改：统一混合浮层键盘与焦点协调、明确遥测公开后缀边界并新增加载前退出与严格模式、修复公开导出源标准构建、官网源清单比较纳入构建输入、发布门禁改为同轮结构化证据并把公开源构建列为必要门槛、补齐公开治理与依赖公告治理，以及搜索 Tab 顺序、Moments 锚点、邀请真实复制、安装命令随已发布稳定版切换、Tree 焦点与 ProTable 批量复核。保留运行时使用统计默认开启，并按公开后缀判定、`fetch` 凭据/Referrer 策略与“成功接收”口径加固；修复虚拟列表原地收缩空白、HnInputNumber 长按后首次键盘操作、HnNotification 原地修改 duration、HnYearMonthPicker 非法值、HnSwiper 非整数/NaN 索引；补齐官网搜索语义与重开定位、Moments 失败重试与复用入口、编辑模板提示、快速开始链接、支持政策、预览 noindex、账本导出、跨系统可复现构建、官网源绑定、HnTable 数据边界、浏览器门禁与发布验收。组件、公共 API 与 117 组件 / 126 文档 / 8 模板数量保持不变。

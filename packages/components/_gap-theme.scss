@@ -1,0 +1,244 @@
+/* VunoJS 主题契约（VUNO-12）：公开 --hn-* 语义 token 与 .hx-compact 密度模式。
+   本分片只新增/公开变量与密度覆盖，不修改生成主题，也不改动 src/tokens.json。
+   接入：base.scss 与 style.scss 中 @use "./gap-theme" 与 "./gap-feedback"（当前接入放在 _core.scss 之前；
+   字体规则用 .hx-root.hx-root、紧凑规则用 .hx-root.hx-compact/.hx-compact 的更高特异性，
+   因此不依赖与 _core.scss 的先后顺序）。
+   覆盖：宿主在公共 CSS 之后用同等或更高优先级选择器覆盖目标根，例如
+     .hx-root.orders { --hn-font-sans: "Segoe UI Variable", "Microsoft YaHei", sans-serif; }
+     .hx-root.orders.hx-dark { --hn-color-accent: #53dfd0; }
+   下文颜色别名全部指向生成主题变量（--hn-canvas 等），明暗主题切换时自动取对应值；
+   覆盖基础变量（--hn-surface）或别名（--hn-color-surface）均可，前者同时影响旧组件。 */
+
+// 主题契约版本：宿主可用它做兼容判断；破坏性改名时递增。
+.hx-root {
+  --hn-contract-version: 1;
+
+  // ── 字体与字号（Typography）──
+  // 字体族用途：所有 .hx-root 内文本的默认字体；默认值与 _core.scss 一致。
+  --hn-font-sans: system-ui, "Microsoft YaHei", sans-serif;
+  // 等宽字体用于令牌、ID、PEM、diff 等；默认 ui-monospace 栈。
+  --hn-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  // 字号档位映射到生成主题的 --hn-f-*；默认 12/13/14/17/20/28px。
+  --hn-font-size-xs: var(--hn-f-12, 12px);
+  --hn-font-size-sm: var(--hn-f-13, 13px);
+  --hn-font-size-md: var(--hn-f-14, 14px);
+  --hn-font-size-lg: var(--hn-f-17, 17px);
+  --hn-font-size-xl: var(--hn-f-20, 20px);
+  --hn-font-size-display: var(--hn-f-28, 28px);
+  // 字重档位；默认 400/500/600/700。
+  --hn-font-weight-regular: var(--hn-w-400, 400);
+  --hn-font-weight-medium: var(--hn-w-500, 500);
+  --hn-font-weight-semibold: var(--hn-w-600, 600);
+  --hn-font-weight-bold: var(--hn-w-700, 700);
+  // 行高：紧凑标题 / 正文（默认 1.55，同 --hn-leading）/ 长说明。
+  --hn-line-height-tight: 1.3;
+  --hn-line-height-base: var(--hn-leading, 1.55);
+  --hn-line-height-relaxed: 1.7;
+
+  // ── 颜色语义（Color）──
+  // 背景：页面画布 / 卡片与浮层 / 表单控件 / 选中与弱强调。
+  --hn-color-canvas: var(--hn-canvas);
+  --hn-color-surface: var(--hn-surface);
+  --hn-color-field: var(--hn-field);
+  --hn-color-selected: var(--hn-selected);
+  // 文本：主文本 / 次级导航文本 / 弱说明文本。
+  --hn-color-text: var(--hn-ink);
+  --hn-color-text-secondary: var(--hn-nav);
+  --hn-color-text-muted: var(--hn-muted);
+  // 边界：分隔线（弱）/ 控件与强调边界（强）。
+  --hn-color-line: var(--hn-line);
+  --hn-color-border-strong: var(--hn-edge);
+  // 主操作与焦点：主按钮底色/前景、链接与焦点环（默认取 --hn-accent）。
+  --hn-color-primary: var(--hn-ink);
+  --hn-color-on-primary: var(--hn-surface);
+  --hn-color-accent: var(--hn-accent);
+  --hn-color-accent-soft: var(--hn-selected);
+  --hn-color-focus-ring: var(--hn-accent);
+  // 状态色与对应浅底；浅/深主题由生成主题给出，均满足正文 4.5:1。
+  --hn-color-success: var(--hn-success);
+  --hn-color-success-soft: var(--hn-mint);
+  --hn-color-warning: var(--hn-warning);
+  --hn-color-warning-soft: var(--hn-sand);
+  --hn-color-danger: var(--hn-danger);
+  --hn-color-danger-soft: var(--hn-rose);
+  --hn-color-violet: var(--hn-violet);
+  --hn-color-violet-soft: var(--hn-lilac);
+  --hn-color-overlay: var(--hn-overlay);
+
+  // ── 间距（Spacing）──
+  // 4px 基准阶梯；空格、卡片内边距、面板间隙使用。
+  --hn-space-1: var(--hn-s-4, 4px);
+  --hn-space-2: var(--hn-s-8, 8px);
+  --hn-space-3: var(--hn-s-12, 12px);
+  --hn-space-4: var(--hn-s-16, 16px);
+  --hn-space-5: var(--hn-s-20, 20px);
+  --hn-space-6: var(--hn-s-24, 24px);
+  --hn-space-8: var(--hn-s-32, 32px);
+  // 语义间距：字段内部/标签与控件（form-gap）、卡片与面板分区间（section-gap）、页面留白。
+  --hn-form-gap: var(--hn-s-8, 8px);
+  --hn-section-gap: var(--hn-s-16, 16px);
+  --hn-page-gutter: var(--hn-gutter, 32px);
+
+  // ── 圆角（Radius）──
+  // 语义别名：sm=导航/小标签，md=控件，lg=卡片/面板，xl=弹层；另有胶囊圆角。
+  --hn-radius-sm: var(--hn-radius-nav, 8px);
+  --hn-radius-md: var(--hn-radius-control, 12px);
+  --hn-radius-lg: var(--hn-radius-panel, 16px);
+  --hn-radius-xl: var(--hn-radius-dialog, 20px);
+  --hn-radius-pill: 999px;
+
+  // ── 控件高度（Control height）──
+  // 默认触控目标 44px；表单控件 46px（--hn-input + 2px 边框）；sm 供紧凑工具条；compact 模式值。
+  --hn-touch-target: var(--hn-touch, 44px);
+  --hn-control-height: calc(var(--hn-input, 44px) + 2px);
+  --hn-control-height-sm: 34px;
+  --hn-control-height-compact: 36px;
+
+  // ── 阴影（Shadow）──
+  // 卡片轻抬升 / 浮层与下拉 / 弹窗（默认沿用生成主题的 dialog-shadow）。
+  --hn-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.08);
+  --hn-shadow-md: 0 8px 24px -8px rgb(15 23 42 / 0.16);
+  --hn-shadow-lg: var(--hn-dialog-shadow);
+  --hn-shadow-overlay: var(--hn-dialog-shadow);
+
+  // ── 层级（z-index）──
+  // 与现有实现对应：下拉 1000、遮罩/弹窗/抽屉 1100、加载遮罩 1200、Toast 1300。
+  // 生成主题的 --hn-z-header/--hn-z-toast 保持原值，不在此覆盖。
+  --hn-layer-dropdown: 1000;
+  --hn-layer-overlay: 1100;
+  --hn-layer-dialog: 1100;
+  --hn-layer-drawer: 1100;
+  --hn-layer-loading: 1200;
+  --hn-layer-toast: 1300;
+
+  // ── 图表色板（Chart）──
+  // 1–8 顺序取语义色，全部来自生成主题，暗色自动换值；图表网格/坐标轴使用边界与弱文本色。
+  --hn-chart-1: var(--hn-accent);
+  --hn-chart-2: var(--hn-success);
+  --hn-chart-3: var(--hn-warning);
+  --hn-chart-4: var(--hn-violet);
+  --hn-chart-5: var(--hn-danger);
+  --hn-chart-6: var(--hn-nav);
+  --hn-chart-7: var(--hn-edge);
+  --hn-chart-8: var(--hn-muted);
+  --hn-chart-grid: var(--hn-line);
+  --hn-chart-axis: var(--hn-muted);
+  --hn-chart-bg: var(--hn-surface);
+
+  // ── 动效时长（Motion）──
+  // 宿主可用它们覆盖过渡；所有组件动画仍受 prefers-reduced-motion 约束。
+  --hn-duration-fast: var(--hn-fast, 150ms);
+  --hn-duration-normal: var(--hn-normal, 200ms);
+  --hn-duration-slow: var(--hn-slow, 250ms);
+  --hn-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // ── 反馈/展示组件内部默认（可在宿主覆盖）──
+  --hn-progress-height: 8px;
+  --hn-progress-height-sm: 6px;
+  --hn-progress-track: var(--hn-line);
+  --hn-skeleton-bg: var(--hn-field);
+  --hn-skeleton-highlight: var(--hn-line);
+  --hn-skeleton-height: 18px;
+  // 表格行/表头纵向内边距，compact 模式下改小。
+  --hn-row-padding-y: 10px;
+  --hn-head-padding-y: 12px;
+}
+
+// 让字体契约真正作用于根：_core.scss 在 .hx-root 上用 font 简写写死了 system-ui/14px/1.55。
+// 这里用双类选择器提高特异性（0,2,0 > 0,1,0），与 @use 先后顺序无关；宿主可用同等或更高优先级的
+// .hx-root.xxx 覆盖，内联样式或 --hn-font-sans/--hn-font-size-md/--hn-line-height-base 同样生效。
+.hx-root.hx-root {
+  font-family: var(--hn-font-sans);
+  font-size: var(--hn-font-size-md, 14px);
+  line-height: var(--hn-line-height-base);
+}
+
+// .hx-compact 密度模式：可挂在 .hx-root 本身（.hx-root.hx-compact）或任意局部容器上。
+// 只收紧控件高度、表单/面板间距与表格行距，不改颜色与圆角，暗色与 reduced-motion 行为不变。
+// 注意：compact 下控件目标高度为 36px（小于默认 44px 触控建议）；触控优先场景不要启用。
+.hx-root.hx-compact,
+.hx-compact {
+  --hn-touch: var(--hn-control-height-compact, 36px);
+  --hn-button: var(--hn-control-height-compact, 36px);
+  --hn-input: var(--hn-control-height-sm, 34px);
+  --hn-control-height: var(--hn-control-height-compact, 36px);
+  // _core.scss 在 .hx-root 上按旧 --hn-input 求值了 --hx-control-height，局部 compact 必须显式重算。
+  --hx-control-height: var(--hn-control-height-compact, 36px);
+  --hn-form-gap: 6px;
+  --hn-section-gap: var(--hn-s-12, 12px);
+  --hn-row-padding-y: 6px;
+  --hn-head-padding-y: 8px;
+  --hn-progress-height: var(--hn-progress-height-sm, 6px);
+  --hn-skeleton-height: 12px;
+}
+
+// 桌面端与移动端的密度差异都收敛到同一组规则；移动端卡片/表格规则优先级不低于原规则。
+.hx-compact .hx-card {
+  padding: 16px;
+}
+.hx-compact .hx-panel,
+.hx-compact .hx-side-body {
+  gap: var(--hn-section-gap, 12px);
+}
+.hx-compact .hx-space,
+.hx-compact .hx-split-row {
+  gap: 6px;
+}
+.hx-compact .hx-field {
+  gap: var(--hn-form-gap, 6px);
+}
+.hx-compact .hx-actions,
+.hx-compact .hx-options {
+  gap: 6px;
+}
+.hx-compact .hx-message {
+  margin: 10px 0 16px;
+}
+.hx-compact .hx-form-actions {
+  margin-top: 8px;
+  padding-top: 10px;
+}
+.hx-compact .hx-dialog-pane > .hx-actions {
+  padding-top: 10px;
+}
+// 表格密度：已有 HnTable 行/表头与精简后的新表格共用 .hx-tr/.hx-head。
+.hx-compact .hx-tr {
+  padding: var(--hn-row-padding-y, 6px) 0;
+  gap: 10px;
+}
+.hx-compact .hx-head {
+  padding: var(--hn-head-padding-y, 8px) 0;
+}
+.hx-compact .hx-pagination {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.hx-compact .hx-tab-content {
+  padding-top: 10px;
+}
+.hx-compact .hx-tabs-leaf .hx-btn {
+  min-height: 34px;
+}
+.hx-compact .hx-empty {
+  padding: 18px 14px;
+}
+.hx-compact .hx-empty-actions {
+  margin-top: 8px;
+}
+.hx-compact .hx-result {
+  padding: 14px;
+  gap: 10px;
+}
+.hx-compact .hx-desc {
+  gap: 10px 16px;
+}
+.hx-compact .hx-desc-empty {
+  padding: 16px 8px;
+}
+.hx-compact .hx-stat {
+  gap: 0;
+}
+.hx-compact .hx-skeleton .hx-placeholder {
+  height: var(--hn-skeleton-height, 12px);
+  margin: 12px 0;
+}

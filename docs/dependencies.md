@@ -1,7 +1,7 @@
 # 依赖、锁版本与安全公告治理
 
 > 适用：公开仓库 `2041996029/VunoJS` 的依赖声明、三套锁文件（`lab/pnpm-lock.yaml`、`lab/apps/uni/package-lock.json`、`lab/apps/vue/package-lock.json`）及其上游公告。  
-> 状态：对应 **v1.2.1 正式版**（2026-12-30 发布；已发布至 npm `latest`、GitHub `v1.2.1` 与生产官网）。  
+> 状态：依赖基线沿用 **v1.2.1** 的三套锁快照；VunoJS **v1.3.0 正式版**（2026-12-30，已发布至 npm `latest`、GitHub `v1.3.0` 与生产官网）未新增依赖，沿用同一基线。  
 > 本轮检查日期：**2026-12-30（Asia/Shanghai）**。审查依据：`VunoJS-Audit-20261230-v121` 的 VUNO-SEC-002。  
 > 相关：[SECURITY.md](../SECURITY.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) · [遥测与计量口径](telemetry.md) · [行为准则](../CODE_OF_CONDUCT.md)
 
