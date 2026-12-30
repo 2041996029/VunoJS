@@ -1,7 +1,7 @@
 # 依赖、锁版本与安全公告治理
 
 > 适用：公开仓库 `2041996029/VunoJS` 的依赖声明、三套锁文件（`lab/pnpm-lock.yaml`、`lab/apps/uni/package-lock.json`、`lab/apps/vue/package-lock.json`）及其上游公告。  
-> 状态：对应 **v1.2.1 整改候选**（本地构建，未发布；最新已发布稳定版为 v1.2.0，2026-12-29）。  
+> 状态：对应 **v1.2.1 正式版**（2026-12-30 发布；已发布至 npm `latest`、GitHub `v1.2.1` 与生产官网）。  
 > 本轮检查日期：**2026-12-30（Asia/Shanghai）**。审查依据：`VunoJS-Audit-20261230-v121` 的 VUNO-SEC-002。  
 > 相关：[SECURITY.md](../SECURITY.md) · [CONTRIBUTING.md](../CONTRIBUTING.md) · [遥测与计量口径](telemetry.md) · [行为准则](../CODE_OF_CONDUCT.md)
 
@@ -26,7 +26,7 @@
 - `@vunojs-ui/vue`、`@vunojs-ui/uni` 的 tgz 清单**不包含 `node_modules`**，`dependencies` 为空，只在 `peerDependencies` 声明 `vue: ^3.4.21`；Vue、uni-app、DCloud 工具链、Vite、PostCSS 等全部由宿主工程安装。**浏览器运行时包不包含构建工具链公告，也不打包 Vue。**
 - **Vue 3.4.21 的 `@vue/server-renderer` 仅用于 SSR 渲染与编译/类型工具链**；VunoJS 的组件与发布包不调用 SSR 渲染，`@vunojs-ui/*` 自身不打包 Vue。普通浏览器客户端渲染走 DOM 的 `setAttribute` 路径，不受该 SSR 公告影响；只有宿主自行部署 Vue 3.4.21 服务端渲染时才需要按下方保留项升级。
 - lab 的 `devDependencies` 只用于构建/类型/测试；`apps/vue`、`apps/uni` 是独立 npm 宿主，用来模拟外部消费工程。uni 宿主的公告属于 DCloud 构建工具链或其自动化工具，不是 `@vunojs-ui/uni` 发布包的依赖。
-- 已核实的构建产物边界（2026-12-30，见 `evidence/deps/reachability.log`）：当前候选 `apps/uni/dist/build/h5`（49 个 JS）与 `apps/uni/dist/build/mp-weixin`（265 个 JS）中检索 `ssrRenderAttrs`、`ssrRenderDynamicAttr`、`@vue/server-renderer`、`createCoreContext`、`@intlify`、`followRedirects`、`phin` 均 **0 命中**；`lab/dist/vue` 亦 0 命中；双包 tgz 只含 `package/package.json` 一个与依赖清单相关的文件，无 `node_modules`。
+- 已核实的构建产物边界（2026-12-30，见 `evidence/deps/reachability.log`）：当前 1.2.1 `apps/uni/dist/build/h5`（49 个 JS）与 `apps/uni/dist/build/mp-weixin`（265 个 JS）中检索 `ssrRenderAttrs`、`ssrRenderDynamicAttr`、`@vue/server-renderer`、`createCoreContext`、`@intlify`、`followRedirects`、`phin` 均 **0 命中**；`lab/dist/vue` 亦 0 命中；双包 tgz 只含 `package/package.json` 一个与依赖清单相关的文件，无 `node_modules`。
 
 ## 2. 判定口径与可达性分级
 

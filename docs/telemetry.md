@@ -1,7 +1,7 @@
 # 运行时使用统计（遥测）与计量口径
 
 > 适用：`@vunojs-ui/vue`、`@vunojs-ui/uni`（Vue 3 / uni-app H5 / 微信小程序共用 `usage-report.ts` 实现）与 `vunojs-admin` 后台的“框架使用统计”。  
-> 状态：VunoJS **v1.2.0 起默认开启**；**v1.2.1 起加固**（公开后缀主机判定、`fetch` 显式请求策略、仅 2xx 成功后去重、显式主机允许清单、宿主声明的严格模式）。当前 1.2.1 为整改候选，未对外发布；线上行为以实际部署版本为准。  
+> 状态：VunoJS **v1.2.0 起默认开启**；**v1.2.1 起加固**（公开后缀主机判定、`fetch` 显式请求策略、仅 2xx 成功后去重、显式主机允许清单、宿主声明的严格模式）。**v1.2.1 已于 2026-12-30 发布为正式版**（npm `latest`、GitHub `v1.2.1` 与生产官网）；线上行为以实际部署版本为准。  
 > 证据与整改记录（内部工作区，不随公开导出）：`VunoJS-Remediation-20261230/evidence/privacy/telemetry-spec.md`、`evidence/privacy/requests-*.json`、`evidence/logs/telemetry/`；VUNO-PRIV-002（公开后缀上的私有部署）独立审查证据见 `VunoJS-Audit-20261230-v121/evidence/findings.json` 与 `evidence/build/delivery-findings.md`；本轮回归见 `lab/tests/usage-report.mjs` 实测输出。  
 > 相关：[根 README](../README.md)（公开导出即仓库 README） · [组件包 README](../packages/components/README.md) · [贡献指南](../CONTRIBUTING.md) · 后台服务端视角见 `vunojs-admin/docs/USAGE-ANALYTICS.md`（后台仓库，不随本仓库发布）
 >
@@ -32,7 +32,7 @@
 - 优先级（冲突时）：**关闭（不参与）> 严格模式 > 默认公开后缀判定**。关闭开关优先于严格模式与显式主机允许清单：即使主机在清单中且声明了 strict，`meta=off` 或 `window.__VUNOJS_USAGE_REPORT__ = false` 仍不上报。
 - **加载时机（关键）**：`meta` 与全局变量只在库首次执行时读取一次。关闭、严格模式与允许清单都必须在 `<head>` 或引入 VunoJS 之前的脚本中设置，才能在首次上报前生效；库已执行后再关闭/修改不会撤回本次已发出的请求，也不保证影响正在进行的去重与标记逻辑。异步 chunk、微前端或 SSR 注水场景请确保配置先于引入 VunoJS 的入口脚本执行。
 - **任一来源**：关闭开关的 window 全局与 meta 任一命中即关闭；严格模式的 window 全局与 meta 任一为 `strict` 即启用（两者冲突时按更严格处理）。
-- v1.2.0 与 v1.2.1 的退出写法完全兼容；v1.2.0 的 `meta`/全局开关行为保留。严格模式与显式主机允许清单为 v1.2.1 候选新增，旧版本不识别，不能用作旧版本上的退出手段（旧版本请用关闭开关）。
+- v1.2.0 与 v1.2.1 的退出写法完全兼容；v1.2.0 的 `meta`/全局开关行为保留。严格模式与显式主机允许清单为 v1.2.1 新增，旧版本不识别，不能用作旧版本上的退出手段（旧版本请用关闭开关）。
 - 关闭不会清除已写入的 `localStorage` 单日标记；重新开启后若当日标记仍存在，当日不再上报，次日恢复。
 
 ### 2.1 企业 / 受管部署操作清单（库加载前）
@@ -93,7 +93,7 @@ TLD 清单来自 <https://data.iana.org/TLD/tlds-alpha-by-domain.txt> 的 **2026
 - 允许清单不绕过 `http:`/`https:`、meta/window 关闭、DNT、GPC、`navigator.webdriver` 限制。
 - 显式允许的私有主机上报时，正文 `site` 即该主机名（例如 `app.corp.internal`）。请在站点隐私政策中如实披露。
 
-### 3.2 宿主声明的严格模式（strict，v1.2.1 候选新增）
+### 3.2 宿主声明的严格模式（strict，v1.2.1 新增）
 
 `lab/packages/components/usage-report.ts` 的 `isStrictMode()` 在库首次执行时读取 `window.__VUNOJS_USAGE_REPORT_MODE__` 与 `<meta name="vunojs-usage-report-mode">`。实现只依赖浏览器全局对象、零依赖；读取异常静默按“未声明 strict”处理（保守回退到当前默认行为，不影响宿主页面）。
 
@@ -272,4 +272,4 @@ node tests/usage-report.mjs
 - **TLD 清单静态**：新委派 TLD 在代码更新前不上报；`example.com` 等保留文档域名因末级 TLD 为 `.com` 仍属“公开后缀”而允许上报（如被用于测试，只是测试流量）。
 - **加载前配置的时序边界**：`meta`/全局变量只在库首次执行时读取一次。若配置晚于库执行（异步 chunk、延迟初始化、微前端挂载顺序不当），首次上报已经发生；关闭不会撤回已发出的请求，也不会清除已写入的单日标记。
 - **不测量独立用户**：有意不引入 installId/Cookie/指纹；因此无法从本统计得出活跃用户、留存或独立访客。
-- **1.2.1 未发布/未部署**：本文与测试描述 1.2.1 候选行为；线上仍按已部署版本运行，发布与部署由发布流程另行验收。
+- **1.2.1 已发布/已部署（2026-12-30）**：本文与测试描述 1.2.1 正式版行为；npm `latest=1.2.1`，生产官网已部署 release `2026.12.30-01`，线上行为以实际部署版本为准。
